@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   EMPTY_LEDGER_DRAFT,
+  LEDGER_ADJUST_STEP,
   LEDGER_BUDGET,
   LEDGER_SEED,
+  adjustCategoryTotal,
   budgetState,
   categoryTotals,
   createEntryFromDraft,
@@ -78,5 +80,31 @@ describe('ledgerline demo logic', () => {
     ]);
     expect(cleaned).toHaveLength(1);
     expect(sanitizeLedgerEntries([])).toEqual([]);
+  });
+
+  it('adjusts category totals by a fixed step and keeps the ledger sum consistent', () => {
+    const plus = adjustCategoryTotal(LEDGER_SEED, 'Studio', LEDGER_ADJUST_STEP);
+    expect(ledgerTotal(plus)).toBe(1002.4);
+    expect(categoryTotals(plus).find((item) => item.category === 'Studio')?.amount).toBe(530);
+    expect(isSeedLedger(plus)).toBe(false);
+
+    const back = adjustCategoryTotal(plus, 'Studio', -LEDGER_ADJUST_STEP);
+    expect(ledgerTotal(back)).toBe(992.4);
+    expect(back.find((entry) => entry.id === 'seed-rent')?.amount).toBe(520);
+
+    // Trimming clamps at zero rather than creating negative entries.
+    const zeroFood = adjustCategoryTotal(LEDGER_SEED, 'Food', -1000);
+    expect(zeroFood.some((entry) => entry.category === 'Food')).toBe(false);
+    expect(categoryTotals(zeroFood).find((item) => item.category === 'Food')?.amount).toBe(0);
+    expect(ledgerTotal(zeroFood)).toBeLessThan(992.4);
+
+    // Adding to an empty category creates a clearly labelled manual adjustment.
+    const added = adjustCategoryTotal(zeroFood, 'Food', 25);
+    expect(added.find((entry) => entry.category === 'Food')).toMatchObject({
+      description: 'Manual adjustment',
+      amount: 25,
+      category: 'Food',
+    });
+    expect(ledgerTotal(added)).toBeCloseTo(ledgerTotal(zeroFood) + 25, 2);
   });
 });

@@ -12,7 +12,7 @@ interface ProjectArtProps {
 
 export function ProjectArt({ slug, running }: ProjectArtProps) {
   switch (slug) {
-    case 'flighty':
+    case 'flightly':
       return <FlightyPreview running={running} />;
     case 'xcpc-vp-tracker':
       return <XcpcPreview running={running} />;

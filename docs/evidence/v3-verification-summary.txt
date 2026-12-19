@@ -1,0 +1,81 @@
+WAT—SONS / LAB — V2 refinement verification summary
+Date: 2026-12-19 (Asia/Shanghai) · Workspace: D:\Claude Code project\projects\项目主站
+Branch: main · baseline commit before V2: ec6c368
+
+Environment
+  Node v22.23.2 · npm 10.9.2 · system Google Chrome · Playwright 1.66.1 · Vitest 5.1.2
+  dev server: http://127.0.0.1:4321 (Vite)
+
+1. TypeScript
+  $ npm run typecheck  (tsc --noEmit)
+  -> passed, no errors (application + unit tests + E2E tests)
+
+2. Unit tests
+  $ npm test  (vitest run)
+  -> Test Files  9 passed (9)
+  -> Tests  60 passed (60)
+  Files: attention, filterProjects, flighty, github (new), i18n, ledger (+ adjustCategoryTotal),
+         palette, urlState, xcpc
+
+3. Production build (root base, for local preview)
+  $ npm run build  (tsc --noEmit && vite build)
+  -> ✓ 100 modules transformed
+  -> dist/assets/index-BT1zimL8.js   489.37 kB │ gzip: 153.68 kB
+  -> dist/assets/index-DulD0xtE.css  176.04 kB │ gzip:  32.53 kB
+  -> ✓ built in 5.46s
+  (Pages workflow builds the same tree with VITE_BASE_PATH=/wat-sons-lab/)
+
+4. Full E2E + axe (clean run, no concurrent Playwright jobs)
+  $ npx playwright test --reporter=list
+  -> Running 89 tests using 2 workers
+  -> 89 passed (9.2m)
+  -> 0 failed, 0 skipped
+  Main additions:
+    v2.spec.ts  12 tests: Projects/Lab register + kind filter; five operable plates;
+                GitHub live/cache/no-token/non-blocking; HTTP 500 + malformed payload fallback;
+                reduced-motion operability; 390px touch equivalence.
+    detail.spec.ts 10 tests: new detail structure, real vs lab doors, legacy canonicalisation,
+                Back/Forward + focus, pager + title/index transition sync, reading progress,
+                focus trap, scroll lock.
+    demos.spec.ts  8 tests: five full in-page studies incl. Flightly airport nodes and
+                Ledgerline category steppers/persistence.
+    a11y.spec.ts   3 tests; locale.spec.ts 7 tests (incl. Chinese axe); previews.spec.ts 8;
+    mobile.spec.ts 3; checklist.spec.ts 5; palette.spec.ts 10; index 5; home 7; extra 9;
+    theme 2.
+  axe: 16 rendered page/state scans, all 0 violations
+    (4 EN desktop: home light, home dark, palette, real-project detail;
+     6 EN demos/404: five demos + 404;
+     3 mobile: home light, home dark, XCPC demo;
+     3 ZH: home, palette, lab detail).
+
+5. Real Chrome external-link audit
+  $ node scripts/audit-external-links.mjs
+  -> 8/8 HTTP 200:
+     200 https://wat-sons.github.io/flightly/           (FLIGHTLY — AERIAL 航线图集)
+     200 https://wat-sons.github.io/XCPC-VP-Tracker/    (XCPC VP 打卡台 · 已 VP 40/160)
+     200 https://github.com/Wat-sons/flightly
+     200 https://github.com/Wat-sons/XCPC-VP-Tracker
+     200 https://github.com/Wat-sons/wat-sons-lab
+     200 https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/AttentionDemo.tsx
+     200 https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/LedgerDemo.tsx
+     200 https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/TypefieldDemo.tsx
+  -> record: docs/evidence/external-links-audit.txt
+  Note: GitHub occasionally reset curl/Node requests from this network; the committed script uses
+        real Chrome, 35s nav timeout and up to 3 attempts per destination. Observed final statuses
+        were all 200.
+
+6. V2 screenshots
+  $ node scripts/capture-v2-screenshots.mjs
+  -> 17 PNGs in docs/screenshots/v2/; pageerrors: 0
+  -> 10-detail-flightly.png captured with GitHub signal source = snapshot because the unauthenticated
+     public API was rate-limited at capture time; the live and cached success paths were exercised
+     by the deterministic route-fixture tests and manual browser runs (and separately confirmed by
+     authenticated API checks of the repository facts).
+
+7. Real data checked (authenticated GitHub API, 2026-12-19)
+  Wat-sons/flightly         public, TypeScript, stars 0, forks 0, pushed 2026-12-19T13:46:22Z
+  Wat-sons/XCPC-VP-Tracker  public, JavaScript, stars 0, forks 0, pushed 2026-10-01T02:55:38Z
+  Wat-sons/wat-sons-lab     public, TypeScript, stars 0, forks 0, pushed 2026-12-19T11:24:06Z
+  No standalone repositories exist for Attention Atlas / Ledgerline / Typefield; those stay Lab.
+
+Raw local logs (gitignored): docs/evidence/_e2e-v2-full.log, _build-v2.log, _a11y-v2.log.

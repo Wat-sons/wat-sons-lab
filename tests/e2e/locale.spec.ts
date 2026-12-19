@@ -1,8 +1,12 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { gotoHome, waitForDetailClosed } from './helpers';
+import { gotoHome, stubGitHub, waitForDetailClosed } from './helpers';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+
+test.beforeEach(async ({ page }) => {
+  await stubGitHub(page);
+});
 
 test.describe('中文界面（zh-CN 浏览器）', () => {
   test.use({ locale: 'zh-CN' });
@@ -76,26 +80,32 @@ test.describe('中文界面（zh-CN 浏览器）', () => {
     await expect(page.getByLabel('搜索项目')).toBeVisible();
     await page.getByLabel('搜索项目').fill('机票');
     await expect(page.locator('.index-card')).toHaveCount(1);
-    await expect(page.locator('#index-results-count')).toHaveText('显示 01 / 05 个项目');
-    await expect(page.locator('.index-card')).toContainText('Flighty');
+    await expect(page.locator('#index-results-count')).toHaveText('显示 01 / 05 个文件');
+    await expect(page.locator('.index-card')).toContainText('Flightly');
     await page.getByRole('button', { name: '清除搜索' }).click();
     await expect(page.locator('.index-card')).toHaveCount(5);
 
     await page.getByRole('button', { name: /^工具/ }).click();
     await expect(page.locator('.index-card')).toHaveCount(2);
-    await expect(page.locator('#index-results-count')).toHaveText('显示 02 / 05 个项目');
+    await expect(page.locator('#index-results-count')).toHaveText('显示 02 / 05 个文件');
     await expect(page).toHaveURL(/category=tools/);
 
-    await page.locator('.index-card__link', { hasText: 'Flighty' }).click();
-    const dialog = page.getByRole('dialog', { name: 'Flighty' });
+    await page.locator('.index-card__link', { hasText: 'Flightly' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Flightly' });
     await expect(dialog).toBeVisible();
     await expect(page.locator('.detail__bar-title')).toHaveText('案卷');
-    await expect(dialog.getByRole('heading', { name: '为什么做它' })).toBeVisible();
-    await expect(dialog.getByRole('heading', { name: '交互方式' })).toBeVisible();
-    await expect(page.locator('.detail__close')).toHaveAttribute('aria-label', '关闭 Flighty 案卷');
+    await expect(dialog.getByRole('heading', { name: '项目背景' })).toBeVisible();
+    await expect(dialog.getByRole('heading', { name: '解决的问题' })).toBeVisible();
+    await expect(dialog.getByRole('heading', { name: '真实项目与页内研究' })).toBeVisible();
+    await expect(page.locator('.detail__close')).toHaveAttribute('aria-label', '关闭 Flightly 案卷');
     await expect(page.locator('.detail__meta')).toContainText('领域');
-    await expect(page.locator('.detail__links')).toContainText('打开可交互演示');
-    await expect(page.locator('.detail__github-note')).toContainText('没有提供官方仓库');
+    await expect(page.locator('.detail__links')).toContainText('打开真实演示');
+    await expect(page.locator('.detail__links [data-source-link]')).toHaveAttribute(
+      'href',
+      'https://github.com/Wat-sons/flightly',
+    );
+    await expect(page.locator('[data-github-panel]')).toContainText('GitHub 数据');
+    await expect(page.locator('[data-github-badge]')).toContainText('GitHub');
 
     await page.locator('.detail').evaluate((node) => {
       node.scrollTop = 480;
@@ -116,10 +126,10 @@ test.describe('中文界面（zh-CN 浏览器）', () => {
     await expect(page.locator('.palette')).toHaveCount(0);
 
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('heading', { name: 'Why it exists' })).toBeVisible();
-    await expect(dialog.getByRole('heading', { name: 'Why it exists' })).not.toContainText('为什么');
+    await expect(dialog.getByRole('heading', { name: 'Background' })).toBeVisible();
+    await expect(dialog.getByRole('heading', { name: 'Background' })).not.toContainText('项目背景');
     await expect(page.locator('.detail__close')).toBeFocused();
-    await expect(page).toHaveURL(/project=flighty/);
+    await expect(page).toHaveURL(/project=flightly/);
     const afterScroll = await page.locator('.detail').evaluate((node) => node.scrollTop);
     expect(afterScroll).toBeGreaterThan(200);
     await page.keyboard.press('Escape');
@@ -135,7 +145,7 @@ test.describe('中文界面（zh-CN 浏览器）', () => {
     await expect(page.getByRole('listbox', { name: '命令' })).toBeVisible();
     await expect(page.locator('.palette__meta [role="status"]')).toHaveText('17 条命令');
     await expect(page.locator('.palette__option')).toHaveCount(17);
-    await expect(page.locator('.palette__group-label')).toHaveText(['项目', '跳转', 'GitHub 搜索', '操作']);
+    await expect(page.locator('.palette__group-label')).toHaveText(['登记表', '跳转', '源码', '操作']);
     await expect(page.locator('.palette__input')).toHaveAttribute('placeholder', /搜索项目/);
     const input = page.locator('#palette-input');
 
@@ -177,13 +187,17 @@ test.describe('中文界面（zh-CN 浏览器）', () => {
     await expect(page.locator('h1')).toHaveAttribute('aria-label', '把想法做成系统。');
 
     // Flighty
-    await page.goto('/demo/flighty', { waitUntil: 'networkidle' });
+    await page.goto('/demo/flightly', { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('h1')).toHaveText('Flighty');
-    await expect(page).toHaveTitle(/Flighty — 可交互演示/);
-    await expect(page.locator('.demo-hero__eyebrow')).toContainText('可交互演示');
+    await expect(page.locator('h1')).toHaveText('Flightly');
+    await expect(page).toHaveTitle(/Flightly — 页内研究/);
+    await expect(page.locator('.demo-hero__eyebrow')).toContainText('页内研究');
     await expect(page.locator('.demo-hero__tagline')).toContainText('票价场');
-    await expect(page.locator('.demo-data-badge')).toContainText('预览');
+    await expect(page.locator('.demo-data-badge')).toContainText('页内模拟');
+    await expect(page.locator('.demo-context')).toContainText('已上线的真实项目');
+    await expect(page.locator('.demo-context')).toContainText('打开真实演示');
+    await page.locator('.fare-node[data-node-route="pvg-sin"]').click();
+    await expect(page.locator('.fare-chart__head')).toContainText('上海 → 新加坡');
     await expect(page.locator('.demo-footer')).toContainText('返回案卷');
     await expect(page.locator('.demo-footer')).toContainText('完整登记表');
     await expect(page.locator('.fare-readout')).toContainText('最低观测价');
@@ -196,7 +210,7 @@ test.describe('中文界面（zh-CN 浏览器）', () => {
     // XCPC-VP-Tracker
     await page.goto('/demo/xcpc-vp-tracker', { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('.demo-hero__tagline')).toContainText('练习场');
+    await expect(page.locator('.demo-hero__tagline')).toContainText('页内练习样本');
     await expect(page.locator('.xcpc-readout__big strong')).toHaveText('04');
     await page.locator('.problem-row[data-problem="C"]').click();
     await expect(page.locator('.xcpc-readout__big strong')).toHaveText('05');

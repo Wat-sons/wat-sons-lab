@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 test('project index exposes all projects, computed counts, filters and search', async ({ page }) => {
   const index = page.locator('#index');
   await expect(index.locator('.index-card')).toHaveCount(5);
-  await expect(page.locator('#index-results-count')).toHaveText('Showing 05 of 05 projects');
+  await expect(page.locator('#index-results-count')).toHaveText('Showing 05 of 05 files');
   await expect(index.getByRole('button', { name: /^ALL/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(index.getByRole('button', { name: /^TOOLS/ })).toContainText('02');
   await expect(index.getByRole('button', { name: /^AI & RESEARCH/ })).toContainText('01');
@@ -18,27 +18,27 @@ test('project index exposes all projects, computed counts, filters and search', 
   await index.getByRole('button', { name: /^TOOLS/ }).click();
   await expect(page).toHaveURL(/category=tools/);
   await expect(index.locator('.index-card')).toHaveCount(2);
-  await expect(page.locator('#index-results-count')).toHaveText('Showing 02 of 05 projects');
-  await expect(index.locator('.index-card__title')).toHaveText(['Flighty', 'Ledgerline']);
+  await expect(page.locator('#index-results-count')).toHaveText('Showing 02 of 05 files');
+  await expect(index.locator('.index-card__title')).toHaveText(['Flightly', 'Ledgerline']);
   await expect(index.getByRole('button', { name: /^TOOLS/ })).toHaveAttribute('aria-pressed', 'true');
 
   await index.getByLabel('Search projects').fill('ledger');
   await expect(page).toHaveURL(/category=tools/);
   await expect(page).toHaveURL(/q=ledger/);
   await expect(index.locator('.index-card')).toHaveCount(1);
-  await expect(page.locator('#index-results-count')).toHaveText('Showing 01 of 05 projects');
+  await expect(page.locator('#index-results-count')).toHaveText('Showing 01 of 05 files');
   await expect(index.locator('.index-card__title')).toHaveText(['Ledgerline']);
 
   await index.getByRole('button', { name: /^AI & RESEARCH/ }).click();
   await expect(index.locator('.index-card')).toHaveCount(0);
   await expect(index.locator('.index-empty')).toBeVisible();
-  await expect(page.locator('#index-results-count')).toHaveText('Showing 00 of 05 projects');
+  await expect(page.locator('#index-results-count')).toHaveText('Showing 00 of 05 files');
   await expect(index.locator('.index-empty__text')).toContainText('ledger');
   await expect(index.locator('.index-empty__text')).toContainText('AI & RESEARCH');
 
   await index.locator('.index-empty').getByRole('button', { name: /Clear filters/i }).click();
   await expect(index.locator('.index-card')).toHaveCount(5);
-  await expect(page.locator('#index-results-count')).toHaveText('Showing 05 of 05 projects');
+  await expect(page.locator('#index-results-count')).toHaveText('Showing 05 of 05 files');
   await expect(index.getByLabel('Search projects')).toHaveValue('');
   await expect(page).not.toHaveURL(/category=|q=/);
 });
@@ -73,12 +73,12 @@ test('filters and search survive reload through URL query parameters', async ({ 
   await expect(index.locator('.index-card__title')).toHaveText(['Typefield']);
   await expect(index.getByRole('button', { name: /^EXPERIMENTS/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(index.getByLabel('Search projects')).toHaveValue('type');
-  await expect(page.locator('#index-results-count')).toHaveText('Showing 01 of 05 projects');
+  await expect(page.locator('#index-results-count')).toHaveText('Showing 01 of 05 files');
 
   await gotoHome(page, '/?category=not-real&q=fare');
   await expect(index.getByRole('button', { name: /^ALL/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(index.locator('.index-card')).toHaveCount(1);
-  await expect(index.locator('.index-card__title')).toHaveText(['Flighty']);
+  await expect(index.locator('.index-card__title')).toHaveText(['Flightly']);
 });
 
 test('opening a project from a filtered card preserves filters and returns to the card', async ({ page }) => {

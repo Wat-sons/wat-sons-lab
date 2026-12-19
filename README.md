@@ -1,116 +1,128 @@
 # WAT—SONS / LAB · Vol. 01
 
-一个可探索、可操作的个人项目聚合主站。视觉方向为 **Swiss Editorial Design + Digital Brutalism + Experimental Interface**；交互不是页面完成后的装饰，而是内容如何被阅读、唤醒和验证的一部分。
+一个可探索、可操作的个人项目主站。视觉方向为 **Swiss Editorial Design + Digital Brutalism + Experimental Interface**：暖灰纸、墨黑、信号橙，Archivo / Instrument Serif / JetBrains Mono，编辑式编号与五块自绘数据板。
 
-**所有内容都是真实前端工程**：五个项目各有专属动态数据板与独立 Live Demo，命令面板、项目索引、主题、详情抽屉、URL 深链、焦点管理、触屏与 reduced-motion 全部可用。**English / 简体中文双语**：顶栏 `EN / 中` 一键切换，命令面板也可切换语言；选择持久化，中文浏览器首次访问自动进入中文。页面没有使用图片作为项目视觉，五套图形均为自绘 SVG/DOM。
+**V2 产品优化已上线**：站点现在明确区分 **Projects（真实项目，2 个）** 与 **Lab Experiments（实验室实验，3 个）**；真实项目提供真实 Demo、真实 GitHub 仓库与运行时 GitHub 信号，实验室只提供页内研究与本站源码链接。五个预览数据板从「观看」升级成可直接操作的小 Demo；详情页、索引、命令面板、双语、移动端和旧链接一并升级。设计系统与原有全部交互保留，**不是重做**。
 
-> 当前目录状态：工程、交互规范、测试、QA 报告与截图均已完成。  
-> 工作目录：`D:\Claude Code project\projects\项目主站`
+> 当前版本：**v3.0 / V2 refinement**（2026-12-19）  
+> 工作目录：`D:\Claude Code project\projects\项目主站`  
+> 完整变更、数据核对、外链与部署说明：[docs/V2-REFINEMENT.md](docs/V2-REFINEMENT.md)
 
 ## 在线访问
 
 - **公开站点：https://wat-sons.github.io/wat-sons-lab/**
 - **GitHub 仓库：https://github.com/Wat-sons/wat-sons-lab**
-- 托管：GitHub Pages（`main` push 自动构建部署，工作流 `.github/workflows/deploy.yml`）
-- 详细部署说明、子路径与深链行为：[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- 真实项目：
+  - **Flightly** — [真实 Demo](https://wat-sons.github.io/flightly/) · [GitHub](https://github.com/Wat-sons/flightly)
+  - **XCPC-VP-Tracker** — [真实 Demo](https://wat-sons.github.io/XCPC-VP-Tracker/) · [GitHub](https://github.com/Wat-sons/XCPC-VP-Tracker)
+- 托管：GitHub Pages（`main` push 自动构建部署，`.github/workflows/deploy.yml`）
 
-## 先读交互规范
+## 先读这些
 
-开发前完成的完整交付文档：
+- [V2 交互与产品优化说明（结论 / 修改 / 交互 / 外链 / 测试 / 部署注意）](docs/V2-REFINEMENT.md)
+- [QA 报告（v3.0 / V2 结果 + v2.1 历史基线）](docs/QA-REPORT.md)
+- [交互设计规范](docs/INTERACTION-SPEC.md) · [双语版本说明](docs/I18N.md) · [部署说明](docs/DEPLOYMENT.md)
+- [额外交互要求对照](docs/EXTRA-REQUIREMENTS.md) · [交互专项审计](docs/INTERACTION-AUDIT.md) · [实施计划](docs/IMPLEMENTATION-PLAN.md)
+- V2 真实浏览器证据：[external-links-audit.txt](docs/evidence/external-links-audit.txt)、`docs/evidence/v2-*.png`
 
-- [交互设计规范（交互地图 / 分区说明 / 状态表 / 动效规范 / 端差异 / 技术方案）](docs/INTERACTION-SPEC.md)
-- [额外交互开发要求对照（v1.1：动画库策略、光标 Hook、全局快捷键、路由生命周期与中断状态）](docs/EXTRA-REQUIREMENTS.md)
-- [交互专项测试报告（v1.2–v1.3：真实 Chrome 逐项 14 项清单、光标对齐等 4 个修复、GitHub 实测）](docs/INTERACTION-AUDIT.md)
-- [双语版本说明（v2.0：语言规则、翻译范围、架构、字体与边界）](docs/I18N.md)
-- [GitHub Pages 部署说明（v2.1：在线地址、工作流、子路径路由与上线实测）](docs/DEPLOYMENT.md)
-- [实施计划与风险处理](docs/IMPLEMENTATION-PLAN.md)
-- [QA 报告（真实测试输出与验收对照）](docs/QA-REPORT.md)
-- [最终截图](docs/screenshots/)
+## 启动与测试
 
-## 启动
-
-环境：Node.js 22+（开发使用 v22.23）、npm；端到端测试使用已安装的 Google Chrome。
+环境：Node.js 22+（开发使用 v22.23）、npm；端到端与 axe 测试使用系统 Google Chrome（Playwright `channel: 'chrome'`）。
 
 ```powershell
 npm install
-npm run dev
-# http://127.0.0.1:4321
-```
-
-`dev` 固定使用 **4321** 端口（`strictPort`），避免与机器上其他本地站点冲突。
-
-```powershell
-npm run typecheck     # TypeScript 严格检查（应用 + 测试）
-npm test              # Vitest：53 个纯逻辑测试
-npm run build         # tsc + Vite 生产构建（输出 dist/）
-npm run preview       # 预览生产构建（4321）
-npm run test:e2e      # Playwright：73 个端到端/可访问性/移动端/双语/交互专项测试
+npm run dev            # http://127.0.0.1:4321（strictPort）
+npm run typecheck      # TypeScript 严格检查（应用 + 测试）
+npm test               # Vitest：9 files / 60 tests
+npm run build          # tsc + Vite 生产构建（100 modules → dist/）
+npm run preview        # 预览生产构建（4321）
+npm run test:e2e       # Playwright：89 个端到端 / 可访问性 / 移动端 / 双语 / V2 专项
+node scripts/audit-external-links.mjs   # 真实 Chrome 核对 8 个外部目的地 → 200
 ```
 
 线上由 GitHub Pages 托管在 `/wat-sons-lab/` 子路径；`main` 推送后自动部署。GitHub Pages 不支持服务端 rewrite，因此 `/demo/:slug` 直接刷新由 `404.html` 回退加载同一 SPA（HTTP 404 但页面正确渲染）；`/?project=slug` 为 HTTP 200。`public/_redirects` 与 `vercel.json` 仍保留，供 Netlify/Vercel 等支持 rewrite 的平台使用；详见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
-## 能做什么
+## 项目事实（唯一口径）
+
+| 项目 | 类型 | 状态 | 真实 Demo | 仓库 / 源码 | 2026-12-19 核对 |
+|---|---|---|---|---|---|
+| **Flightly** | Project | Live · Public build | https://wat-sons.github.io/flightly/ | https://github.com/Wat-sons/flightly | TypeScript · ★0 · forks 0 · pushed `2026-12-19T13:46:22Z` |
+| **XCPC-VP-Tracker** | Project | Live · Public build | https://wat-sons.github.io/XCPC-VP-Tracker/ | https://github.com/Wat-sons/XCPC-VP-Tracker | JavaScript · ★0 · forks 0 · pushed `2026-10-01T02:55:38Z` |
+| **Attention Atlas** | Lab Experiment | Lab experiment | 本站 `/demo/attention-atlas` | 本站 `src/routes/demos/AttentionDemo.tsx` | 无独立仓库 / 无独立部署 |
+| **Ledgerline** | Lab Experiment | Lab experiment | 本站 `/demo/ledgerline` | 本站 `src/routes/demos/LedgerDemo.tsx` | 无独立仓库 / 无独立部署 |
+| **Typefield** | Lab Experiment | Lab experiment | 本站 `/demo/typefield` | 本站 `src/routes/demos/TypefieldDemo.tsx` | 无独立仓库 / 无独立部署 |
+
+> 真实项目的 Demo 与仓库由真实外部项目维护；本站不拥有、不嵌入、不代理它们。实验室三个项目没有独立 GitHub 仓库，源码链接指向本仓库真实存在的组件文件。旧拼写 `?project=flighty` 与 `/demo/flighty` 仍可用并自动规范化到 `flighty`。
+
+## V2 能做什么
 
 | 区域 | 真实交互 |
 |---|---|
-| Hero | `IDEAS INTO SYSTEMS.` 遮罩分段入场；鼠标驱动坐标网格与轨道几何（transform），滚动驱动退场；底部 `SIGNAL 01 → 02` 与 Selected Works 顶部的右侧信号线衔接；无加载等待、无粒子 |
-| Selected Works | 五条项目行，每行一块会「醒」的数据板：Flighty 航线/票价、XCPC 题目矩阵/轨迹、Attention 权重路由、Ledgerline 分类账、Typefield 字形列阵；Hover / Focus / 触屏进入视口自动播放；统一 `Play / Pause preview` 按钮；离屏即停；reduced-motion 下禁用并保留完整静止构图 |
-| Project Index | ALL / TOOLS / AI & RESEARCH / COMPETITIVE PROGRAMMING / EXPERIMENTS 筛选 + 实时搜索 + 计算计数 + 清除 + 空状态；条件写入 `?category=&q=`，刷新/分享恢复；`/` 聚焦搜索；卡片可打开案卷并保留筛选 |
-| 项目详情 | 右侧抽屉（移动端全屏）；封面/预览、用途与完整介绍、技术栈、状态与登记更新时间及其来源、预览图注；**Open live demo →** 与 **GitHub search ↗** 两个独立真实入口；关闭按钮 / `Esc` / 遮罩 / `Back to index`；焦点陷阱与还原；上/下一个项目 |
-| 命令面板 | 全局 `Ctrl+K` / `⌘K`；项目搜索、分类过滤、分组（Projects / Jump to / GitHub search / Actions）、↑↓/Home/End、Enter、Esc、Tab 循环、空状态、Reset；选择项目打开详情、跳转区域、打开 GitHub 搜索、切换主题；快捷键提示；打开时整页 `inert` |
-| 语言（v2.0） | 顶栏 `EN / 中` 与命令面板语言动作即时切换 English ↔ 简体中文；中文浏览器首次访问自动中文；保存于 `localStorage["wat-locale"]`；切换不换 URL、不丢主题/焦点/滚动/已开案卷与命令面板状态；全站界面、项目文案、五个 Demo、aria 与文档标题均双语 |
-| Field Notes | 三条可展开的工作札记；`aria-expanded` / `aria-controls`；一次只展开一条 |
-| 主题 | Light 暖灰纸/墨黑/信号橙；Dark 深墨绿/浅字/鼠尾草绿；首访跟随系统；选择写入 localStorage；无闪白；颜色 240ms 过渡 |
-| Live Demos | 五页真实可操作演示，状态与计算见下 |
-| 404 | 未知路径与未知 Demo 均进入有品牌的 404 页面；命令面板与返回注册表仍可用 |
+| Hero | 保留原 Hero：`IDEAS INTO SYSTEMS.` 遮罩入场、指针驱动网格与轨道、滚动退场、无加载等待与粒子；登记表数字改为 `02 Projects / 03 Lab experiments` |
+| Selected Works | 按 **Projects** 与 **Lab Experiments** 两组陈列 5 个项目；每张卡片有类型标签、状态与编号；五块数据板在 Hover / Focus / 触屏进入视口时可操作，统一 `Play / Pause preview`，离屏停止；reduced-motion 下关闭动画但保留全部操作 |
+| Project Index | `ALL / TOOLS / AI & RESEARCH / COMPETITIVE PROGRAMMING / EXPERIMENTS` 分类 + **All files / Projects / Lab experiments** 类型筛选 + 实时搜索 + 计算计数 + URL 恢复；`?kind=project|lab` 可与分类/搜索组合；清除按钮一并清空；`/` 聚焦搜索 |
+| 项目详情 | 新结构：类型标签与真实状态 → 可操作封面 + 图注说明 → The brief → Background / The problem / The build & the in-page study → 真实 Demo / GitHub / 站内研究三层入口 → GitHub signals → 技术栈 → live note；抽屉内阅读进度；上/下一个项目；编号与标题同步过渡；Back/Forward 历史、焦点陷阱与还原 |
+| 真实外链与 GitHub API | 真实项目打开真实公网 Demo 与真实仓库；详情异步读取 GitHub 公开 API（无 Token、6s 超时、6h 缓存、失败回退登记快照、不阻塞首屏）；实验室只给站内 Demo 与本站源码，不虚构仓库 |
+| 命令面板 | 全局 `Ctrl+K` / `⌘K`；分组 `Register / Jump to / Source / Actions`；`Source` 打开真实仓库或本站源码；17 条命令、分类过滤、键盘循环、空状态、Reset 与焦点还原保持 |
+| 语言与主题 | 顶栏与命令面板即时切换 English / 简体中文，`localStorage["wat-locale"]` 持久化；中文浏览器首次自动中文；Light/Dark 持久化跟随系统；新增 V2 文案全部双语；切换不丢主题、焦点、已开案卷与面板状态 |
+| 五个完整页内研究 | `/demo/:slug`；顶部新增类型与真实入口上下文条；保留并强化各 Demo 交互（见下） |
+| Field Notes / 404 / 页脚 | 保留三条可展开札记、品牌 404 与命令面板恢复；页脚 GitHub 改指本站真实仓库 |
 
-### 五个 Live Demo
+### 五个可操作预览板（首页 / 详情封面共用）
 
-- **Flighty — Fare field**（`/demo/flighty`）：三条路线 × 14/30/60 天窗口；SVG 票价曲线；指针移动或聚焦后 `← → Home End` 读每日 Demo 价格；最低观察价、中位区间、Demo 信号与可访问数据表同步计算。所有数字为确定性模拟，标注 `Preview · Demo data — no live fares`。
-- **XCPC-VP-Tracker — Practice session**（`/demo/xcpc-vp-tracker`）：十道原创占位题；勾选/筛选；已解数、积分、进度条、下一题实时更新；localStorage 持久化；Reset 恢复初始四解样例。标注 `Demo set 01 · local only`。
-- **Attention Atlas — Attention reader**（`/demo/attention-atlas`）：三个示例句子 × 三个 Head；选择源 token；6×6/7×7 热图、outgoing 权重条与 top target；Causal mask 掩去未来 token 并按行重归一化。权重为确定性示例规则生成，不是真实模型输出。
-- **Ledgerline — Weekly ledger**（`/demo/ledgerline`）：六条样例账目；添加表单带前置校验/禁用/错误态；删除逐条；合计、分类柱图、Demo 预算与超支状态实时计算；localStorage；空账本与 Reset。标注 `Sample week · local demo · CNY`。
-- **Typefield — Type stage**（`/demo/typefield`）：≤10 字符输入；字号/字重/字距滑块；Still / Echo / Tilt 构图；Shuffle composition；Reset；Copy settings；舞台为规则驱动的实时排版，无模型、无上传。
+| 预览 | 新增 / 强化交互 | 数据徽标 |
+|---|---|---|
+| Flightly · Fare field | 3 个机场节点按钮切换模拟航线；SVG 曲线指针选日；`← → ↑ ↓ Home End` 键盘逐日读取；价格、最低点与日期读数同步 | `Simulation · demo data` |
+| XCPC-VP-Tracker · Practice matrix | 8×4 共 32 个占位格点击/键盘切换、方向键 roving focus、已完成/待完成/进度条同步、Reset；`localStorage["wat-xcpc-preview-v1"]` 持久化 | `Placeholder tiles · local state` |
+| Attention Atlas · Attention reader | 6 个 token 作为 source；Head 01/02/03 切换；6×6 热图、3 条 strongest wires、active row、top target 与读数实时重算 | `Illustrative · demo data` |
+| Ledgerline · Weekly ledger | 每个分类 `− / + ¥10` 步进；总支出、预算剩余/超支与占比实时更新；Reset 回示例周 | `Demo data · local state` |
+| Typefield · Type stage | 字号 / 字重 / 字距滑块实时改字形；Still / Echo / Tilt 三种排版构图；Reset | `Rule-based · no uploads` |
 
-## 关键交互约定
+### 五个完整页内研究
 
-- **一套动效语法**：`tokens.css` 定义 `--dur-instant/fast/base/slow/cinematic` 与四组 easing；JS 只消费 `lib/motion.ts` 中同一组数值。进入用 `--ease-out`，退出用 `--ease-in`。
-- **只为真实状态付费**：预览动画只在 `data-running="true"` 时由 CSS 定义，关闭/离屏/暂停即没有动画；Hero 的指针与滚动监听仅在视口内存在；滚动与指针用 rAF 合并。
-- **触屏不是降级**：粗指针下数据板进入视口自动播放，并提供 44px 的显式 Play/Pause；所有主要触控目标 ≥44px；悬停不承载任何必读信息。
-- **键盘完整**：跳转链接、导航、筛选、搜索、详情焦点陷阱与还原、命令面板 combobox 语义与方向键/Enter、手风琴、Demo 表单/滑块/开关/token/矩阵行标签均可用键盘完成。
-- **减少动效**：CSS + JS 双通道；视差、磁吸、预览播放、标题位移动画、抽屉滑入、光标缓动均关闭/退化；所有内容保持完整可用。
-- **真实入口**：无 `href="#"`、无空事件、无假按钮。详情里 `GitHub search` 指向真实 `https://github.com/search?q=...&type=repositories`，新标签打开；LIVE DEMO 是站内真实路由。
-- **语言不是整页重载**：`LocaleProvider` 是唯一语言状态源；切换只更新文案与 `html lang`，不重建 Router / Theme Provider；中文长文本不溢出，Typefield 的 10 字中文样本也不会被舞台裁切。
+- **Flightly — Fare field**（`/demo/flighty`）：三条模拟航线 × 14/30/60 天窗口；新增 3 个机场节点按钮并联动；SVG 票价曲线指针/键盘读日、最低观测价、中位区间、Demo 信号与可访问数据表。所有数字为确定性模拟，页头带真实 Demo / GitHub 入口。
+- **XCPC-VP-Tracker — Practice session**（`/demo/xcpc-vp-tracker`）：十道原创占位题、勾选/筛选、已解数、进度、Reset、localStorage。**不是**真实站点的 160 站/1,344 题，也不连接 OJ。
+- **Attention Atlas — Attention reader**（`/demo/attention-atlas`）：3 句示例 × 3 Head、源 token、6×6/7×7 热图、权重条、Causal mask 行重归一化；解释性规则，不是真实模型输出。
+- **Ledgerline — Weekly ledger**（`/demo/ledgerline`）：样例周增删改、前置校验、合计/分类柱图/预算超支/空账本/Reset/localStorage；新增分类 `−/+ ¥10` 步进；不连接银行。
+- **Typefield — Type stage**（`/demo/typefield`）：≤10 字符、字号/字重/字距、Still/Echo/Tilt、Shuffle、Reset、Copy settings；纯规则排版，无模型、无上传。
 
-## 数据诚实声明（重要）
+## 关键交互约定（保留）
 
-本项目是一个从零构建的作品集/原型工程，没有提供真实的项目仓库地址、外部产品 API、联系方式或社交账号。因此：
+- **设计系统未重做**：`tokens.css` 的纸/墨/信号橙与暗色鼠尾草绿、三套字体、断点、圆角与动效四组 easing 保持；V2 仅在最后加载的 `src/styles/v2.css` 增量覆盖新结构。
+- **只为真实状态付费**：预览动画仅在 `data-running="true"`；关闭/离屏/暂停即无动画；V2 的控件不触发额外循环动画。
+- **触屏不是降级**：新增 chip、节点、重置、步进器、range 在粗指针下均为 ≥44px；XCPC 占位格 44px 高；悬停不承载必读信息；移动端无横向溢出。
+- **键盘完整**：跳转链接、导航、筛选、搜索、详情焦点陷阱与还原、命令面板 combobox、方向键/Enter、手风琴、Demo 表单/滑块/开关/token/矩阵格均可完成；XCPC 预览使用 roving tabindex（32 格只有 1 个 Tab 停靠）。
+- **减少动效**：CSS + JS 双通道；视差、磁吸、预览、标题位移、抽屉滑入、光标缓动关闭/退化；V2 五个预览仍可操作。
+- **真实入口**：无 `href="#"`、无空事件、无假按钮、无 GitHub 搜索兜底。详情外链带 `target="_blank"` + `rel="noopener noreferrer"`。
+- **语言不是整页重载**：`LocaleProvider` 是唯一语言状态源；中文长文本不溢出；新 V2 文案与已有 demo 中文全部保持。
 
-1. **项目内容**是 WAT—SONS / LAB 的 Lab Prototype 文案；状态 `Prototype` 与更新时间 `19 Dec 2026` 来自仓库内 [`src/data/projects.ts`](src/data/projects.ts) 的项目登记表（本地构建记录），详情中明确标注来源，不声称任何实时仓库/用户遥测。
-2. **GitHub 入口**当前指向对应技术栈的真实 GitHub 仓库搜索页，标签与说明均写作 `GitHub search`；`githubNote` 明确说明没有 canonical repository。拥有真实仓库后，只需修改登记表中的 `githubUrl` / `githubLabel`，无需改组件。
-3. **所有 Demo 数据均为本地示例**：Flighty 票价由 `lib/flighty.ts` 确定性生成；XCPC 为原创占位题并只保存在 localStorage；Attention 权重为确定性示例规则的 softmax 结果；Ledgerline 为样例周账本；Typefield 为纯规则排版。每页都有显著的 Demo 数据徽标，不提供支付、预订、OJ 连接或真实模型调用。
-4. **不编造**邮箱、社交账号、地图坐标、真实比赛或用户数。
+## 数据诚实声明
+
+1. **项目身份**：`Projects` 是已上线的真实个人项目；`Lab Experiments` 是站内进行的实验研究。研究页不连接真实账户、银行、评测平台或模型 API；不编造用户数、邮箱、社交账号或仓库。
+2. **链接**：Flightly 与 XCPC-VP-Tracker 的真实 Demo / GitHub 仓库均来自实际公开仓库（见上表与 [V2-REFINEMENT.md](docs/V2-REFINEMENT.md)）；三个实验室只链接本站仓库里真实存在的 `.tsx` 源文件。
+3. **GitHub signals**：Stars / Forks / Language / Last push 仅来自公开 GitHub REST API，页面不内置 Token；6 小时缓存；失败/超时/字段异常回退到 2026-12-19 登记快照并明示来源。快照与真实 API 可能随时间不同。
+4. **所有页内数据都是解释性模拟**：Flightly 票价由 `lib/flighty.ts` 确定性生成；XCPC 预览是 32 个占位格、完整 Demo 是 10 道占位题；Attention 权重为解释性规则；Ledgerline 是样例周；Typefield 是规则排版。每块预览/每页顶部与底部都给出明确徽标，不提供支付、预订、OJ 连接或真实模型调用。
+5. **不编造**：没有虚构的仓库、部署、Telemetry、联系方式或使用数据。
 
 ## 工程结构
 
 ```text
 src/
-  App.tsx / main.tsx            BrowserRouter、Providers、inert 页面壳、全局面板/光标挂载
-  data/                         projects（唯一事实来源）、categories、sections
-  lib/                          urlState、filterProjects、palette、flighty、attention、xcpc、ledger、theme、scroll、platform
-  hooks/                        useCustomCursor（统一光标）、useGlobalShortcuts（Ctrl/⌘+K）、useRouteLifecycle（跨页滚动/焦点）、usePageActivity（失焦/切标签暂停）、useHeroMotion、useFocusTrap、useInView、useActiveSection、useScrollLock、usePersistentState、useReducedMotion
-  i18n/                         locale.tsx（LocaleProvider / useLocale / useLocalized）、copy.ts（UI 双语文案）、projectCopy.ts（五个项目中文文案与本地化 getter）
-  context/SiteContext.tsx       面板状态、触发元素记录/焦点还原；调用 useGlobalShortcuts
-  components/                   Hero、ProjectCard、五套 previews、ProjectIndex、FieldNotes、SiteFooter、CommandPalette、ProjectDetailLayer、Cursor、Magnetic、LanguageToggle…
-  routes/                       HomePage、DemoPage、NotFoundPage、demos/*（五个可操作 Demo）
-  styles/                       tokens、base、chrome、hero、home、previews、overlays、demos、i18n（CJK 回退与中文排版）
-tests/unit/                     53 个 Vitest 纯函数测试（含 i18n.test.ts）
-tests/e2e/                      73 个 Playwright 测试（含 locale.spec.ts、axe、移动端、reduced-motion、中断状态、路由生命周期与交互专项清单）
-scripts/capture-screenshots.mjs 最终截图采集脚本
-docs/                           INTERACTION-SPEC、IMPLEMENTATION-PLAN、QA-REPORT、I18N、screenshots（英文 + zh/ 中文）
+  App.tsx / main.tsx            BrowserRouter、Providers、inert 页面壳、全局面板/光标挂载、v2.css 引入
+  data/                         projects（唯一事实来源：kind / 真实链接 / GitHub 快照）、categories、sections
+  lib/                          urlState（kind）、filterProjects（kind 搜索）、palette（source 动作）、github（API 解析/缓存）、flighty、attention、xcpc、ledger（adjustCategoryTotal）、theme、scroll、platform
+  hooks/                        useGitHubRepo（fetch/缓存/回退）、useCustomCursor、useGlobalShortcuts、useRouteLifecycle、usePageActivity、useHeroMotion、useFocusTrap、useInView、useActiveSection、useScrollLock、usePersistentState、useReducedMotion
+  i18n/                         locale.tsx、copy.ts（V2 新文案）、projectCopy.ts（真实背景/问题）、previewCopy.ts（五块可操作板文案）
+  components/                   Hero、SelectedWorks、ProjectCard、ProjectIndex、ProjectDetailLayer、GitHubSignals、DemoChrome、CommandPalette、SiteFooter、五个 previews、Cursor、Magnetic、LanguageToggle…
+  routes/                       HomePage、DemoPage、NotFoundPage、demos/*（FlightlyDemo 等五个完整页内研究）
+  styles/                       tokens、base、chrome、hero、home、previews、overlays、demos、i18n、v2（V2 增量层）
+tests/unit/                     9 files / 60 tests（含 github.test.ts、ledger adjust、更新后的 i18n/urlState/filterProjects/palette）
+tests/e2e/                      89 tests（含 v2.spec.ts、detail、demos、previews、mobile、a11y、locale、checklist 等）
+scripts/                        capture-screenshots.mjs、audit-external-links.mjs（Chrome 真实外链审计）
+docs/                           V2-REFINEMENT、QA-REPORT、INTERACTION-SPEC、I18N、DEPLOYMENT、evidence/、screenshots/
 ```
 
-## 设计系统速查
+## 设计系统速查（未改）
 
 | Token | Light | Dark |
 |---|---|---|
@@ -122,34 +134,25 @@ docs/                           INTERACTION-SPEC、IMPLEMENTATION-PLAN、QA-REPO
 | Display | Archivo Variable（wght 100–900 / wdth 62–125，自托管） | 同左 |
 | Editorial italic / Mono | Instrument Serif Italic / JetBrains Mono Variable | 同左 |
 
-断点：`≤1000px` 项目行改为纵向编辑布局；`≤899px` 移动导航成为第二行；`≤760px` 详情全屏、Demo 堆叠、筛选横向滑动；粗指针能力由 `(hover: none), (pointer: coarse)` 判断，不依赖宽度推断。
+断点：`≤1000px` 项目行纵向；`≤899px` 移动导航第二行；`≤760px` 详情全屏、Demo 堆叠；粗指针由 `(hover: none), (pointer: coarse)` 判断。V2 控件只在既有 token 上增加少量颜色混合，不引入新主题。
 
 ## 验收与证据
 
-- 单元测试：**8 个文件 / 53 个测试通过**
-- 端到端：**73 个测试通过**（英文全量回归 + `locale.spec.ts` 7 项中文专项：首次语言、持久化、搜索/筛选、案卷内切换、面板、404/五个 Demo、移动端、中文 axe；以及原有首页/索引/详情/主题/预览/光标/触屏/reduced-motion/动画中断/路由生命周期/链接审计）
-- Axe：英文 13 个页面状态 + 中文首页/命令面板/案卷 3 个状态，**共 16 个状态全部 0 violations**
-- 构建：`tsc --noEmit` 通过，Vite 产物见 `dist/`；详细数字、截图说明与需求逐项对照见 [QA 报告](docs/QA-REPORT.md)
-
-最终截图（由 [`scripts/capture-screenshots.mjs`](scripts/capture-screenshots.mjs) 真实采集）：
-
-- 首页桌面：[浅色 Hero](docs/screenshots/01-home-hero-desktop.png)、[整页](docs/screenshots/02-home-fullpage.png)、[作品悬停](docs/screenshots/03-selected-works-hover.png)、[索引](docs/screenshots/04-project-index.png)、[札记](docs/screenshots/05-field-notes.png)、[页脚](docs/screenshots/06-colophon.png)
-- 叠层：[命令面板](docs/screenshots/07-command-palette.png)、[Flighty 案卷](docs/screenshots/08-case-file-flighty.png)
-- Demo：[Flighty](docs/screenshots/09-demo-flighty.png)、[XCPC](docs/screenshots/09-demo-xcpc-vp-tracker.png)、[Attention](docs/screenshots/09-demo-attention-atlas.png)、[Ledgerline](docs/screenshots/09-demo-ledgerline.png)、[Typefield](docs/screenshots/09-demo-typefield.png)
-- 深色：[Hero](docs/screenshots/10-home-hero-dark.png)、[作品](docs/screenshots/11-selected-works-dark.png)、[索引](docs/screenshots/12-project-index-dark.png)
-- 移动端：[Hero](docs/screenshots/13-home-hero-mobile.png)、[作品](docs/screenshots/14-selected-works-mobile.png)、[命令面板](docs/screenshots/15-command-palette-mobile.png)、[案卷](docs/screenshots/16-case-file-mobile.png)
-- [404](docs/screenshots/17-not-found.png)
-
-中文版截图（`docs/screenshots/zh/`，由同一脚本按 `locale: 'zh-CN'` 采集）：
-
-- 桌面：[首页 Hero](docs/screenshots/zh/01-home-hero-desktop.png)、[整页](docs/screenshots/zh/02-home-fullpage.png)、[作品悬停](docs/screenshots/zh/03-selected-works-hover.png)、[项目索引](docs/screenshots/zh/04-project-index.png)、[工作手记](docs/screenshots/zh/05-field-notes.png)、[版本题记](docs/screenshots/zh/06-colophon.png)、[命令面板](docs/screenshots/zh/07-command-palette.png)、[Flighty 案卷](docs/screenshots/zh/08-case-file-flighty.png)
-- Demo：[Flighty](docs/screenshots/zh/09-demo-flighty.png)、[XCPC](docs/screenshots/zh/09-demo-xcpc-vp-tracker.png)、[Attention](docs/screenshots/zh/09-demo-attention-atlas.png)、[Ledgerline](docs/screenshots/zh/09-demo-ledgerline.png)、[Typefield](docs/screenshots/zh/09-demo-typefield.png)
-- 移动端：[Hero](docs/screenshots/zh/10-home-hero-mobile.png)、[命令面板](docs/screenshots/zh/11-command-palette-mobile.png)、[案卷](docs/screenshots/zh/12-case-file-mobile.png)；[404](docs/screenshots/zh/13-not-found.png)
+- 类型检查：`npm run typecheck` 通过。
+- 单元测试：**9 files / 60 tests passed**。
+- 端到端：**89 passed**（原 73 回归 + V2 新增 16；含 `v2.spec.ts` 12 项、detail 扩充 3 项、完整页内研究新增 1 项）。
+- Axe：16 个页面/状态 **0 violations**（中英文首页、暗色、面板、真实项目/实验室详情、五个 Demo + 404、移动端）。
+- 生产构建：**100 modules**；JS `489.37 kB` / gzip `153.68 kB`，CSS `176.04 kB` / gzip `32.53 kB`。
+- 外链：真实 Chrome 核对 **8/8 = HTTP 200**，见 [external-links-audit.txt](docs/evidence/external-links-audit.txt)。
+- 证据文件：`docs/evidence/v3-verification-summary.txt`（命令与结果摘要）、`docs/evidence/external-links-audit.txt`、`docs/evidence/v2-*.png`、`docs/screenshots/v2/`；原始运行日志为本地 `.log`（`.gitignore` 忽略）；完整 V2 变更与部署注意见 [V2-REFINEMENT.md](docs/V2-REFINEMENT.md)。
+- 旧 v2.1 截图基线仍在 `docs/screenshots/` 与 `docs/screenshots/zh/`；V2 截图在 `docs/screenshots/v2/`（更新后以 V2 文件为准）。
 
 ## 已知边界
 
-- 本站是纯前端单页应用（BrowserRouter）；没有后端、账号、数据库或分析脚本。Demo 持久化仅 localStorage，清除站点数据即回到初始样例。
-- 未提供真实仓库/联系方式，因此没有虚构 repo、邮箱、社交账号；相关占位策略见上文数据声明。
-- 端到端测试使用系统 Chrome（`channel: 'chrome'`）；在未安装 Chrome 的 CI 上可执行 `npx playwright install chrome` 或把 `playwright.config.ts` 的 channel 改为 Playwright 自带 Chromium。
-- 关闭详情抽屉的真实总耗时约 0.5–0.7s（包含 260ms 退场动画与 React Router 导航调度）；关闭那一刻焦点与滚动锁定已经恢复，不是等待解锁。
-- 语言只支持 English 与简体中文，且不写入 URL：分享链接按对方浏览器语言/保存偏好显示；中文字体使用系统回退（不额外打包/下载字体）；图形内部装饰字保留英文样本。详见 [docs/I18N.md](docs/I18N.md)。
+- 纯前端单页应用（BrowserRouter）；没有后端、账号、数据库或分析脚本。演示持久化仅 localStorage，清除站点数据即回示例状态。
+- GitHub 公共 API 无 Token 限额约 60 次/小时/IP；命中限额/断网/字段异常时显示已核对快照，不阻塞页面。
+- 真实项目的外部 Demo / 仓库归其各自仓库所有；其数据与可用性可能随时变化；本站只做外链与核对快照，不实时同步其内容。
+- 旧版 `docs/QA-REPORT.md` 的 v2.1 数字、旧 `docs/screenshots/` 是历史基线，保留用于追溯；当前结果以本 README 与 [V2-REFINEMENT.md](docs/V2-REFINEMENT.md) / QA 报告 V3 段为准。
+- 旧 `/demo/flighty`、`?project=flighty` 会先在 SPA 内规范到新拼写；直接刷新 `/demo/<slug>` 在 GitHub Pages 上仍走 `404.html` 回退（页面正常渲染）。
+- 语言仅 English / 简体中文；不写入 URL，分享链接按对方浏览器语言/保存偏好显示；中文字体系统回退。
+- E2E 使用系统 Chrome；未安装 Chrome 的环境可 `npx playwright install chrome` 或改 `playwright.config.ts` 的 channel。

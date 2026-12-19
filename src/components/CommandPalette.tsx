@@ -61,7 +61,7 @@ export function CommandPalette() {
       buildPalette({
         projects,
         sections,
-        filters: { category, query },
+        filters: { category, query, kind: 'all' },
         theme,
         locale,
       }),
@@ -134,7 +134,7 @@ export function CommandPalette() {
         toggleLocale();
         return;
       }
-      if (action.kind === 'open-github') {
+      if (action.kind === 'open-source') {
         window.open(action.url, '_blank', 'noopener,noreferrer');
         closePalette(true);
         return;
@@ -142,7 +142,11 @@ export function CommandPalette() {
       if (action.kind === 'jump-section') {
         if (location.pathname === '/') {
           const current = parseFilters(location.search);
-          const search = buildHomeSearch({ category: current.category, query: current.query });
+          const search = buildHomeSearch({
+            category: current.category,
+            kind: current.kind,
+            query: current.query,
+          });
           const hadProject = Boolean(parseProjectSlug(location.search));
           closePalette(false);
           if (hadProject) {
@@ -167,10 +171,13 @@ export function CommandPalette() {
         const current = parseFilters(location.search);
         const search = buildHomeSearch({
           category: current.category,
+          kind: current.kind,
           query: current.query,
           project: action.slug,
         });
-        navigate({ pathname: '/', search: search ? `?${search}` : '' }, { replace: true });
+        // Opening from the register pushes a history entry so Back closes the case file;
+        // switching from an already-open file replaces that entry.
+        navigate({ pathname: '/', search: search ? `?${search}` : '' }, { replace: hadOpenDetail });
         if (hadOpenDetail) {
           requestAnimationFrame(() => {
             document.querySelector<HTMLElement>('[data-detail-close]')?.focus({ preventScroll: true });

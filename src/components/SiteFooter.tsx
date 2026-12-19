@@ -92,14 +92,14 @@ export function SiteFooter({ onBackToTop, onNavigateSection, onOpenPalette }: Si
             <p className="site-footer__elsewhere-copy">{c.footer.elsewhereCopy}</p>
             <a
               className="text-link"
-              href="https://github.com/"
+              href="https://github.com/Wat-sons/wat-sons-lab"
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="link"
-              aria-label={c.footer.githubAria}
             >
-              GitHub
+              {c.footer.siteRepo}
               <ExternalIcon size={14} />
+              <span className="sr-only"> — {c.footer.githubAria}</span>
             </a>
             <p className="site-footer__data-note mono">{c.footer.dataNote}</p>
           </div>

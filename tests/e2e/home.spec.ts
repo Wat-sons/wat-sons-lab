@@ -119,7 +119,10 @@ test('field notes accordion is operable and keeps one note open', async ({ page 
 
 test('footer back-to-top and palette entry work; links have real destinations', async ({ page }) => {
   await page.locator('#colophon').scrollIntoViewIfNeeded();
-  await expect(page.getByRole('link', { name: /GitHub/i }).last()).toHaveAttribute('href', 'https://github.com/');
+  await expect(page.getByRole('link', { name: /GitHub/i }).last()).toHaveAttribute(
+    'href',
+    'https://github.com/Wat-sons/wat-sons-lab',
+  );
   await page.locator('#colophon').getByRole('button', { name: /Back to top/i }).click();
   await expect.poll(async () => page.evaluate(() => window.scrollY)).toBeLessThan(8);
 

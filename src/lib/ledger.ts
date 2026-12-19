@@ -64,6 +64,7 @@ export function getLedgerCategoryLabel(category: LedgerCategory, locale: Locale 
 }
 
 export const LEDGER_BUDGET = 1500;
+export const LEDGER_ADJUST_STEP = 10;
 export const LEDGER_WEEK_LABEL = '14—20 Dec 2026';
 export const LEDGER_STORAGE_KEY = 'wat-ledger-demo-v1';
 
@@ -104,9 +105,52 @@ const LEDGER_SEED_ZH: Record<string, string> = {
  */
 export function localizeLedgerEntry(entry: LedgerEntry, locale: Locale = 'en'): LedgerEntry {
   if (locale === 'en') return entry;
+  if (entry.description === 'Manual adjustment') {
+    return { ...entry, description: '手动调整' };
+  }
   const seed = LEDGER_SEED.find((item) => item.id === entry.id && item.description === entry.description);
   const description = seed ? LEDGER_SEED_ZH[seed.id] : undefined;
   return description === undefined ? entry : { ...entry, description };
+}
+
+/**
+ * Adjust a category total by a fixed amount without creating a separate budget entity.
+ * Positive deltas extend the last entry in the category (or add a labelled adjustment when
+ * the category has none); negative deltas trim from the last entry backwards and clamp at ¥0.
+ * The caller persists the returned list, so reset / localStorage keep working unchanged.
+ */
+export function adjustCategoryTotal(
+  entries: readonly LedgerEntry[],
+  category: LedgerCategory,
+  delta: number,
+): LedgerEntry[] {
+  if (!Number.isFinite(delta) || delta === 0) return entries.map((entry) => ({ ...entry }));
+  const next: LedgerEntry[] = entries.map((entry) => ({ ...entry }));
+  let remaining = roundMoney(delta);
+
+  if (remaining > 0) {
+    const target = [...next].reverse().find((entry) => entry.category === category);
+    if (target) {
+      target.amount = roundMoney(target.amount + remaining);
+    } else {
+      next.push({
+        id: `entry-adjust-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        description: 'Manual adjustment',
+        amount: remaining,
+        category,
+      });
+    }
+    return next;
+  }
+
+  for (let index = next.length - 1; index >= 0 && remaining < 0; index -= 1) {
+    const entry = next[index];
+    if (entry.category !== category) continue;
+    const take = Math.min(entry.amount, -remaining);
+    entry.amount = roundMoney(entry.amount - take);
+    remaining = roundMoney(remaining + take);
+  }
+  return next.filter((entry) => entry.amount > 0);
 }
 
 export const EMPTY_LEDGER_DRAFT: LedgerDraft = {

@@ -14,16 +14,16 @@ export interface PaletteGroupMeta {
 }
 
 export const PALETTE_GROUPS: readonly PaletteGroupMeta[] = [
-  { id: 'projects', label: 'Projects', number: 'A' },
+  { id: 'projects', label: 'Register', number: 'A' },
   { id: 'jump', label: 'Jump to', number: 'B' },
-  { id: 'github', label: 'GitHub search', number: 'C' },
+  { id: 'github', label: 'Source', number: 'C' },
   { id: 'actions', label: 'Actions', number: 'D' },
 ] as const;
 
 const PALETTE_GROUPS_ZH: readonly PaletteGroupMeta[] = [
-  { id: 'projects', label: '项目', number: 'A' },
+  { id: 'projects', label: '登记表', number: 'A' },
   { id: 'jump', label: '跳转', number: 'B' },
-  { id: 'github', label: 'GitHub 搜索', number: 'C' },
+  { id: 'github', label: '源码', number: 'C' },
   { id: 'actions', label: '操作', number: 'D' },
 ] as const;
 
@@ -34,7 +34,7 @@ export function getPaletteGroups(locale: Locale = 'en'): readonly PaletteGroupMe
 export type PaletteAction =
   | { kind: 'open-project'; slug: Project['slug'] }
   | { kind: 'jump-section'; sectionId: PageSection['id'] }
-  | { kind: 'open-github'; url: string; slug: Project['slug'] }
+  | { kind: 'open-source'; url: string; slug: Project['slug'] }
   | { kind: 'toggle-theme' }
   | { kind: 'toggle-locale' };
 
@@ -65,20 +65,25 @@ function matches(haystackParts: string[], query: string): boolean {
 
 const TERMS = {
   en: {
-    project: ['project case file open', 'casefile', 'file'],
-    jump: ['jump section go to'],
-    github: ['github', 'repository', 'source code', 'repo', 'search'],
+    project: ['project', 'case file', 'open', 'file'],
+    jump: ['jump', 'section', 'go to'],
+    github: ['github', 'source', 'repository', 'repo', 'code'],
     theme: ['theme', 'appearance', 'light', 'dark', 'mode', 'colour', 'color', 'switch', 'toggle'],
     language: ['language', 'locale', 'english', 'chinese', 'interface language'],
   },
   zh: {
-    project: ['项目', '案卷', '打开', '文件', 'project case file open'],
-    jump: ['跳转', '分区', '前往', '去往', 'jump section go to'],
-    github: ['github', '仓库', '源码', '源代码', '搜索', 'search', 'repository', 'repo'],
+    project: ['项目', '案卷', '打开', '文件', '登记表'],
+    jump: ['跳转', '分区', '前往', '去往'],
+    github: ['github', '源码', '源代码', '仓库', '仓库地址', '代码', 'source', 'repository', 'repo'],
     theme: ['主题', '外观', '浅色', '深色', '颜色', '模式', '切换', 'theme', 'light', 'dark'],
-    language: ['语言', '中文', '英文', '界面语言', 'language', 'locale', 'english', 'chinese', '中文', 'english'],
+    language: ['语言', '中文', '英文', '界面语言', 'language', 'locale', 'english', 'chinese'],
   },
 } as const;
+
+function kindLabel(project: Project, locale: Locale): string {
+  if (project.kind === 'project') return locale === 'zh' ? '项目' : 'Project';
+  return locale === 'zh' ? '实验室实验' : 'Lab experiment';
+}
 
 export function buildPalette(input: {
   projects: readonly Project[];
@@ -106,6 +111,9 @@ export function buildPalette(input: {
         [
           project.title,
           project.slug.replace(/-/g, ' '),
+          kindLabel(project, locale),
+          project.kind === 'project' ? 'project live' : 'lab experiment study prototype',
+          project.kind === 'project' ? '项目 已上线' : '实验室 实验 研究',
           categoryName,
           project.summary,
           project.tagline,
@@ -120,7 +128,7 @@ export function buildPalette(input: {
         id: `project-${project.slug}`,
         group: 'projects',
         title: project.title,
-        subtitle: `${categoryName} · ${project.tagline}`,
+        subtitle: `${kindLabel(project, locale)} · ${categoryName} · ${project.tagline}`,
         trailing: zh ? '打开案卷' : 'Open case file',
         action: { kind: 'open-project', slug: project.slug },
       });
@@ -149,6 +157,7 @@ export function buildPalette(input: {
 
   for (const project of projectPool) {
     const categoryName = getCategoryById(project.categoryId, locale).label;
+    const isReal = project.kind === 'project';
     if (
       matches(
         [
@@ -159,19 +168,28 @@ export function buildPalette(input: {
           categoryName,
           project.stack.join(' '),
           project.paletteKeywords.join(' '),
+          isReal ? 'repository repo project' : 'lab experiment source study',
         ],
         query,
       )
     ) {
       items.push({
-        id: `github-${project.slug}`,
+        id: `source-${project.slug}`,
         group: 'github',
-        title: zh ? `在 GitHub 搜索 — ${project.title}` : `Search GitHub — ${project.title}`,
-        subtitle: zh
-          ? `与 ${project.stack.slice(0, 2).join(' + ')} 相关的仓库`
-          : `Repositories related to ${project.stack.slice(0, 2).join(' + ')}`,
+        title: isReal
+          ? zh
+            ? `GitHub 仓库 — ${project.title}`
+            : `GitHub repository — ${project.title}`
+          : zh
+            ? `本站源码 — ${project.title}`
+            : `Source in this register — ${project.title}`,
+        subtitle: isReal
+          ? project.github?.repo ?? 'Public GitHub repository'
+          : zh
+            ? '本站仓库里的演示组件'
+            : 'Demo component inside the wat-sons-lab repo',
         trailing: zh ? '打开 GitHub ↗' : 'Open GitHub ↗',
-        action: { kind: 'open-github', url: project.githubUrl, slug: project.slug },
+        action: { kind: 'open-source', url: project.repoUrl, slug: project.slug },
       });
     }
   }

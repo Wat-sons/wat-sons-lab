@@ -38,6 +38,16 @@ export function ProjectIndex({
   const c = useUiCopy();
   const projects = getProjects(locale);
   const categories = getCategories(locale);
+  const kinds = [
+    { id: 'all' as const, label: c.kind.allPlural },
+    { id: 'project' as const, label: c.kind.projectPlural },
+    { id: 'lab' as const, label: c.kind.labPlural },
+  ];
+  const kindPool = projects.filter((project) => filters.kind === 'all' || project.kind === filters.kind);
+  const countForCategory = (category: CategoryId) =>
+    category === 'all'
+      ? kindPool.length
+      : kindPool.filter((project) => project.categoryId === category).length;
   const results = useMemo(() => filterProjects(projects, filters, locale), [projects, filters, locale]);
   const active = hasActiveFilters(filters);
   const categoryLabel = getCategoryById(filters.category, locale).label;
@@ -80,6 +90,36 @@ export function ProjectIndex({
         </Reveal>
 
         <Reveal className="index__controls" delay={60}>
+          <div className="index__kinds" role="group" aria-label={c.index.kindFiltersAria}>
+            <span className="index__kinds-label mono">{c.index.kindLabel}</span>
+            <div className="index__kinds-group">
+              {kinds.map((item) => {
+                const selected = filters.kind === item.id;
+                const count = item.id === 'all' ? projects.length : projects.filter((project) => project.kind === item.id).length;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`kind-chip kind-chip--${item.id} ${selected ? 'is-active' : ''}`}
+                    aria-pressed={selected}
+                    onClick={() => onChangeFilters({ kind: item.id })}
+                    data-cursor="link"
+                    data-kind-filter={item.id}
+                  >
+                    <span>{item.label}</span>
+                    <span className="kind-chip__count">{String(count).padStart(2, '0')}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <span className="index__kinds-note mono">
+              {filters.kind === 'project'
+                ? c.kind.projectLegend
+                : filters.kind === 'lab'
+                  ? c.kind.labLegend
+                  : c.index.kindsNote}
+            </span>
+          </div>
           <div className="index__filters" role="group" aria-label={c.index.filtersAria}>
             {categories.map((category) => {
               const selected = filters.category === category.id;
@@ -94,13 +134,7 @@ export function ProjectIndex({
                   data-category={category.id}
                 >
                   <span>{category.label}</span>
-                  <span className="filter-chip__count">
-                    {String(
-                      category.id === 'all'
-                        ? projects.length
-                        : projects.filter((project) => project.categoryId === category.id).length,
-                    ).padStart(2, '0')}
-                  </span>
+                  <span className="filter-chip__count">{String(countForCategory(category.id)).padStart(2, '0')}</span>
                 </button>
               );
             })}
@@ -168,14 +202,15 @@ export function ProjectIndex({
 
         <div id="index-results" className="index__results" aria-live="polite" aria-atomic="false">
           {results.length > 0 ? (
-            <div className="index__grid" key={filters.category}>
+            <div className="index__grid" key={`${filters.kind}-${filters.category}`}>
               {results.map((project, index) => {
                 const href = `?${buildHomeSearch({ category: filters.category, query: filters.query, project: project.slug })}`;
                 const category = getCategoryById(project.categoryId, locale);
                 return (
                   <article
                     key={project.slug}
-                    className="index-card"
+                    className={`index-card index-card--${project.kind}`}
+                    data-kind={project.kind}
                     style={{ '--i': index } as React.CSSProperties}
                   >
                     <a
@@ -199,6 +234,7 @@ export function ProjectIndex({
                     >
                       <div className="index-card__top">
                         <span className="index-card__num">{project.number}</span>
+                        <span className={`kind-tag kind-tag--${project.kind}`}>{c.kind[project.kind]}</span>
                         <span className="index-card__category">{category.label}</span>
                         <ProjectMark slug={project.slug} />
                       </div>
@@ -212,7 +248,7 @@ export function ProjectIndex({
                       <div className="index-card__foot">
                         <span className="index-card__status">
                           <i aria-hidden="true" />
-                          {c.index.prototype} <span className="index-card__sep">/</span> {c.index.register}
+                          {project.status} <span className="index-card__sep">/</span> {c.index.register}
                         </span>
                         <span className="index-card__open">
                           {c.index.openFile}

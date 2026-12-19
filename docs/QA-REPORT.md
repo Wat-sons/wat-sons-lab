@@ -1,9 +1,11 @@
 # WAT—SONS / LAB · QA 验收报告
 
-> 日期：2026-12-19 · 版本：v2.1（English / 简体中文双语版 + GitHub Pages 公开部署）  
+> 日期：2026-12-19 · 版本：v3.0 / V2 refinement（Projects / Lab Experiments · 可操作预览板 · 详情升级 · GitHub signals）  
 > 工作目录：`D:\Claude Code project\projects\项目主站`  
 > 对应规范：[INTERACTION-SPEC.md](./INTERACTION-SPEC.md)  
 > 截图目录：[docs/screenshots](./screenshots/)
+
+> 本文件保留 v1.1–v2.1 的历史验收记录；**当前版本结果请看本节与 [V2-REFINEMENT.md](./V2-REFINEMENT.md)**，第 2 节及其后的 53 单测 / 73 E2E 是 v2.1 历史基线。
 
 ## 1. 验收结论
 
@@ -20,6 +22,8 @@
 **v2.0 增补（中文版本 + 语言切换）**：新增 `LocaleProvider`（`localStorage["wat-locale"]` + 浏览器语言默认 + 首帧前内联脚本）、顶栏 `LanguageToggle`、命令面板 `toggle-locale` 动作；英文/中文两套 UI 文案、5 个项目完整中文文案、分类/分区、搜索关键词与 5 个 Demo（含动态日期、信号、题目、类别、校验、aria 与 live 播报）。中文搜索、中文命令面板、中文案卷内切换语言、中文移动端与 axe 均纳入自动化；英文 66 项全部回归。共新增 6 项单元测试与 7 项中文 E2E；E2E 66 → **73**，单元 47 → **53**。详见 [I18N.md](./I18N.md) 与下方 2.7。
 
 **v2.1 增补（公开部署）**：仓库推送到 GitHub 公开仓库 `Wat-sons/wat-sons-lab`，启用 GitHub Pages（Actions workflow 构建），线上地址 **https://wat-sons.github.io/wat-sons-lab/**。为项目子路径增加 `VITE_BASE_PATH` 构建参数、`BrowserRouter basename`、品牌链接与 `.nojekyll`/`404.html` 深链回退；部署运行 `50480776967` 的 build/deploy 均成功。已在真实 Chrome 对线上首页、主题/语言持久化、命令面板、案卷、`/demo/flighty` 直链、`/?project=attention-atlas` 直链、站内 404、390×844 中文移动端逐项实测，无 pageerror / 无失败请求。详见 [DEPLOYMENT.md](./DEPLOYMENT.md) 与下方 2.8。
+
+**v3.0 / V2 增补（交互与产品优化，2026-12-19）**：保留设计系统，把登记类型改为 **Projects（真实项目 2 个）** 与 **Lab Experiments（实验室实验 3 个）**；统一 Flightly 拼写（旧 `flighty` / `/demo/flighty` 自动规范化），真实项目接上真实 Demo、真实 GitHub 仓库与运行时 GitHub API 信号（无 Token、6h 缓存、失败回退快照、不阻塞首屏），实验室只保留站内研究与本站源码链接。首页按类型分组、索引新增 `?kind=` 筛选、命令面板改为 `Register / Jump to / Source / Actions`；五块预览板升级为可操作小 Demo（Flightly 机场节点/日期、XCPC 占位格/持久化、Attention token/head、Ledgerline 分类 ±¥10、Typefield 滑块与构图），详情页改为 Background / The problem / 真实入口三层 + 抽屉阅读进度 + 同步编号标题过渡，Back/Forward 可开关案卷。新增 `src/styles/v2.css` 增量层；新增 GitHub、Ledger 步进、V2 交互、缓存/回退、reduced-motion、触屏与外链审计测试。**结果：typecheck 通过；9 files / 60 unit tests passed；89 E2E passed；axe 16 状态 0 violations；Vite build 100 modules（JS gzip 153.68 kB / CSS gzip 32.53 kB）；真实 Chrome 外链 8/8 = 200。** 完整内容、外链清单与部署注意见 [V2-REFINEMENT.md](./V2-REFINEMENT.md)；命令与结果摘要见 `docs/evidence/v3-verification-summary.txt`（原始 `.log` 为本地产物）；外链记录见 `docs/evidence/external-links-audit.txt`。
 
 ### 环境
 

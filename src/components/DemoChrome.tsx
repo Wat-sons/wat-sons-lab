@@ -3,18 +3,19 @@ import { getCategoryById } from '../data/categories';
 import type { Project } from '../data/projects';
 import { useUiCopy } from '../i18n/copy';
 import { useLocale } from '../i18n/locale';
-import { ArrowLeft, ArrowUpRight } from './Icons';
+import { ArrowLeft, ArrowUpRight, ExternalIcon } from './Icons';
 
 export function DemoIntro({ project }: { project: Project }) {
   const { locale } = useLocale();
   const c = useUiCopy();
   const category = getCategoryById(project.categoryId, locale);
+  const isReal = project.kind === 'project';
   return (
     <header className="demo-hero container">
       <p className="eyebrow demo-hero__eyebrow">
         <span className="eyebrow__index">{project.number}</span>
         <span className="eyebrow__line" aria-hidden="true" />
-        <span>{c.demoChrome.liveDemo}</span>
+        <span>{isReal ? c.demoChrome.inPageStudy : c.demoChrome.labExperiment}</span>
         <span className="demo-hero__sep" aria-hidden="true">
           /
         </span>
@@ -34,12 +35,45 @@ export function DemoIntro({ project }: { project: Project }) {
           <span className="demo-hero__case mono">{c.demoChrome.caseLine(project.number, project.code)}</span>
         </div>
       </div>
+      <div className={`demo-context demo-context--${project.kind}`} data-kind={project.kind}>
+        <div className="demo-context__main">
+          <span className={`kind-tag kind-tag--${project.kind}`}>{c.kind[project.kind]}</span>
+          <p>{isReal ? c.demoChrome.studyNoteProject : c.demoChrome.studyNoteLab}</p>
+        </div>
+        <div className="demo-context__links">
+          {project.demoUrl ? (
+            <a
+              className="demo-context__link"
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="link"
+              data-real-demo-link
+            >
+              {c.demoChrome.openRealDemo}
+              <ExternalIcon size={13} />
+            </a>
+          ) : null}
+          <a
+            className="demo-context__link"
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="link"
+            data-source-link
+          >
+            {isReal ? c.demoChrome.openRepo : c.demoChrome.openSource}
+            <ExternalIcon size={13} />
+          </a>
+        </div>
+      </div>
     </header>
   );
 }
 
 export function DemoFooter({ project }: { project: Project }) {
   const c = useUiCopy();
+  const isReal = project.kind === 'project';
   return (
     <footer className="demo-footer">
       <div className="container demo-footer__inner">
@@ -47,13 +81,35 @@ export function DemoFooter({ project }: { project: Project }) {
           <ArrowLeft size={14} />
           {c.demoChrome.backToCase}
         </Link>
-        <p className="demo-footer__note mono">
-          {c.demoChrome.footerNote}
-        </p>
-        <Link to="/" className="text-link" viewTransition data-cursor="link">
-          {c.demoChrome.fullRegister}
-          <ArrowUpRight size={14} />
-        </Link>
+        <p className="demo-footer__note mono">{c.demoChrome.footerNote}</p>
+        <div className="demo-footer__links">
+          {project.demoUrl ? (
+            <a
+              className="text-link"
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="link"
+            >
+              {c.demoChrome.openRealDemo}
+              <ExternalIcon size={13} />
+            </a>
+          ) : null}
+          <a
+            className="text-link"
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="link"
+          >
+            {isReal ? 'GitHub' : c.demoChrome.openSource}
+            <ExternalIcon size={13} />
+          </a>
+          <Link to="/" className="text-link" viewTransition data-cursor="link">
+            {c.demoChrome.fullRegister}
+            <ArrowUpRight size={14} />
+          </Link>
+        </div>
       </div>
     </footer>
   );

@@ -1,0 +1,13 @@
+External link audit — 2026-12-19T13:43:55.648Z
+Checked 8 URLs in real Google Chrome (Playwright, headless), following redirects.
+
+200	https://wat-sons.github.io/flightly/	FLIGHTLY — AERIAL 航线图集
+200	https://wat-sons.github.io/XCPC-VP-Tracker/	XCPC VP 打卡台 · 已 VP 40/160
+200	https://github.com/Wat-sons/flightly	GitHub - Wat-sons/flightly: Personal flight price monitor - Terminal 02 · GitHub
+200	https://github.com/Wat-sons/XCPC-VP-Tracker	GitHub - Wat-sons/XCPC-VP-Tracker: XCPC 虚拟赛(VP)打卡面板 · 数据来自 XCPC-Solutions · GitHub
+200	https://github.com/Wat-sons/wat-sons-lab	GitHub - Wat-sons/wat-sons-lab: WAT-SONS / LAB - an interactive project register: five studies, five live demo
+200	https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/AttentionDemo.tsx	wat-sons-lab/src/routes/demos/AttentionDemo.tsx at main · Wat-sons/wat-sons-lab · GitHub
+200	https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/LedgerDemo.tsx	wat-sons-lab/src/routes/demos/LedgerDemo.tsx at main · Wat-sons/wat-sons-lab · GitHub
+200	https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/TypefieldDemo.tsx	wat-sons-lab/src/routes/demos/TypefieldDemo.tsx at main · Wat-sons/wat-sons-lab · GitHub
+
+All external destinations responded HTTP 200 in Chrome.

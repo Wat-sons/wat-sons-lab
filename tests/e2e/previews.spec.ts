@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { gotoHome } from './helpers';
 
 const PREVIEWS = [
-  { slug: 'flighty', selector: '.flighty__price-line', animation: 'flighty-draw' },
+  { slug: 'flightly', selector: '.flighty__price-line', animation: 'flighty-draw' },
   { slug: 'xcpc-vp-tracker', selector: '.xcpc__cell', animation: 'xcpc-cell' },
   { slug: 'attention-atlas', selector: '.attn__wire', animation: 'art-dash-flow' },
   { slug: 'ledgerline', selector: '.ledger__bar', animation: 'ledger-bar' },
@@ -39,7 +39,7 @@ test('every project plate wakes on hover with its own animation and stops on lea
 });
 
 test('focus wakes a plate, the toggle pins play/pause, and leaving the viewport stops it', async ({ page }) => {
-  const flighty = await bringCardIntoView(page, 'flighty');
+  const flighty = await bringCardIntoView(page, 'flightly');
   await flighty.locator('.work-card__title a').focus();
   await expect(flighty).toHaveAttribute('data-running', 'true');
 
@@ -67,8 +67,8 @@ test('all five plates carry a visible Preview / Demo data label and alt text', a
     const card = await bringCardIntoView(page, preview.slug);
     const dataLabel = card.locator('.art__data');
     await expect(dataLabel).toBeVisible();
-    await expect(dataLabel).toContainText(/Demo data|no uploads/i);
-    await expect(card.locator('.sr-only')).toContainText(/Demo|Illustrat|Rule/i);
+    await expect(dataLabel).toContainText(/Demo data|no uploads|Placeholder|Illustrative/i);
+    await expect(card.locator('.sr-only')).toContainText(/Demo|Illustrat|Rule|Interpretive|Placeholder/i);
     const art = card.locator('.art');
     const box = await art.boundingBox();
     expect(box?.height).toBeGreaterThan(250);
@@ -83,7 +83,7 @@ test.describe('touch interaction', () => {
   test('plates auto-play in view and can be paused and resumed by touch', async ({ page }) => {
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
-    const card = page.locator('#work-flighty');
+    const card = page.locator('#work-flightly');
     await card.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.waitForTimeout(650);
     await expect(card).toHaveAttribute('data-running', 'true');
@@ -111,7 +111,7 @@ test.describe('custom cursor and magnetic pull', () => {
     await expect(page.locator('.cursor')).toHaveAttribute('data-cursor-state', 'default');
     await page.locator('.primary-nav__link', { hasText: 'Index' }).hover();
     await expect(page.locator('.cursor')).toHaveAttribute('data-cursor-state', 'link');
-    const card = await bringCardIntoView(page, 'flighty');
+    const card = await bringCardIntoView(page, 'flightly');
     await card.locator('.work-card__copy').hover();
     await expect(page.locator('.cursor')).toHaveAttribute('data-cursor-state', 'project');
     await expect(page.locator('.cursor__label')).toHaveText('OPEN');
@@ -185,7 +185,7 @@ test.describe('reduced motion', () => {
     await page.waitForTimeout(450);
     expect(await page.locator('.hero').evaluate((node) => (node as HTMLElement).style.getPropertyValue('--mx'))).toBe('0');
 
-    const card = page.locator('#work-flighty');
+    const card = page.locator('#work-flightly');
     await card.scrollIntoViewIfNeeded();
     await page.waitForTimeout(450);
     await card.locator('.work-card__copy').hover();
@@ -202,10 +202,10 @@ test.describe('reduced motion', () => {
     await page.keyboard.press('Control+K');
     await expect(page.locator('#palette-input')).toBeFocused();
     await page.keyboard.press('Escape');
-    const trigger = page.locator('#work-title-flighty a');
+    const trigger = page.locator('#work-title-flightly a');
     await trigger.scrollIntoViewIfNeeded();
     await trigger.click();
-    await expect(page.getByRole('dialog', { name: 'Flighty' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Flightly' })).toBeVisible();
     await page.keyboard.press('Escape');
   });
 });

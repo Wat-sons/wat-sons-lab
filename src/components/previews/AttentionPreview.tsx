@@ -1,6 +1,10 @@
+import { useState } from 'react';
+import { useLocale } from '../../i18n/locale';
+import { usePreviewCopy } from '../../i18n/previewCopy';
 import {
-  ATTENTION_SENTENCES,
+  ATTENTION_HEADS,
   buildAttention,
+  getAttentionSentence,
   headLabel,
   sortedOutgoing,
   topTarget,
@@ -11,26 +15,73 @@ interface PreviewProps {
 }
 
 const SENTENCE_INDEX = 0;
-const HEAD = 2;
-const SOURCE_INDEX = 5;
-const WEIGHTS = buildAttention(SENTENCE_INDEX, HEAD, false);
-const TOKENS = WEIGHTS.tokens;
-const ROW = WEIGHTS.matrix[SOURCE_INDEX];
-const TOP = sortedOutgoing(WEIGHTS, SOURCE_INDEX).slice(0, 3);
-const TOP_TARGET = topTarget(WEIGHTS, SOURCE_INDEX);
 const LEFT_X = 63;
 const RIGHT_X = 237;
 const Y_FOR = (index: number) => 18 + index * 27;
 
+/**
+ * Operable miniature of the attention reader. Choose a token and a head; the wires,
+ * selected row, readout and heat-map all recompute from the same illustrative matrix.
+ * These are illustrative weights, never a trained model's output.
+ */
 export function AttentionPreview({ running }: PreviewProps) {
-  const sentence = ATTENTION_SENTENCES[SENTENCE_INDEX];
-  const maxWeight = Math.max(...ROW);
+  const { locale } = useLocale();
+  const c = usePreviewCopy();
+  const [head, setHead] = useState(2);
+  const [sourceIndex, setSourceIndex] = useState(5);
+  const weights = buildAttention(SENTENCE_INDEX, head, false);
+  const tokens = weights.tokens;
+  const safeSource = Math.min(sourceIndex, tokens.length - 1);
+  const row = weights.matrix[safeSource];
+  const maxWeight = Math.max(...row);
+  const top = sortedOutgoing(weights, safeSource).slice(0, 3);
+  const bestTarget = topTarget(weights, safeSource);
+  const sentence = getAttentionSentence(SENTENCE_INDEX, locale);
 
   return (
-    <div className={`art art--attn ${running ? 'is-running' : ''}`} data-running={running}>
+    <div className={`art art--attn art--interactive ${running ? 'is-running' : ''}`} data-running={running}>
       <div className="art__head">
-        <span className="art__kicker">Attention Atlas / {headLabel(HEAD)}</span>
-        <span className="art__data">Illustrative · Demo data</span>
+        <span className="art__kicker">Attention Atlas / {headLabel(head, locale)}</span>
+        <span className="art__data">{c.attn.data}</span>
+      </div>
+
+      <div className="art__controls art__controls--stack">
+        <div className="art__control-row">
+          <span className="art__mini-label">{c.attn.sourceLabel}</span>
+          <div className="art__chip-group" role="group" aria-label={c.attn.sourceAria}>
+            {tokens.map((token, index) => (
+              <button
+                key={`${token}-${index}`}
+                type="button"
+                className="art__chip art__token-chip"
+                aria-pressed={index === safeSource}
+                aria-label={`${c.attn.sourceLabel}: ${token}`}
+                onClick={() => setSourceIndex(index)}
+                data-token-chip={token}
+              >
+                {token}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="art__control-row">
+          <span className="art__mini-label">{c.attn.headLabel}</span>
+          <div className="art__chip-group" role="group" aria-label={c.attn.headAria}>
+            {ATTENTION_HEADS.map((item) => (
+              <button
+                key={item}
+                type="button"
+                className="art__chip"
+                aria-pressed={item === head}
+                aria-label={headLabel(item, locale)}
+                onClick={() => setHead(item)}
+                data-head-chip={item}
+              >
+                {String(item + 1).padStart(2, '0')}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="attn__stage">
@@ -42,8 +93,8 @@ export function AttentionPreview({ running }: PreviewProps) {
             aria-hidden="true"
             focusable="false"
           >
-            {TOP.map((target, rank) => {
-              const y1 = Y_FOR(SOURCE_INDEX);
+            {top.map((target, rank) => {
+              const y1 = Y_FOR(safeSource);
               const y2 = Y_FOR(target.index);
               const path = `M ${LEFT_X} ${y1} C 122 ${y1}, 178 ${y2}, ${RIGHT_X} ${y2}`;
               const width = 1.3 + target.weight * 9;
@@ -57,32 +108,32 @@ export function AttentionPreview({ running }: PreviewProps) {
                 />
               );
             })}
-            {TOKENS.map((token, index) => {
+            {tokens.map((token, index) => {
               const y = Y_FOR(index);
               return (
                 <g key={`${token}-${index}`}>
-                  <text x="0" y={y + 3} className={`attn__token ${index === SOURCE_INDEX ? 'is-source' : ''}`}>
+                  <text x="0" y={y + 3} className={`attn__token ${index === safeSource ? 'is-source' : ''}`}>
                     {token}
                   </text>
                   <circle
                     cx={LEFT_X}
                     cy={y}
-                    r={index === SOURCE_INDEX ? 4.8 : 3}
-                    className={`attn__node ${index === SOURCE_INDEX ? 'is-source' : ''}`}
+                    r={index === safeSource ? 4.8 : 3}
+                    className={`attn__node ${index === safeSource ? 'is-source' : ''}`}
                   />
                   <text
                     x="300"
                     y={y + 3}
                     textAnchor="end"
-                    className={`attn__token attn__token--right ${index === TOP_TARGET?.index ? 'is-target' : ''}`}
+                    className={`attn__token attn__token--right ${index === bestTarget?.index ? 'is-target' : ''}`}
                   >
                     {token}
                   </text>
                   <circle
                     cx={RIGHT_X}
                     cy={y}
-                    r={index === TOP_TARGET?.index ? 4.8 : 3}
-                    className={`attn__node attn__node--right ${index === TOP_TARGET?.index ? 'is-target' : ''}`}
+                    r={index === bestTarget?.index ? 4.8 : 3}
+                    className={`attn__node attn__node--right ${index === bestTarget?.index ? 'is-target' : ''}`}
                   />
                 </g>
               );
@@ -97,18 +148,20 @@ export function AttentionPreview({ running }: PreviewProps) {
         </div>
 
         <div className="attn__matrix-wrap">
-          <span className="art__label">6 × 6 / row {SOURCE_INDEX + 1}</span>
+          <span className="art__label">
+            {tokens.length} × {tokens.length} / row {safeSource + 1}
+          </span>
           <div
             className="attn__matrix"
-            style={{ '--n': TOKENS.length } as React.CSSProperties}
+            style={{ '--n': tokens.length } as React.CSSProperties}
             aria-hidden="true"
           >
-            {WEIGHTS.matrix.map((row, rowIndex) =>
-              row.map((weight, colIndex) => (
+            {weights.matrix.map((matrixRow, rowIndex) =>
+              matrixRow.map((weight, colIndex) => (
                 <span
                   key={`${rowIndex}-${colIndex}`}
-                  className={`attn__cell ${rowIndex === SOURCE_INDEX ? 'is-active' : ''} ${
-                    rowIndex === SOURCE_INDEX && weight === maxWeight ? 'is-peak' : ''
+                  className={`attn__cell ${rowIndex === safeSource ? 'is-active' : ''} ${
+                    rowIndex === safeSource && weight === maxWeight ? 'is-peak' : ''
                   }`}
                   style={{ '--w': weight, '--i': colIndex } as React.CSSProperties}
                 />
@@ -125,19 +178,19 @@ export function AttentionPreview({ running }: PreviewProps) {
 
       <div className="attn__readout">
         <span>
-          <span className="art__label">Source</span> <strong>{TOKENS[SOURCE_INDEX]}</strong>
+          <span className="art__label">{c.attn.source}</span> <strong>{tokens[safeSource]}</strong>
         </span>
         <span>
-          <span className="art__label">Top target</span>{' '}
+          <span className="art__label">{c.attn.topTarget}</span>{' '}
           <strong>
-            {TOP_TARGET?.token} · {(TOP_TARGET?.weight ?? 0).toFixed(2)}
+            {bestTarget?.token} · {(bestTarget?.weight ?? 0).toFixed(2)}
           </strong>
         </span>
       </div>
 
       <div className="art__foot">
         <span>“{sentence.tokens.join(' ')}”</span>
-        <span>Not a trained model</span>
+        <span>{c.attn.foot}</span>
       </div>
     </div>
   );

@@ -3,7 +3,7 @@ import type { ProjectSlug } from '../data/projects';
 export function ProjectMark({ slug }: { slug: ProjectSlug }) {
   return (
     <svg className="project-mark" viewBox="0 0 72 44" aria-hidden="true" focusable="false">
-      {slug === 'flighty' ? (
+      {slug === 'flightly' ? (
         <>
           <path d="M8 28C24 4 46 6 64 24" className="project-mark__line" />
           <path d="M8 28C30 34 44 22 64 24" className="project-mark__line project-mark__line--soft" />

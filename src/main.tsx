@@ -12,6 +12,7 @@ import './styles/previews.css';
 import './styles/overlays.css';
 import './styles/demos.css';
 import './styles/i18n.css';
+import './styles/v2.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(

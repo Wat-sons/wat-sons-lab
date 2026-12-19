@@ -44,7 +44,7 @@ test.describe('Mobile + touch', () => {
     expect(paletteBox?.width).toBeGreaterThan(350);
     expect(paletteBox?.x).toBeGreaterThanOrEqual(0);
     expect((paletteBox?.x ?? 0) + (paletteBox?.width ?? 0)).toBeLessThanOrEqual(390);
-    await page.locator('#palette-input').fill('atlas');
+    await page.locator('#palette-input').fill('attention');
     await page.locator('.palette__option').first().tap();
     const detail = page.getByRole('dialog', { name: 'Attention Atlas' });
     await expect(detail).toBeVisible();
@@ -86,7 +86,7 @@ test.describe('Mobile + touch', () => {
   });
 
   test('all five live demos fit the mobile viewport and remain usable by touch', async ({ page }) => {
-    for (const path of ['/demo/flighty', '/demo/xcpc-vp-tracker', '/demo/attention-atlas', '/demo/ledgerline', '/demo/typefield']) {
+    for (const path of ['/demo/flightly', '/demo/xcpc-vp-tracker', '/demo/attention-atlas', '/demo/ledgerline', '/demo/typefield']) {
       await page.goto(path, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(250);
@@ -101,7 +101,7 @@ test.describe('Mobile + touch', () => {
       await expect(page.locator('.demo-footer .text-link').first()).toBeVisible();
     }
 
-    await page.goto('/demo/flighty', { waitUntil: 'networkidle' });
+    await page.goto('/demo/flightly', { waitUntil: 'networkidle' });
     const reading = page.locator('.fare-readout__cell').first().locator('strong');
     const before = await reading.innerText();
     await page.locator('.fare-toolbar .segment', { hasText: 'PVG → SIN' }).tap();

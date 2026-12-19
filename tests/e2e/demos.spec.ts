@@ -1,14 +1,17 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Flighty — Fare field', () => {
+test.describe('Flightly — In-page fare field', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/demo/flighty', { waitUntil: 'networkidle' });
+    await page.goto('/demo/flightly', { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
   });
 
   test('has an honest demo label, route/window controls and a truthful readout', async ({ page }) => {
-    await expect(page.locator('h1')).toHaveText('Flighty');
-    await expect(page.locator('.demo-data-badge')).toContainText('Preview · Demo data — no live fares');
+    await expect(page.locator('h1')).toHaveText('Flightly');
+    await expect(page.locator('.demo-data-badge')).toContainText('In-page simulation');
+    await expect(page.locator('.demo-context')).toContainText('compact, simulated study');
+    await expect(page.locator('.demo-context')).toContainText('Open the real demo');
+    await expect(page.locator('.demo-context')).toContainText('GitHub repository');
     await expect(page.locator('.demo-hero')).not.toContainText(/live price|book now|real-time/i);
     await expect(page.locator('.fare-chart__head')).toContainText('Shanghai → Tokyo');
     await expect(page.locator('.fare-chart__head')).toContainText('30-day preview');
@@ -18,6 +21,14 @@ test.describe('Flighty — Fare field', () => {
     await expect(page.locator('.fare-compare.is-active')).toContainText('SHA → HND');
     await expect(page.locator('.fare-toolbar .segment', { hasText: 'SHA → HND' })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.fare-toolbar .segment', { hasText: '30 days' })).toHaveAttribute('aria-pressed', 'true');
+
+    // Airport nodes are real route controls in the full in-page study.
+    const nodes = page.locator('.fare-node');
+    await expect(nodes).toHaveCount(3);
+    await page.locator('.fare-node[data-node-route="pvg-sin"]').click();
+    await expect(page.locator('.fare-node[data-node-route="pvg-sin"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.fare-chart__head')).toContainText('Shanghai → Singapore');
+    await expect(page.locator('.fare-toolbar .segment', { hasText: 'PVG → SIN' })).toHaveAttribute('aria-pressed', 'true');
 
     await page.locator('.fare-toolbar .segment', { hasText: 'PVG → SIN' }).click();
     await expect(page.locator('.fare-chart__head')).toContainText('Shanghai → Singapore');
@@ -63,7 +74,7 @@ test.describe('XCPC-VP-Tracker — Practice session', () => {
     await page.goto('/demo/xcpc-vp-tracker', { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator('h1')).toHaveText('XCPC-VP-Tracker');
-    await expect(page.locator('.demo-data-badge')).toContainText('Demo set 01 · local only');
+    await expect(page.locator('.demo-data-badge')).toContainText('In-page study');
     const rows = page.locator('.problem-row');
     await expect(rows).toHaveCount(10);
     await expect(page.locator('.xcpc-readout__big strong')).toHaveText('04');
@@ -168,7 +179,7 @@ test.describe('Ledgerline — Weekly ledger', () => {
     await expect(addButton).toBeDisabled();
 
     await page.getByLabel('Amount (CNY)').fill('68.50');
-    await page.getByLabel('Category').selectOption('Food');
+    await page.getByLabel('Category', { exact: true }).selectOption('Food');
     await expect(addButton).toBeEnabled();
     await addButton.click();
     await expect(entries).toHaveCount(7);
@@ -209,6 +220,38 @@ test.describe('Ledgerline — Weekly ledger', () => {
     await page.locator('.ledger-demo__reset').click();
     await expect(page.locator('.entry')).toHaveCount(6);
     await expect(page.locator('[data-ledger-total]')).toHaveText('¥992.40');
+  });
+
+  test('category amounts can be adjusted by stepper, recompute the total and persist locally', async ({ page }) => {
+    await page.goto('/demo/ledgerline', { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    const total = page.locator('[data-ledger-total]');
+    const adjust = page.locator('.ledger-adjust');
+    await expect(adjust).toBeVisible();
+    await expect(adjust.locator('.ledger-adjust__row')).toHaveCount(5);
+    await expect(total).toHaveText('¥992.40');
+    await expect(page.locator('.ledger-demo__reset')).toBeDisabled();
+
+    const studioRow = page.locator('.ledger-adjust__row[data-adjust-row="Studio"]');
+    await expect(studioRow.locator('.ledger-adjust__amount')).toHaveText('¥520.00');
+    await studioRow.locator('[data-adjust="increase"]').click();
+    await expect(total).toHaveText('¥1,002.40');
+    await expect(studioRow.locator('.ledger-adjust__amount')).toHaveText('¥530.00');
+    await expect(page.locator('.ledger-demo__reset')).toBeEnabled();
+    expect(await page.evaluate(() => localStorage.getItem('wat-ledger-demo-v1'))).toContain('530');
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(page.locator('[data-ledger-total]')).toHaveText('¥1,002.40');
+    await expect(page.locator('.ledger-adjust__row[data-adjust-row="Studio"] .ledger-adjust__amount')).toHaveText(
+      '¥530.00',
+    );
+
+    await page.locator('.ledger-adjust__row[data-adjust-row="Studio"] [data-adjust="decrease"]').click();
+    await expect(page.locator('[data-ledger-total]')).toHaveText('¥992.40');
+    await expect(page.locator('.ledger-adjust__row[data-adjust-row="Studio"] .ledger-adjust__amount')).toHaveText(
+      '¥520.00',
+    );
+    await expect(page.locator('.ledger-demo__reset')).toBeDisabled();
   });
 });
 

@@ -28,6 +28,8 @@ interface FlightyCopy {
   sectionLabel: string;
   routeLegend: string;
   routeGroupLabel: string;
+  routeNodesLegend: string;
+  routeNodesGroupLabel: string;
   windowLegend: string;
   windowGroupLabel: string;
   days: (days: number) => string;
@@ -61,9 +63,11 @@ interface FlightyCopy {
 
 const COPY: Record<Locale, FlightyCopy> = {
   en: {
-    sectionLabel: 'Flighty fare field demo',
+    sectionLabel: 'Flighty in-page simulated fare study',
     routeLegend: 'Route / demo',
     routeGroupLabel: 'Choose a preview route',
+    routeNodesLegend: 'Airport nodes / simulated',
+    routeNodesGroupLabel: 'Switch the simulated route by airport nodes',
     windowLegend: 'Booking window',
     windowGroupLabel: 'Choose a booking window',
     days: (days) => `${days} days`,
@@ -104,9 +108,11 @@ const COPY: Record<Locale, FlightyCopy> = {
     announceDay: (date, fare) => `${date}: ${fare} preview fare.`,
   },
   zh: {
-    sectionLabel: 'Flighty 票价场演示',
+    sectionLabel: 'Flighty 页内模拟票价研究',
     routeLegend: '航线 / 演示',
     routeGroupLabel: '选择预览航线',
+    routeNodesLegend: '机场节点 / 模拟',
+    routeNodesGroupLabel: '通过机场节点切换模拟航线',
     windowLegend: '预订窗口',
     windowGroupLabel: '选择预订窗口',
     days: (days) => `${days} 天`,
@@ -303,6 +309,33 @@ export function FlightyDemo() {
               ))}
             </div>
           </fieldset>
+        </div>
+
+        <div className="fare-nodes" role="group" aria-label={c.routeNodesGroupLabel}>
+          <span className="mono fare-nodes__label">{c.routeNodesLegend}</span>
+          <div className="fare-nodes__list">
+            {FLIGHTY_ROUTES.map((item) => {
+              const nodeRoute = getFlightRoute(item.id, locale);
+              const selected = routeId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`fare-node ${selected ? 'is-active' : ''}`}
+                  aria-pressed={selected}
+                  onClick={() => selectRoute(item.id)}
+                  data-cursor="link"
+                  data-node-route={item.id}
+                >
+                  <span className="fare-node__dot" aria-hidden="true" />
+                  <strong>{nodeRoute.from}</strong>
+                  <span aria-hidden="true">→</span>
+                  <strong>{nodeRoute.to}</strong>
+                  <span className="fare-node__city">{nodeRoute.city}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="fare-readout">

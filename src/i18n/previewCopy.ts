@@ -1,0 +1,131 @@
+import { useLocale } from './locale';
+
+const en = {
+  reset: 'Reset plate',
+  flighty: {
+    kicker: 'Flightly / Simulated fare field',
+    data: 'Simulation · demo data',
+    routesAria: 'Simulated routes — pick an airport pair',
+    routeAria: (from: string, to: string, city: string) => `Simulate ${from} to ${to}, ${city}`,
+    chartAria: 'Simulated fare curve. Click a day, or use the left and right arrow keys.',
+    chartValue: (date: string, fare: string) => `${date}: simulated fare ${fare}`,
+    reading: (date: string) => `Reading / ${date}`,
+    low: (fare: string) => `Low ${fare}`,
+    window: '30-day simulated window',
+    foot: 'Simulated study · not recorded fares',
+  },
+  xcpc: {
+    kicker: 'XCPC-VP / In-page sample',
+    data: 'Placeholder tiles · local state',
+    gridAria: 'Placeholder practice matrix. Arrow keys move, Space toggles a tile.',
+    cellAria: (label: string, solved: boolean) => `Tile ${label}: ${solved ? 'solved' : 'open'}`,
+    progress: 'Solved',
+    fraction: (solved: number, total: number) => `${solved} / ${total}`,
+    stats: { tiles: 'Tiles', solved: 'Solved', open: 'Open' },
+    trail: 'PLACEHOLDER TRAIL · DEMO',
+    foot: (total: number) => `${total} placeholder tiles · no judge`,
+  },
+  attn: {
+    data: 'Illustrative · demo data',
+    sourceAria: 'Choose a source token for the illustrative attention view',
+    sourceLabel: 'Source token',
+    headAria: 'Choose an illustrative attention head',
+    headLabel: 'Head',
+    source: 'Source',
+    topTarget: 'Top target',
+    foot: 'Not a trained model',
+  },
+  ledger: {
+    kicker: 'Ledgerline / Sample week',
+    data: 'Demo data · local state',
+    total: 'Week total / CNY',
+    budget: (amount: string) => `Demo budget ${amount}`,
+    left: (amount: string) => `${amount} left`,
+    over: (amount: string) => `Over by ${amount}`,
+    decrease: (category: string, amount: string) => `Decrease ${category} by ${amount}`,
+    increase: (category: string, amount: string) => `Increase ${category} by ${amount}`,
+    foot: 'Sample week · no bank connection',
+  },
+  type: {
+    kicker: 'Typefield / Specimen 001',
+    data: 'Rule-based · no uploads',
+    size: 'Font size',
+    weight: 'Font weight',
+    tracking: 'Letter spacing',
+    modeAria: 'Composition mode',
+    modes: { still: 'Still', echo: 'Echo', tilt: 'Tilt' },
+    sizeValue: (size: number) => `${size}px`,
+    weightValue: (weight: number) => `${weight}`,
+    trackingValue: (value: string) => value,
+    foot: 'Archivo variable · rules only',
+  },
+};
+
+const zh: typeof en = {
+  reset: '重置展板',
+  flighty: {
+    kicker: 'Flightly / 模拟票价场',
+    data: '模拟 · 演示数据',
+    routesAria: '模拟航线——选择一对机场',
+    routeAria: (from, to, city) => `模拟 ${from} 到 ${to}，${city}`,
+    chartAria: '模拟票价曲线。点击某一天，或按左右方向键读取。',
+    chartValue: (date, fare) => `${date}：模拟票价 ${fare}`,
+    reading: (date) => `读数 / ${date}`,
+    low: (fare) => '低点 ' + fare,
+    window: '30 天模拟窗口',
+    foot: '模拟研究 · 非已采集票价',
+  },
+  xcpc: {
+    kicker: 'XCPC-VP / 页内样本',
+    data: '占位方格 · 本地状态',
+    gridAria: '占位练习矩阵。方向键移动，空格切换方格。',
+    cellAria: (label, solved) => `第 ${label} 格：${solved ? '已解' : '未解'}`,
+    progress: '已解',
+    fraction: (solved, total) => `${solved} / ${total}`,
+    stats: { tiles: '方格', solved: '已解', open: '未解' },
+    trail: '占位轨迹 · 演示',
+    foot: (total) => total + ' 个占位方格 · 未连接评测',
+  },
+  attn: {
+    data: '说明性 · 演示数据',
+    sourceAria: '为说明性注意力视图选择一个源词元',
+    sourceLabel: '源词元',
+    headAria: '选择一个说明性注意力头',
+    headLabel: '注意力头',
+    source: '源词元',
+    topTarget: '最高权重目标',
+    foot: '非训练模型',
+  },
+  ledger: {
+    kicker: 'Ledgerline / 示例周',
+    data: '演示数据 · 本地状态',
+    total: '周合计 / CNY',
+    budget: (amount) => `演示预算 ${amount}`,
+    left: (amount) => `剩余 ${amount}`,
+    over: (amount) => `超出 ${amount}`,
+    decrease: (category, amount) => `将${category}减少 ${amount}`,
+    increase: (category, amount) => `将${category}增加 ${amount}`,
+    foot: '示例周 · 未连接银行',
+  },
+  type: {
+    kicker: 'Typefield / 样本 001',
+    data: '规则驱动 · 零上传',
+    size: '字号',
+    weight: '字重',
+    tracking: '字距',
+    modeAria: '构图模式',
+    modes: { still: '静止', echo: '重影', tilt: '倾斜' },
+    sizeValue: (size) => `${size}px`,
+    weightValue: (weight) => `${weight}`,
+    trackingValue: (value) => value,
+    foot: 'Archivo variable · 仅规则',
+  },
+};
+
+export const PREVIEW_COPY = { en, zh };
+export type PreviewCopy = typeof en;
+
+export function usePreviewCopy(): PreviewCopy {
+  const { locale } = useLocale();
+  return PREVIEW_COPY[locale];
+}

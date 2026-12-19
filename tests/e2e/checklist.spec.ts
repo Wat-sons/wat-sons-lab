@@ -41,7 +41,7 @@ test('mouse tracking: cursor follows the pointer, shows distinct states and hide
   const linkScale = Number(await page.locator('.cursor__ring-visual').evaluate((node) => getComputedStyle(node).scale));
   expect(linkScale).toBeGreaterThan(defaultScale);
 
-  const card = page.locator('#work-flighty');
+  const card = page.locator('#work-flightly');
   await card.scrollIntoViewIfNeeded();
   await page.waitForTimeout(350);
   const copyBox = await card.locator('.work-card__copy').boundingBox();
@@ -211,7 +211,7 @@ test('background motion pauses when the window loses focus or the tab is hidden,
   const mxAfterFocus = await page.locator('.hero').evaluate((node) => (node as HTMLElement).style.getPropertyValue('--mx'));
   expect(mxAfterFocus).not.toBe(mxBefore);
 
-  const card = page.locator('#work-flighty');
+  const card = page.locator('#work-flightly');
   await card.scrollIntoViewIfNeeded();
   await page.waitForTimeout(450);
   await card.locator('.work-card__copy').hover();
@@ -257,7 +257,7 @@ test('all internal links, section anchors and external GitHub destinations are r
   const pages = [
     '/',
     '/?category=tools&q=fare',
-    '/demo/flighty',
+    '/demo/flightly',
     '/demo/xcpc-vp-tracker',
     '/demo/attention-atlas',
     '/demo/ledgerline',
@@ -295,8 +295,8 @@ test('all internal links, section anchors and external GitHub destinations are r
     await page.evaluate(() => document.fonts.ready);
     await collect();
   }
-  // Case files contain the live-demo links and the GitHub search entries.
-  for (const slug of ['flighty', 'xcpc-vp-tracker', 'attention-atlas', 'ledgerline', 'typefield']) {
+  // Case files contain the real demo/repo doors and the in-register source links.
+  for (const slug of ['flightly', 'xcpc-vp-tracker', 'attention-atlas', 'ledgerline', 'typefield']) {
     await page.goto(`${base}/?project=${slug}`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.detail')).toBeVisible();
     await collect();
@@ -315,16 +315,23 @@ test('all internal links, section anchors and external GitHub destinations are r
     }),
   );
 
-  // Every external link is GitHub, including all five case-file search links + footer.
-  expect(external.size).toBeGreaterThanOrEqual(6);
-  for (const url of external) expect(url, url).toMatch(/^https:\/\/github\.com\//);
-  for (const slugQuery of [
-    'flight+fare+tracker+react',
-    'XCPC+VP+tracker+competitive+programming',
-    'transformer+attention+visualization',
-    'personal+ledger+finance+react',
-    'variable+font+playground+react',
+  // External destinations: two real GitHub repositories, two real public builds,
+  // three in-register lab sources and the site's own repository. No search fallbacks.
+  expect(external.size).toBeGreaterThanOrEqual(8);
+  for (const url of external) {
+    expect(url, url).toMatch(/^https:\/\/(?:github\.com\/Wat-sons\/|wat-sons\.github\.io\/)/);
+    expect(url, url).not.toContain('github.com/search');
+  }
+  for (const expected of [
+    'https://wat-sons.github.io/flightly/',
+    'https://wat-sons.github.io/XCPC-VP-Tracker/',
+    'https://github.com/Wat-sons/flightly',
+    'https://github.com/Wat-sons/XCPC-VP-Tracker',
+    'https://github.com/Wat-sons/wat-sons-lab',
+    'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/AttentionDemo.tsx',
+    'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/LedgerDemo.tsx',
+    'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/TypefieldDemo.tsx',
   ]) {
-    expect([...external].some((url) => url.includes(slugQuery) && url.includes('type=repositories')), slugQuery).toBe(true);
+    expect([...external], expected).toContain(expected);
   }
 });

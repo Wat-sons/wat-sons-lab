@@ -14,7 +14,7 @@ test('Ctrl+K opens a command register with groups, hints and input focus; Escape
   await expect(page.locator('.palette__meta [role="status"]')).toHaveText('17 commands');
   await expect(page.locator('.palette__option')).toHaveCount(17);
   await expect(page.getByRole('listbox', { name: 'Commands' })).toBeVisible();
-  for (const label of ['Projects', 'Jump to', 'GitHub search', 'Actions']) {
+  for (const label of ['Register', 'Jump to', 'Source', 'Actions']) {
     await expect(dialog.locator('.palette__group-label').filter({ hasText: label })).toBeVisible();
   }
   await expect(dialog.locator('.palette__foot')).toContainText('Select');
@@ -44,10 +44,10 @@ test('category chips filter projects and GitHub commands; arrows move selection;
   await expect(page.locator('.palette__meta [role="status"]')).toHaveText('4 commands in TOOLS');
   await expect(options).toHaveCount(4);
   await expect(options.locator('.palette__option-title')).toHaveText([
-    'Flighty',
+    'Flightly',
     'Ledgerline',
-    'Search GitHub — Flighty',
-    'Search GitHub — Ledgerline',
+    'GitHub repository — Flightly',
+    'Source in this register — Ledgerline',
   ]);
   await expect(page.locator('[data-palette-category="tools"]')).toHaveAttribute('aria-pressed', 'true');
 
@@ -77,10 +77,10 @@ test('category chips filter projects and GitHub commands; arrows move selection;
 
 test('searching a project and pressing Enter opens it; reopening starts clean', async ({ page }) => {
   await openPaletteFromHeader(page);
-  await page.locator('#palette-input').fill('atlas');
+  await page.locator('#palette-input').fill('attention');
   await expect(page.locator('.palette__option-title')).toHaveText([
     'Attention Atlas',
-    'Search GitHub — Attention Atlas',
+    'Source in this register — Attention Atlas',
   ]);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog', { name: 'Attention Atlas' })).toBeVisible();
@@ -105,20 +105,19 @@ test('Jump to section closes the palette, scrolls, updates hash and current-area
   await expect.poll(async () => page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
 });
 
-test('GitHub commands open a real GitHub search in a new tab and close the palette', async ({ page }) => {
+test('source commands open the real repository in a new tab and close the palette', async ({ page }) => {
   await page.context().route('https://github.com/**', (route) =>
     route.fulfill({ status: 200, contentType: 'text/html', body: '<title>GitHub search — offline test stub</title><p>stub</p>' }),
   );
   await openPaletteFromHeader(page);
-  await page.locator('#palette-input').fill('github');
+  await page.locator('#palette-input').fill('repository');
   await expect(page.locator('.palette__meta [role="status"]')).toHaveText('5 commands');
   await expect(page.locator('.palette__option')).toHaveCount(5);
+  await expect(page.locator('.palette__option-title').first()).toHaveText('GitHub repository — Flightly');
   const popupPromise = page.waitForEvent('popup');
   await page.keyboard.press('Enter');
   const popup = await popupPromise;
-  await expect.poll(() => popup.url(), { timeout: 8000 }).toContain('github.com/search?q=');
-  expect(popup.url()).toContain('flight+fare+tracker+react');
-  expect(popup.url()).toContain('type=repositories');
+  await expect.poll(() => popup.url(), { timeout: 8000 }).toBe('https://github.com/Wat-sons/flightly');
   await popup.close();
   await expect(page.locator('.palette')).toHaveCount(0);
   await expect(page.locator('.site-header .palette-trigger')).toBeFocused();
@@ -153,8 +152,8 @@ test('empty state is explicit and resettable; Enter is a no-op when nothing matc
   await expect(page.locator('.detail')).toHaveCount(0);
 
   await page.locator('[data-palette-category="experiments"]').click();
-  await input.fill('flighty');
-  await expect(page.locator('.palette__empty-title')).toHaveText('No commands found for “flighty”.');
+  await input.fill('flightly');
+  await expect(page.locator('.palette__empty-title')).toHaveText('No commands found for “flightly”.');
   await expect(page.locator('.palette__empty-text')).toContainText('EXPERIMENTS');
   await page.getByRole('button', { name: 'Reset menu' }).click();
   await expect(input).toHaveValue('');
@@ -181,11 +180,11 @@ test('Tab is trapped in the palette and real controls cycle in order', async ({ 
 });
 
 test('the palette is global: it opens on a demo, opens a project, and jumps to a home section', async ({ page }) => {
-  await page.goto('/demo/flighty', { waitUntil: 'networkidle' });
+  await page.goto('/demo/flightly', { waitUntil: 'networkidle' });
   await page.keyboard.press('Control+K');
   await expect(page.locator('.palette')).toBeVisible();
   await expect(page.locator('#palette-input')).toBeFocused();
-  await page.locator('#palette-input').fill('atlas');
+  await page.locator('#palette-input').fill('attention');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/\?project=attention-atlas$/);
   await expect(page.getByRole('dialog', { name: 'Attention Atlas' })).toBeVisible();

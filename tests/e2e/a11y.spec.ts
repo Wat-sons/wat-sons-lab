@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { stubGitHub } from './helpers';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
@@ -9,6 +10,7 @@ async function analyze(page: Page) {
 
 test('home, palette, detail, dark mode and mobile pass axe with no violations', async ({ page }) => {
   test.setTimeout(60_000);
+  await stubGitHub(page);
   await page.goto('/', { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   expect((await analyze(page)).violations).toEqual([]);
@@ -26,8 +28,8 @@ test('home, palette, detail, dark mode and mobile pass axe with no violations', 
   await page.keyboard.press('Escape');
   await expect(page.locator('.palette')).toHaveCount(0);
 
-  await page.locator('#work-title-flighty a').scrollIntoViewIfNeeded();
-  await page.locator('#work-title-flighty a').click();
+  await page.locator('#work-title-flightly a').scrollIntoViewIfNeeded();
+  await page.locator('#work-title-flightly a').click();
   await expect(page.locator('.detail')).toBeVisible();
   await page.waitForTimeout(700);
   expect((await analyze(page)).violations).toEqual([]);
@@ -35,7 +37,7 @@ test('home, palette, detail, dark mode and mobile pass axe with no violations', 
 
 test('all five demos and the 404 page pass axe', async ({ page }) => {
   test.setTimeout(90_000);
-  for (const path of ['/demo/flighty', '/demo/xcpc-vp-tracker', '/demo/attention-atlas', '/demo/ledgerline', '/demo/typefield', '/demo/nope']) {
+  for (const path of ['/demo/flightly', '/demo/xcpc-vp-tracker', '/demo/attention-atlas', '/demo/ledgerline', '/demo/typefield', '/demo/nope']) {
     await page.goto(path, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(250);

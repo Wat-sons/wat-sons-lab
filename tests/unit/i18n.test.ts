@@ -12,15 +12,40 @@ describe('localized register data', () => {
     const zh = getProjects('zh');
     expect(en).toBe(PROJECTS);
     expect(zh).toHaveLength(5);
-    expect(en[0].tagline).toBe('A calmer way to read a fare.');
-    expect(zh[0].tagline).toBe('更从容地读懂一张票价。');
-    expect(zh[0].intro).toHaveLength(2);
+    expect(en[0].tagline).toBe('A personal flight price atlas.');
+    expect(zh[0].tagline).toBe('只给一个人使用的机票价格观测图集。');
+    expect(zh[0].background).toHaveLength(2);
+    expect(zh[0].problem).toHaveLength(2);
     expect(zh.every((project) => /[\u4e00-\u9fff]/.test(project.summary))).toBe(true);
-    expect(getProjectBySlug('flighty', 'zh')?.demoTitle).toBe('票价场');
+    expect(getProjectBySlug('flightly', 'zh')?.demoTitle).toBe('页内票价场');
     expect(getProjectBySlug('unknown', 'zh')).toBeUndefined();
-    // Project titles remain the brand names; IDs/codes and links never change.
+    // Project titles, slugs, real links and repo facts never change with language.
     expect(zh.map((project) => project.slug)).toEqual(en.map((project) => project.slug));
-    expect(zh.map((project) => project.githubUrl)).toEqual(en.map((project) => project.githubUrl));
+    expect(zh.map((project) => project.repoUrl)).toEqual(en.map((project) => project.repoUrl));
+    expect(zh.map((project) => project.demoUrl)).toEqual(en.map((project) => project.demoUrl));
+    expect(zh[0].github).toEqual(en[0].github);
+    expect(zh[0].kind).toBe('project');
+    expect(zh[2].kind).toBe('lab');
+  });
+
+  it('provides the verified real-project facts and honest lab labelling', () => {
+    expect(getProjectBySlug('flightly')?.repoUrl).toBe('https://github.com/Wat-sons/flightly');
+    expect(getProjectBySlug('flightly')?.demoUrl).toBe('https://wat-sons.github.io/flightly/');
+    expect(getProjectBySlug('xcpc-vp-tracker')?.repoUrl).toBe(
+      'https://github.com/Wat-sons/XCPC-VP-Tracker',
+    );
+    expect(getProjectBySlug('xcpc-vp-tracker')?.demoUrl).toBe(
+      'https://wat-sons.github.io/XCPC-VP-Tracker/',
+    );
+    for (const slug of ['attention-atlas', 'ledgerline', 'typefield']) {
+      const project = getProjectBySlug(slug);
+      expect(project?.kind).toBe('lab');
+      expect(project?.demoUrl).toBeUndefined();
+      expect(project?.github).toBeUndefined();
+      expect(project?.repoUrl).toContain('github.com/Wat-sons/wat-sons-lab/blob/main/');
+    }
+    expect(getProjectBySlug('flightly')?.github?.repo).toBe('Wat-sons/flightly');
+    expect(getProjectBySlug('xcpc-vp-tracker')?.github?.language).toBe('JavaScript');
   });
 
   it('localizes categories and sections without changing their IDs', () => {
@@ -42,27 +67,50 @@ describe('Chinese search and filtering', () => {
   const zh = getProjects('zh');
 
   it('finds projects by Chinese keywords as well as their English material', () => {
-    expect(filterProjects(zh, { category: 'all', query: '机票' }, 'zh').map((p) => p.slug)).toEqual(['flighty']);
-    expect(filterProjects(zh, { category: 'all', query: '小钱' }, 'zh').map((p) => p.slug)).toEqual(['ledgerline']);
-    expect(filterProjects(zh, { category: 'all', query: '账本' }, 'zh').map((p) => p.slug)).toEqual([
+    expect(filterProjects(zh, { category: 'all', query: '机票', kind: 'all' }, 'zh').map((p) => p.slug)).toEqual([
+      'flightly',
+    ]);
+    expect(filterProjects(zh, { category: 'all', query: '小钱', kind: 'all' }, 'zh').map((p) => p.slug)).toEqual([
+      'ledgerline',
+    ]);
+    expect(filterProjects(zh, { category: 'all', query: '账本', kind: 'all' }, 'zh').map((p) => p.slug)).toEqual([
+      'ledgerline',
+    ]);
+    expect(filterProjects(zh, { category: 'all', query: 'fare', kind: 'all' }, 'zh').map((p) => p.slug)).toEqual([
+      'flightly',
+    ]);
+    expect(
+      filterProjects(zh, { category: 'all', query: 'type', kind: 'all' }, 'zh').map((p) => p.slug),
+    ).toContain('typefield');
+    expect(filterProjects(zh, { category: 'tools', query: '', kind: 'all' }, 'zh').map((p) => p.slug)).toEqual([
+      'flightly',
+      'ledgerline',
+    ]);
+    expect(filterProjects(zh, { category: 'experiments', query: 'flightly', kind: 'all' }, 'zh')).toEqual([]);
+    expect(filterProjects(zh, { category: 'all', query: '', kind: 'lab' }, 'zh').map((p) => p.slug)).toEqual([
+      'attention-atlas',
+      'ledgerline',
+      'typefield',
+    ]);
+    expect(filterProjects(zh, { category: 'all', query: '', kind: 'project' }, 'zh').map((p) => p.slug)).toEqual([
+      'flightly',
       'xcpc-vp-tracker',
-      'ledgerline',
     ]);
-    expect(filterProjects(zh, { category: 'all', query: 'fare' }, 'zh').map((p) => p.slug)).toEqual(['flighty']);
-    expect(filterProjects(zh, { category: 'all', query: 'type' }, 'zh').map((p) => p.slug)).toContain('typefield');
-    expect(filterProjects(zh, { category: 'tools', query: '' }, 'zh').map((p) => p.slug)).toEqual([
-      'flighty',
-      'ledgerline',
-    ]);
-    expect(filterProjects(zh, { category: 'experiments', query: 'flighty' }, 'zh')).toEqual([]);
   });
 
   it('describes empty Chinese results without falling back to English', () => {
-    expect(describeEmptyResult({ category: 'experiments', query: 'flight' }, '实验', 'zh')).toContain('实验');
-    expect(describeEmptyResult({ category: 'all', query: 'zzzz' }, '全部', 'zh')).toBe(
+    expect(
+      describeEmptyResult({ category: 'experiments', query: 'flight', kind: 'all' }, '实验', 'zh'),
+    ).toContain('实验');
+    expect(describeEmptyResult({ category: 'all', query: 'zzzz', kind: 'all' }, '全部', 'zh')).toBe(
       '没有与“zzzz”匹配的项目。',
     );
-    expect(describeEmptyResult({ category: 'all', query: '' }, '全部', 'zh')).toBe('没有符合这些筛选条件的项目。');
+    expect(describeEmptyResult({ category: 'all', query: '', kind: 'all' }, '全部', 'zh')).toBe(
+      '没有符合这些筛选条件的项目。',
+    );
+    expect(describeEmptyResult({ category: 'experiments', query: '', kind: 'project' }, '实验', 'zh')).toBe(
+      '「实验」下还没有归档任何项目。',
+    );
   });
 });
 
@@ -71,7 +119,7 @@ describe('localized command palette', () => {
     buildPalette({
       projects: getProjects('zh'),
       sections: getSections('zh'),
-      filters: { query, category },
+      filters: { query, category, kind: 'all' },
       theme: 'light',
       locale: 'zh',
     });
@@ -79,9 +127,13 @@ describe('localized command palette', () => {
   it('builds Chinese groups, project commands and the language action', () => {
     const model = build();
     expect(model.items).toHaveLength(17);
-    expect(model.groups.map((group) => group.meta.label)).toEqual(['项目', '跳转', 'GitHub 搜索', '操作']);
+    expect(model.groups.map((group) => group.meta.label)).toEqual(['登记表', '跳转', '源码', '操作']);
     expect(model.items.some((item) => item.action.kind === 'toggle-locale')).toBe(true);
-    expect(model.items.find((item) => item.id === 'project-flighty')?.trailing).toBe('打开案卷');
+    expect(model.items.find((item) => item.id === 'project-flightly')?.trailing).toBe('打开案卷');
+    expect(model.items.find((item) => item.id === 'source-flightly')?.title).toBe('GitHub 仓库 — Flightly');
+    expect(model.items.find((item) => item.id === 'source-attention-atlas')?.title).toBe(
+      '本站源码 — Attention Atlas',
+    );
     expect(model.items.find((item) => item.id === 'action-theme')?.title).toBe('切换到深色主题');
     expect(paletteSummary(model)).toBe('17 条命令');
   });

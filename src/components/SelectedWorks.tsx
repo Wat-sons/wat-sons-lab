@@ -1,7 +1,7 @@
-import type { Project } from '../data/projects';
-import { useUiCopy } from '../i18n/copy';
+import type { Project, ProjectKind } from '../data/projects';
 import { getProjects } from '../i18n/projectCopy';
 import { useLocale } from '../i18n/locale';
+import { useUiCopy } from '../i18n/copy';
 import { buildHomeSearch, type FilterState } from '../lib/urlState';
 import { ArrowDown } from './Icons';
 import { ProjectCard } from './ProjectCard';
@@ -17,6 +17,26 @@ export function SelectedWorks({ filters, onOpenProject, onExploreIndex }: Select
   const { locale } = useLocale();
   const c = useUiCopy();
   const projects = getProjects(locale);
+  const groups: Array<{
+    kind: ProjectKind;
+    label: string;
+    hint: string;
+    meta: string;
+  }> = [
+    {
+      kind: 'project',
+      label: c.works.projectGroupLabel,
+      hint: c.works.projectGroupHint,
+      meta: c.works.projectGroupMeta,
+    },
+    {
+      kind: 'lab',
+      label: c.works.labGroupLabel,
+      hint: c.works.labGroupHint,
+      meta: c.works.labGroupMeta,
+    },
+  ];
+
   return (
     <section id="work" className="works section" aria-labelledby="work-title" tabIndex={-1}>
       <div className="works__bridge container" aria-hidden="true">
@@ -50,16 +70,31 @@ export function SelectedWorks({ filters, onOpenProject, onExploreIndex }: Select
         </Reveal>
 
         <div className="works__list">
-          {projects.map((project, index) => {
-            const href = `?${buildHomeSearch({
-              category: filters.category,
-              query: filters.query,
-              project: project.slug,
-            })}`;
+          {groups.map((group) => {
+            const groupProjects = projects.filter((project) => project.kind === group.kind);
             return (
-              <Reveal key={project.slug} delay={Math.min(index, 3) * 50}>
-                <ProjectCard project={project} href={href} onOpen={onOpenProject} />
-              </Reveal>
+              <div className={`works__group works__group--${group.kind}`} key={group.kind} data-kind={group.kind}>
+                <Reveal className="works__group-head">
+                  <div className="works__group-title">
+                    <span className="works__group-label">{group.label}</span>
+                    <span className="mono works__group-meta">{group.meta}</span>
+                  </div>
+                  <p className="works__group-hint mono">{group.hint}</p>
+                </Reveal>
+                {groupProjects.map((project) => {
+                  const href = `?${buildHomeSearch({
+                    category: filters.category,
+                    kind: filters.kind,
+                    query: filters.query,
+                    project: project.slug,
+                  })}`;
+                  return (
+                    <Reveal key={project.slug} delay={40}>
+                      <ProjectCard project={project} href={href} onOpen={onOpenProject} />
+                    </Reveal>
+                  );
+                })}
+              </div>
             );
           })}
         </div>

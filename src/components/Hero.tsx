@@ -118,8 +118,8 @@ export function Hero({ onExplore, onOpenPalette }: HeroProps) {
               <span className="hero__register-count">{c.hero.registerCount}</span>
             </div>
             <div className="hero__register-row hero__register-row--sub">
-              <span className="mono">{c.hero.studiesFiled}</span>
-              <span className="mono">{c.hero.volumeShort}</span>
+              <span className="mono">{c.hero.registerProjects}</span>
+              <span className="mono">{c.hero.registerLabs}</span>
             </div>
           </div>
         </div>

@@ -70,9 +70,10 @@ export function ProjectCard({ project, href, onOpen }: ProjectCardProps) {
     <article
       ref={ref}
       id={`work-${project.slug}`}
-      className={`work-card ${running ? 'is-running' : ''}`}
+      className={`work-card work-card--${project.kind} ${running ? 'is-running' : ''}`}
       data-running={running ? 'true' : 'false'}
       data-project={project.slug}
+      data-kind={project.kind}
       data-cursor="project"
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
@@ -92,10 +93,12 @@ export function ProjectCard({ project, href, onOpen }: ProjectCardProps) {
         <div className="work-card__meta">
           <span className="work-card__category">{category.label}</span>
           <span className="work-card__meta-dot" aria-hidden="true" />
-          <span>{c.card.study(project.number)}</span>
-          <span className="work-card__status">
+          <span>
+            {c.kind[project.kind]} {project.number}
+          </span>
+          <span className={`work-card__status work-card__status--${project.kind}`}>
             <i aria-hidden="true" />
-            {c.card.prototype}
+            {project.status}
           </span>
         </div>
         <h3 id={titleId} className="work-card__title">
@@ -127,14 +130,14 @@ export function ProjectCard({ project, href, onOpen }: ProjectCardProps) {
       </div>
 
       <div className="work-card__visual">
-        <div className="work-card__art" aria-hidden="true">
+        <div className="work-card__art" role="group" aria-label={project.previewLabel}>
           <ProjectArt slug={project.slug} running={running} />
         </div>
         <div className="work-card__visual-bar">
-          <span className="work-card__plate-label mono">
-            <i aria-hidden="true" />
-            {c.card.interactivePlate}
-          </span>
+            <span className="work-card__plate-label mono">
+              <i aria-hidden="true" />
+              {c.card.interactivePlate}
+            </span>
           <button
             type="button"
             className="preview-toggle"

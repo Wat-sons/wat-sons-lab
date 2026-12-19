@@ -52,12 +52,29 @@ export function HomePage() {
     const onPopState = () => {
       const fromUrl = parseFilters(new URLSearchParams(window.location.search));
       setFilters((previous) =>
-        previous.category === fromUrl.category && previous.query === fromUrl.query ? previous : fromUrl,
+        previous.category === fromUrl.category &&
+        previous.query === fromUrl.query &&
+        previous.kind === fromUrl.kind
+          ? previous
+          : fromUrl,
       );
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  // Old bookmarks used ?project=flighty. Resolve the real project, then canonicalise the URL.
+  useEffect(() => {
+    const raw = searchParams.get('project');
+    if (!project || !raw || raw === project.slug) return;
+    const search = buildHomeSearch({
+      category: filters.category,
+      kind: filters.kind,
+      query: filters.query,
+      project: project.slug,
+    });
+    setSearchParams(search, { replace: true });
+  }, [project, searchParams, filters, setSearchParams]);
 
   useEffect(() => {
     const hash = location.hash.replace(/^#/, '');
@@ -92,7 +109,7 @@ export function HomePage() {
     (patch: Partial<FilterState>) => {
       const next = { ...filters, ...patch };
       setFilters(next);
-      const search = buildHomeSearch({ category: next.category, query: next.query });
+      const search = buildHomeSearch({ category: next.category, kind: next.kind, query: next.query });
       setSearchParams(search, { replace: true });
     },
     [filters, setSearchParams],
@@ -107,22 +124,37 @@ export function HomePage() {
     (slug: Project['slug'], trigger: HTMLElement | null) => {
       triggerRef.current =
         trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-      const search = buildHomeSearch({ category: filters.category, query: filters.query, project: slug });
-      setSearchParams(search, { replace: true });
+      const search = buildHomeSearch({
+        category: filters.category,
+        kind: filters.kind,
+        query: filters.query,
+        project: slug,
+      });
+      // Push a history entry: browser Back closes the case file, Forward reopens it.
+      setSearchParams(search);
     },
     [filters, setSearchParams],
   );
 
   const closeProject = useCallback(() => {
     triggerRef.current = null;
-    const search = buildHomeSearch({ category: filters.category, query: filters.query });
+    const search = buildHomeSearch({
+      category: filters.category,
+      kind: filters.kind,
+      query: filters.query,
+    });
     setSearchParams(search, { replace: true });
   }, [filters, setSearchParams]);
 
   const selectProject = useCallback(
     (slug: Project['slug']) => {
-      const search = buildHomeSearch({ category: filters.category, query: filters.query, project: slug });
-      setSearchParams(search, { replace: true });
+      const search = buildHomeSearch({
+        category: filters.category,
+        kind: filters.kind,
+        query: filters.query,
+        project: slug,
+      });
+      setSearchParams(search);
     },
     [filters, setSearchParams],
   );

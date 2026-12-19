@@ -18,6 +18,7 @@ import {
   ExternalIcon,
 } from './Icons';
 import { ProjectArt } from './previews/ProjectArt';
+import { GitHubSignals } from './GitHubSignals';
 
 interface ProjectDetailLayerProps {
   project: Project | undefined;
@@ -54,6 +55,7 @@ export function ProjectDetailLayer({
 }: ProjectDetailLayerProps) {
   const [displayedProject, setDisplayedProject] = useState<Project | null>(null);
   const [isClosing, setIsClosing] = useState(false);
+  const [readProgress, setReadProgress] = useState(0);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const savedFocusRef = useRef<HTMLElement | null>(null);
@@ -143,6 +145,33 @@ export function ProjectDetailLayer({
     }
   }, [displayedProject?.slug]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Lightweight reading progress for the case-file scroll surface.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || !displayedProject) return undefined;
+    let frame: number | null = null;
+    const update = () => {
+      frame = null;
+      const max = Math.max(1, panel.scrollHeight - panel.clientHeight);
+      setReadProgress(Math.min(1, Math.max(0, panel.scrollTop / max)));
+    };
+    const schedule = () => {
+      if (frame === null) frame = requestAnimationFrame(update);
+    };
+    update();
+    panel.addEventListener('scroll', schedule, { passive: true });
+    let resizeObserver: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(schedule);
+      resizeObserver.observe(panel);
+    }
+    return () => {
+      panel.removeEventListener('scroll', schedule);
+      resizeObserver?.disconnect();
+      if (frame !== null) cancelAnimationFrame(frame);
+    };
+  }, [displayedProject]);
+
   if (!displayedProject) return null;
 
   const category = getCategoryById(displayedProject.categoryId, locale);
@@ -151,6 +180,9 @@ export function ProjectDetailLayer({
   const nextProject = projects[(index + 1) % projects.length];
   const artRunning =
     Boolean(project) && !isClosing && !reduced && !paletteOpen && artInView;
+  const isReal = displayedProject.kind === 'project';
+  const demoUrl = displayedProject.demoUrl;
+  const displayUrl = (url: string | undefined) => (url ?? '').replace(/^https?:\/\//, '');
 
   return (
     <div
@@ -171,6 +203,7 @@ export function ProjectDetailLayer({
         tabIndex={-1}
         data-state={isClosing ? 'closing' : 'open'}
         data-project={displayedProject.slug}
+        data-kind={displayedProject.kind}
       >
         <div className="detail__bar">
           <div className="detail__bar-left">
@@ -197,14 +230,18 @@ export function ProjectDetailLayer({
               <CloseIcon size={20} />
             </button>
           </div>
+          <div className="detail__reading" aria-hidden="true">
+            <span style={{ '--reading': readProgress.toFixed(3) } as React.CSSProperties} />
+          </div>
         </div>
 
         <div className="detail__content" key={displayedProject.slug}>
           <header className="detail__hero">
             <div className="detail__topline">
+              <span className={`kind-tag kind-tag--${displayedProject.kind}`}>{c.kind[displayedProject.kind]}</span>
               <span className="detail__category">{category.label}</span>
               <span className="detail__code mono">{displayedProject.code}</span>
-              <span className="detail__status-pill">
+              <span className={`detail__status-pill detail__status-pill--${displayedProject.kind}`}>
                 <i aria-hidden="true" />
                 {displayedProject.status}
               </span>
@@ -248,12 +285,15 @@ export function ProjectDetailLayer({
           </header>
 
           <figure className="detail__figure" ref={artRef}>
-            <div className="detail__art" aria-hidden="true">
+            <div className="detail__art" role="group" aria-label={displayedProject.previewLabel}>
               <ProjectArt slug={displayedProject.slug} running={artRunning} />
             </div>
             <figcaption className="detail__figcaption">
-              <span className="mono">{c.detail.figLabel(displayedProject.number)}</span>
-              <span>{displayedProject.artAlt}</span>
+              <div className="detail__figcaption-main">
+                <span className="mono">{c.detail.figLabel(displayedProject.number)}</span>
+                <span>{displayedProject.artAlt}</span>
+              </div>
+              <span className="mono detail__figcaption-note">{c.detail.figCaptionNote}</span>
             </figcaption>
           </figure>
 
@@ -264,9 +304,16 @@ export function ProjectDetailLayer({
                 <span>{c.detail.brief}</span>
               </p>
               <h3 id="detail-brief-heading" className="detail__h3">
-                {c.detail.whyItExists}
+                {c.detail.backgroundHeading}
               </h3>
-              {displayedProject.intro.map((paragraph, paragraphIndex) => (
+              {displayedProject.background.map((paragraph, paragraphIndex) => (
+                <p key={paragraphIndex} className="detail__paragraph">
+                  {paragraph}
+                </p>
+              ))}
+
+              <h3 className="detail__h3 detail__h3--second">{c.detail.problemHeading}</h3>
+              {displayedProject.problem.map((paragraph, paragraphIndex) => (
                 <p key={paragraphIndex} className="detail__paragraph">
                   {paragraph}
                 </p>
@@ -286,6 +333,89 @@ export function ProjectDetailLayer({
             </section>
 
             <aside className="detail__side" aria-label={c.detail.asideAria}>
+              <div className="detail__links">
+                <h3 className="detail__side-title mono">{c.detail.takeItFurther}</h3>
+                {isReal && demoUrl ? (
+                  <div className="detail__door">
+                    <a
+                      className="btn btn--primary btn--block"
+                      href={demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={c.detail.demoExternalAria(displayedProject.title)}
+                      data-cursor="link"
+                      data-detail-demo-link
+                      data-external-demo
+                    >
+                      {c.detail.openRealDemo}
+                      <ExternalIcon size={16} />
+                    </a>
+                    <span className="detail__link-hint mono">
+                      {c.detail.demoHintProject} · {displayUrl(demoUrl)}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="detail__door">
+                    <Link
+                      className="btn btn--primary btn--block"
+                      to={`/demo/${displayedProject.slug}`}
+                      viewTransition
+                      aria-label={c.detail.inPageAria(displayedProject.title)}
+                      data-cursor="link"
+                      data-detail-demo-link
+                    >
+                      {c.detail.openInPage}
+                      <ArrowUpRight size={17} />
+                    </Link>
+                    <span className="detail__link-hint mono">{c.detail.inPageHint}</span>
+                  </div>
+                )}
+
+                <div className="detail__door">
+                  <a
+                    className="btn btn--block"
+                    href={displayedProject.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={
+                      isReal
+                        ? c.detail.repoAria(displayedProject.github?.repo ?? displayedProject.title)
+                        : c.detail.repoLabAria(displayedProject.title)
+                    }
+                    data-cursor="link"
+                    data-source-link
+                  >
+                    {isReal ? c.detail.repoProject : c.detail.repoLab}
+                    <ExternalIcon size={16} />
+                  </a>
+                  <span className="detail__link-hint mono">
+                    {isReal
+                      ? c.detail.repoHintProject(displayedProject.github?.repo ?? displayUrl(displayedProject.repoUrl))
+                      : c.detail.repoHintLab}
+                  </span>
+                </div>
+
+                {isReal ? (
+                  <div className="detail__in-page">
+                    <Link
+                      to={`/demo/${displayedProject.slug}`}
+                      viewTransition
+                      className="text-link"
+                      data-cursor="link"
+                      data-detail-study-link
+                    >
+                      {c.detail.tryInPage}
+                      <ArrowUpRight size={14} />
+                    </Link>
+                    <span className="detail__link-hint mono">{c.detail.inPageHint}</span>
+                  </div>
+                ) : (
+                  <p className="detail__github-note">{displayedProject.githubNote}</p>
+                )}
+              </div>
+
+              <GitHubSignals key={displayedProject.slug} project={displayedProject} />
+
               <div className="detail__stack">
                 <h3 className="detail__side-title mono">{c.detail.stack}</h3>
                 <ul>
@@ -295,37 +425,11 @@ export function ProjectDetailLayer({
                 </ul>
               </div>
 
-              <div className="detail__links">
-                <h3 className="detail__side-title mono">{c.detail.takeItFurther}</h3>
-                <Link
-                  className="btn btn--primary btn--block"
-                  to={`/demo/${displayedProject.slug}`}
-                  viewTransition
-                  data-cursor="link"
-                  data-detail-demo-link
-                >
-                  {c.detail.openDemo}
-                  <ArrowUpRight size={17} />
-                </Link>
-                <a
-                  className="btn btn--block"
-                  href={displayedProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={c.detail.githubAria(displayedProject.githubLabel, displayedProject.title)}
-                  data-cursor="link"
-                >
-                  {displayedProject.githubLabel}
-                  <ExternalIcon size={16} />
-                </a>
-                <p className="detail__github-note">{displayedProject.githubNote}</p>
-              </div>
-
               <div className="detail__live-note">
                 <span className="detail__live-dot" aria-hidden="true" />
                 <p>
-                  <strong>{c.detail.liveStrong}</strong>
-                  {c.detail.liveText}
+                  <strong>{isReal ? c.detail.liveStrongProject : c.detail.liveStrongLab}</strong>
+                  {isReal ? c.detail.liveTextProject : c.detail.liveTextLab}
                 </p>
               </div>
             </aside>

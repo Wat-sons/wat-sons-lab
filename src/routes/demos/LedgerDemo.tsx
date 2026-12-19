@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import {
+  LEDGER_ADJUST_STEP,
   EMPTY_LEDGER_DRAFT,
   LEDGER_CATEGORIES,
   LEDGER_SEED,
   LEDGER_STORAGE_KEY,
+  adjustCategoryTotal,
   budgetState,
   categoryTotals,
   createEntryFromDraft,
@@ -12,6 +14,7 @@ import {
   getLedgerWeekLabel,
   hasDraftErrors,
   isSeedLedger,
+  ledgerTotal,
   localizeLedgerEntry,
   sanitizeLedgerEntries,
   validateLedgerDraft,
@@ -64,6 +67,10 @@ const COPY = {
       'The sample week is over its demo budget. The bar shows a full spend; the figure above is exact.',
     budgetOkNote: 'Room remains in the sample budget. This is a demo threshold, not financial advice.',
     byCategory: 'By category',
+    adjustHeading: 'Adjust a category',
+    adjustNote: `±¥${LEDGER_ADJUST_STEP} per step · saved locally`,
+    decreaseCategory: (category: string, amount: string) => `Decrease ${category} by ${amount}`,
+    increaseCategory: (category: string, amount: string) => `Increase ${category} by ${amount}`,
     shareOfWeek: 'Share of week',
     barsEmpty: 'No entries yet — the category bars will appear as soon as you add one.',
     noteStrong: 'Sample week · local demo · CNY.',
@@ -72,6 +79,8 @@ const COPY = {
     addedMessage: (description: string, amount: string) => `Added ${description} for ${amount}.`,
     removedMessage: (description: string) => `Removed ${description}.`,
     resetMessage: 'Sample week restored.',
+    adjustedMessage: (category: string, direction: string, amount: string, total: string) =>
+      `${category} ${direction} ${amount}. Week total ${total}.`,
   },
   zh: {
     sectionLabel: 'Ledgerline 周账本演示',
@@ -110,6 +119,10 @@ const COPY = {
     budgetOverNote: '示例周已超出演示预算。进度条按满额显示，具体金额以上方数字为准。',
     budgetOkNote: '示例预算仍有余额。这只是演示阈值，不构成财务建议。',
     byCategory: '按类别',
+    adjustHeading: '调整分类金额',
+    adjustNote: `每次 ±¥${LEDGER_ADJUST_STEP} · 保存在本地`,
+    decreaseCategory: (category: string, amount: string) => `将${category}减少 ${amount}`,
+    increaseCategory: (category: string, amount: string) => `将${category}增加 ${amount}`,
     shareOfWeek: '占本周比例',
     barsEmpty: '还没有账目。添加一笔后，类别占比条就会显示。',
     noteStrong: '示例周 · 本地演示 · CNY。',
@@ -118,6 +131,8 @@ const COPY = {
     addedMessage: (description: string, amount: string) => `已添加 ${description}，金额 ${amount}。`,
     removedMessage: (description: string) => `已删除 ${description}。`,
     resetMessage: '示例周已恢复。',
+    adjustedMessage: (category: string, direction: string, amount: string, total: string) =>
+      `${category} ${direction} ${amount}。本周合计 ${total}。`,
   },
 } as const;
 
@@ -168,6 +183,21 @@ export function LedgerDemo() {
   const onRemove = (entry: LedgerEntry) => {
     setEntries((previous) => previous.filter((item) => item.id !== entry.id));
     setMessage(c.removedMessage(entry.description));
+  };
+
+  const onAdjustCategory = (category: (typeof LEDGER_CATEGORIES)[number], delta: number) => {
+    const current = totals.find((item) => item.category === category)?.amount ?? 0;
+    if (delta < 0 && current <= 0) return;
+    const next = adjustCategoryTotal(entries, category, delta);
+    setEntries(next);
+    setMessage(
+      c.adjustedMessage(
+        getLedgerCategoryLabel(category, locale),
+        delta > 0 ? '+' : '−',
+        formatCny(Math.abs(delta)),
+        formatCny(ledgerTotal(next)),
+      ),
+    );
   };
 
   const onReset = () => {
@@ -371,6 +401,50 @@ export function LedgerDemo() {
               <p className="ledger-budget__status">
                 {budget.overBudget ? c.budgetOverNote : c.budgetOkNote}
               </p>
+            </div>
+
+            <div className="ledger-adjust" role="group" aria-label={c.adjustHeading}>
+              <div className="ledger-adjust__head">
+                <h3 className="mono">{c.adjustHeading}</h3>
+                <span className="mono">{c.adjustNote}</span>
+              </div>
+              <div className="ledger-adjust__grid">
+                {LEDGER_CATEGORIES.map((category) => {
+                  const amount = totals.find((item) => item.category === category)?.amount ?? 0;
+                  const label = getLedgerCategoryLabel(category, locale);
+                  return (
+                    <div className="ledger-adjust__row" key={category} data-adjust-row={category}>
+                      <span className="ledger-adjust__cat">{label}</span>
+                      <span className="mono ledger-adjust__amount">{formatCny(amount)}</span>
+                      <span className="ledger-adjust__btns">
+                        <button
+                          type="button"
+                          className="ledger-adjust__btn"
+                          onClick={() => onAdjustCategory(category, -LEDGER_ADJUST_STEP)}
+                          disabled={amount <= 0}
+                          aria-label={c.decreaseCategory(label, formatCny(LEDGER_ADJUST_STEP))}
+                          data-adjust="decrease"
+                          data-category={category}
+                          data-cursor="link"
+                        >
+                          −
+                        </button>
+                        <button
+                          type="button"
+                          className="ledger-adjust__btn"
+                          onClick={() => onAdjustCategory(category, LEDGER_ADJUST_STEP)}
+                          aria-label={c.increaseCategory(label, formatCny(LEDGER_ADJUST_STEP))}
+                          data-adjust="increase"
+                          data-category={category}
+                          data-cursor="link"
+                        >
+                          +
+                        </button>
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="ledger-bars">

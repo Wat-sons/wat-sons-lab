@@ -50,12 +50,12 @@ test.describe('route lifecycle: scroll, focus and theme', () => {
     await page.locator('.site-header .theme-toggle').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
-    await page.locator('#work-title-flighty a').scrollIntoViewIfNeeded();
-    await page.locator('#work-title-flighty a').click();
+    await page.locator('#work-title-flightly a').scrollIntoViewIfNeeded();
+    await page.locator('#work-title-flightly a').click();
     await expect(page.locator('.detail__close')).toBeFocused();
-    await page.locator('[data-detail-demo-link]').click();
-    await expect(page).toHaveURL(/\/demo\/flighty$/);
-    await expect(page.locator('h1')).toHaveText('Flighty');
+    await page.locator('[data-detail-study-link]').click();
+    await expect(page).toHaveURL(/\/demo\/flightly$/);
+    await expect(page.locator('h1')).toHaveText('Flightly');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('main');
@@ -115,10 +115,10 @@ test.describe('animation interruption and recovery', () => {
 
   test('detail can be interrupted mid-close by another project and settles in one open state', async ({ page }) => {
     await gotoHome(page);
-    const flighty = page.locator('#work-title-flighty a');
+    const flighty = page.locator('#work-title-flightly a');
     await flighty.scrollIntoViewIfNeeded();
     await flighty.click();
-    await expect(page.getByRole('dialog', { name: 'Flighty' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Flightly' })).toBeVisible();
     await page.keyboard.press('Escape');
     await page.waitForTimeout(80);
     const atlas = page.locator('#work-title-attention-atlas a');
