@@ -21,7 +21,7 @@ test('Ctrl+K opens a command register with groups, hints and input focus; Escape
   await expect(dialog.locator('.palette__foot')).toContainText('Open');
   await expect(dialog.locator('.palette__esc')).toBeVisible();
   await expect(page.locator('#page')).toHaveAttribute('inert', '');
-  await page.screenshot({ path: 'docs/screenshots/palette-desktop.png' });
+  await page.screenshot({ path: 'test-results/palette-desktop.png' });
 
   await page.keyboard.press('Escape');
   await expect(page.locator('.palette')).toHaveCount(0);

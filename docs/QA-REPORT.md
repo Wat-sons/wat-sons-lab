@@ -59,7 +59,7 @@ vite v8.4.4 building client environment for production...
 ✓ 95 modules transformed.
 dist/index.html                                                     2.29 kB │ gzip:   0.98 kB
 dist/assets/index-B06UCy14.css                                    157.35 kB │ gzip:  29.69 kB
-dist/assets/index-BotEy9-B.js                                     450.23 kB │ gzip: 141.35 kB
+dist/assets/index-BfImmc-h.js                                     450.27 kB │ gzip: 141.38 kB
 …（13 个自托管字体子集文件：Archivo Variable、Instrument Serif Italic、JetBrains Mono Variable）
 ✓ built in 210ms
 ```
