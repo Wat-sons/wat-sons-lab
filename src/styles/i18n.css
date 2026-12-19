@@ -1,0 +1,243 @@
+/* Language switch + Simplified Chinese typographic adjustments. */
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 60px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.lang-toggle > span:not(.lang-toggle__sep) {
+  color: var(--ink-3);
+  opacity: 1;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.lang-toggle > span.is-active {
+  opacity: 1;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.lang-toggle__sep {
+  opacity: 0.35;
+}
+
+html[data-locale='zh'] .lang-toggle > .is-active {
+  color: var(--ink);
+}
+
+.lang-toggle:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.lang-toggle:hover > span:not(.lang-toggle__sep),
+html[data-locale='zh'] .lang-toggle:hover > .is-active {
+  opacity: 1;
+  color: var(--paper);
+}
+
+.lang-toggle:active {
+  transform: translateY(1px);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .lang-toggle {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .lang-toggle {
+    min-width: 52px;
+    padding: 0 6px;
+    gap: 4px;
+    font-size: 9.5px;
+  }
+}
+
+@media (max-width: 370px) {
+  .lang-toggle {
+    min-width: 46px;
+    padding: 0 4px;
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-toggle,
+  .lang-toggle > span {
+    transition: none !important;
+  }
+}
+
+/* Simplified Chinese runs without uppercase/tracking conventions; loosen dense Latin tracking. */
+html[data-locale='zh'] {
+  --font-display: 'Archivo Variable', 'Archivo', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+}
+
+html[data-locale='zh'] body {
+  line-height: 1.72;
+}
+
+html[data-locale='zh'] .mono {
+  letter-spacing: 0.035em;
+}
+
+html[data-locale='zh'] .eyebrow {
+  letter-spacing: 0.07em;
+  text-transform: none;
+}
+
+html[data-locale='zh'] .serif {
+  letter-spacing: 0.015em;
+  font-style: normal;
+}
+
+html[data-locale='zh'] .btn {
+  letter-spacing: 0.055em;
+  text-transform: none;
+  font-family: var(--font-mono);
+}
+
+html[data-locale='zh'] .primary-nav__link {
+  letter-spacing: 0.03em;
+}
+
+html[data-locale='zh'] .work-card__title,
+html[data-locale='zh'] .detail__title,
+html[data-locale='zh'] .demo-hero__title,
+html[data-locale='zh'] .index-card__title {
+  letter-spacing: -0.02em;
+}
+
+html[data-locale='zh'] .works__title,
+html[data-locale='zh'] .section__title,
+html[data-locale='zh'] .site-footer__title,
+html[data-locale='zh'] .notfound__title {
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+html[data-locale='zh'] .section__title .serif,
+html[data-locale='zh'] .works__title .serif,
+html[data-locale='zh'] .site-footer__title .serif,
+html[data-locale='zh'] .notfound__title .serif {
+  font-family: var(--font-serif);
+  letter-spacing: 0.02em;
+}
+
+html[data-locale='zh'] .section__lede,
+html[data-locale='zh'] .works__intro p,
+html[data-locale='zh'] .site-footer__intro p,
+html[data-locale='zh'] .hero__intro {
+  max-width: 46em;
+}
+
+html[data-locale='zh'] .palette__input {
+  letter-spacing: 0.01em;
+}
+
+html[data-locale='zh'] .palette__group-label,
+html[data-locale='zh'] .palette__option-sub {
+  letter-spacing: 0.025em;
+}
+
+/* Chinese microcopy in the command register: keep the editorial scale, lift the floor for CJK. */
+html[data-locale='zh'] .palette__title {
+  font-size: 11px;
+}
+
+html[data-locale='zh'] .palette__esc {
+  font-size: 9.5px;
+}
+
+html[data-locale='zh'] .palette-chip {
+  font-size: 10px;
+}
+
+html[data-locale='zh'] .palette-chip__count,
+html[data-locale='zh'] .palette__group-count {
+  font-size: 8.5px;
+}
+
+html[data-locale='zh'] .palette__meta,
+html[data-locale='zh'] .palette__meta-label {
+  font-size: 9.5px;
+}
+
+html[data-locale='zh'] .palette__group-label {
+  font-size: 10px;
+}
+
+html[data-locale='zh'] .palette__option-index {
+  font-size: 9px;
+}
+
+html[data-locale='zh'] .palette__option-sub {
+  font-size: 9px;
+}
+
+html[data-locale='zh'] .palette__option-trailing {
+  font-size: 9px;
+}
+
+html[data-locale='zh'] .palette__foot,
+html[data-locale='zh'] .palette__foot-right > span,
+html[data-locale='zh'] .palette__foot .kbd {
+  font-size: 9px;
+}
+
+html[data-locale='zh'] .note__label,
+html[data-locale='zh'] .note__title {
+  letter-spacing: 0.01em;
+}
+
+html[data-locale='zh'] .note__title {
+  font-family: var(--font-serif);
+}
+
+html[data-locale='zh'] .work-card__meta,
+html[data-locale='zh'] .work-card__tags,
+html[data-locale='zh'] .index-card__foot {
+  letter-spacing: 0.02em;
+}
+
+html[data-locale='zh'] .detail__paragraph {
+  line-height: 1.85;
+}
+
+html[data-locale='zh'] .demo-panel-text,
+html[data-locale='zh'] .demo-side-notes li {
+  line-height: 1.75;
+}
+
+/* Long CJK specimens need a lower clamp floor so ten full-width characters stay in the stage. */
+html[data-locale='zh'] .type-demo__word,
+html[data-locale='zh'] .type-demo__ghost {
+  font-size: clamp(
+    1.85rem,
+    calc(var(--type-size) * var(--type-fit) * 0.62 + 2.8vw),
+    calc(var(--type-size) * var(--type-fit))
+  );
+}

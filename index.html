@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-locale="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#eeebe3" />
+    <meta
+      name="description"
+      content="WAT—SONS / LAB — an independent practice turning ideas into tools, interfaces and small, usable systems. An interactive project register."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>WAT—SONS / LAB — Ideas into systems</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('wat-theme');
+          var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'light' || saved === 'dark' ? saved : dark ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#111411' : '#eeebe3');
+        } catch (error) {}
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('wat-locale');
+          var zh =
+            saved === 'zh' ||
+            (saved !== 'en' &&
+              ((navigator.languages && navigator.languages.length
+                ? navigator.languages
+                : [navigator.language || '']
+              ).some(function (language) {
+                return /^zh(?:-|$)/i.test(language || '');
+              })));
+          var locale = zh ? 'zh' : 'en';
+          document.documentElement.dataset.locale = locale;
+          document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>WAT—SONS / LAB needs JavaScript for its interactive project register. / 需要启用 JavaScript 才能使用交互项目登记表。</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
