@@ -7,6 +7,13 @@
 > 当前目录状态：工程、交互规范、测试、QA 报告与截图均已完成。  
 > 工作目录：`D:\Claude Code project\projects\项目主站`
 
+## 在线访问
+
+- **公开站点：https://wat-sons.github.io/wat-sons-lab/**
+- **GitHub 仓库：https://github.com/Wat-sons/wat-sons-lab**
+- 托管：GitHub Pages（`main` push 自动构建部署，工作流 `.github/workflows/deploy.yml`）
+- 详细部署说明、子路径与深链行为：[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+
 ## 先读交互规范
 
 开发前完成的完整交付文档：
@@ -15,6 +22,7 @@
 - [额外交互开发要求对照（v1.1：动画库策略、光标 Hook、全局快捷键、路由生命周期与中断状态）](docs/EXTRA-REQUIREMENTS.md)
 - [交互专项测试报告（v1.2–v1.3：真实 Chrome 逐项 14 项清单、光标对齐等 4 个修复、GitHub 实测）](docs/INTERACTION-AUDIT.md)
 - [双语版本说明（v2.0：语言规则、翻译范围、架构、字体与边界）](docs/I18N.md)
+- [GitHub Pages 部署说明（v2.1：在线地址、工作流、子路径路由与上线实测）](docs/DEPLOYMENT.md)
 - [实施计划与风险处理](docs/IMPLEMENTATION-PLAN.md)
 - [QA 报告（真实测试输出与验收对照）](docs/QA-REPORT.md)
 - [最终截图](docs/screenshots/)
@@ -39,7 +47,7 @@ npm run preview       # 预览生产构建（4321）
 npm run test:e2e      # Playwright：73 个端到端/可访问性/移动端/双语/交互专项测试
 ```
 
-部署到静态平台时需将未知路径回退到 `index.html`（已提供 `public/_redirects` 与 `vercel.json`）；`/demo/:slug` 与 `/?project=slug` 都是真实可刷新 URL。
+线上由 GitHub Pages 托管在 `/wat-sons-lab/` 子路径；`main` 推送后自动部署。GitHub Pages 不支持服务端 rewrite，因此 `/demo/:slug` 直接刷新由 `404.html` 回退加载同一 SPA（HTTP 404 但页面正确渲染）；`/?project=slug` 为 HTTP 200。`public/_redirects` 与 `vercel.json` 仍保留，供 Netlify/Vercel 等支持 rewrite 的平台使用；详见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
 ## 能做什么
 

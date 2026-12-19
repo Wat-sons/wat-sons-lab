@@ -1,6 +1,6 @@
 # WAT—SONS / LAB · QA 验收报告
 
-> 日期：2026-12-19 · 版本：v2.0（English / 简体中文双语版最终验证）  
+> 日期：2026-12-19 · 版本：v2.1（English / 简体中文双语版 + GitHub Pages 公开部署）  
 > 工作目录：`D:\Claude Code project\projects\项目主站`  
 > 对应规范：[INTERACTION-SPEC.md](./INTERACTION-SPEC.md)  
 > 截图目录：[docs/screenshots](./screenshots/)
@@ -18,6 +18,8 @@
 **v1.3 修正（用户截图反馈：红点与同心圆错位）**：复现确认——指针移到页脚「Open command menu」按钮的链接态目标 `(418.3,795.8)` 时，外环在目标点，红点却在 `(343.5,653.1)`，恰为目标的 82%。根因是 `.cursor[data-cursor-state='link'] .cursor__dot { scale: 0.82 }` 与圆点自身的 `translate3d` 叠加，独立 `scale` 把平移量也乘了 0.82（与 v1.2 外环问题同类，落在圆点上）。修复：改为**单一共享定位层** `.cursor__positioner`，JS 只移动它；圆环与圆点都是该原点下的绝对定位子元素，圆点用负 margin 居中、无位移 transform；移除 lerp，任何状态下两者几何中心都与指针重合。`checklist.spec.ts` 新增 link 态与 project 态中心断言，复现脚本显示移动后 0ms 两者均位于 `(418.3,795.8)`。详见 [INTERACTION-AUDIT.md](./INTERACTION-AUDIT.md) 第 2 节。
 
 **v2.0 增补（中文版本 + 语言切换）**：新增 `LocaleProvider`（`localStorage["wat-locale"]` + 浏览器语言默认 + 首帧前内联脚本）、顶栏 `LanguageToggle`、命令面板 `toggle-locale` 动作；英文/中文两套 UI 文案、5 个项目完整中文文案、分类/分区、搜索关键词与 5 个 Demo（含动态日期、信号、题目、类别、校验、aria 与 live 播报）。中文搜索、中文命令面板、中文案卷内切换语言、中文移动端与 axe 均纳入自动化；英文 66 项全部回归。共新增 6 项单元测试与 7 项中文 E2E；E2E 66 → **73**，单元 47 → **53**。详见 [I18N.md](./I18N.md) 与下方 2.7。
+
+**v2.1 增补（公开部署）**：仓库推送到 GitHub 公开仓库 `Wat-sons/wat-sons-lab`，启用 GitHub Pages（Actions workflow 构建），线上地址 **https://wat-sons.github.io/wat-sons-lab/**。为项目子路径增加 `VITE_BASE_PATH` 构建参数、`BrowserRouter basename`、品牌链接与 `.nojekyll`/`404.html` 深链回退；部署运行 `50480776967` 的 build/deploy 均成功。已在真实 Chrome 对线上首页、主题/语言持久化、命令面板、案卷、`/demo/flighty` 直链、`/?project=attention-atlas` 直链、站内 404、390×844 中文移动端逐项实测，无 pageerror / 无失败请求。详见 [DEPLOYMENT.md](./DEPLOYMENT.md) 与下方 2.8。
 
 ### 环境
 
@@ -173,6 +175,21 @@ Running 73 tests using 2 workers
   6. 中文微型标签偏小：命令面板中文标签/计数/副标题/尾部整体上调 1–2px 并保持 390/320px 不溢出；CJK 使用系统回退字体，不增加字体下载。
 - **验证**：`tests/unit/i18n.test.ts` 6 项；`tests/e2e/locale.spec.ts` 7 项（含 3 个中文 axe 状态与移动端）；英文全量 66 项回归；最终全量 **73 项通过**。截图：英文 21 张 + 中文 17 张（`docs/screenshots/zh/`）。
 
+### 2.8 公开部署（v2.1，GitHub Pages）
+
+| 检查 | 结果 |
+|---|---|
+| 仓库 | https://github.com/Wat-sons/wat-sons-lab（public，`main`） |
+| 在线地址 | **https://wat-sons.github.io/wat-sons-lab/**（HTTP 200） |
+| Pages 配置 | GitHub Actions workflow，`build_type: workflow`，HTTPS enforced；push `main` 自动部署 |
+| 部署运行 | Actions run `50480776967`：build ✓、deploy ✓（仓库 `1eb61ea` 提交） |
+| 子路径产物 | HTML 引用 `/wat-sons-lab/assets/index-CL8WykAG.js`、`index-umGjppcW.css`、`/wat-sons-lab/favicon.svg`；3 个字体族 loaded |
+| 真实 Chrome 线上验收 | 首页、语言+主题切换与刷新持久化、命令面板（17 条）、Flighty 案卷与 ESC、`/demo/flighty` 直链、`/?project=attention-atlas` 直链、未知路由站内 404、390×844 中文移动端均正常；**0 pageerror、0 requestfailed** |
+| 直链行为 | `/?project=slug` 返回 200；`/demo/:slug` 首次请求由 `404.html` 回退（HTTP 404，SPA 正常渲染）；无斜杠 URL 由 Pages 301 到带斜杠并保留查询，页面内点击/刷新正常 |
+| 移动端 | 390×844 zh-CN：`lang=zh-CN`、无横向溢出、顶栏语言/主题/搜索按钮均 44px 高 |
+
+上线截图：[live-home.png](./evidence/live-home.png)、[live-mobile-zh.png](./evidence/live-mobile-zh.png)、[live-404.png](./evidence/live-404.png)。完整工作流、路由行为与复现命令见 [DEPLOYMENT.md](./DEPLOYMENT.md)。
+
 ## 3. 需求逐项验收
 
 | 规范章节 | 实现位置 | 自动验证 |
@@ -187,7 +204,8 @@ Running 73 tests using 2 workers
 | 8 主题：Light/Dark 色彩、过渡、localStorage、系统首访 | `theme.tsx`、`index.html` 无闪白启动脚本、`tokens.css` | `theme.spec.ts` 2 项；深色 axe；截图 `10–12` |
 | 9 质量：按钮真实、链接真实、Disable 真实、无假操作、可读性、transform/opacity 优先、触屏/键盘/鼠标、reduced-motion、焦点、性能/a11y | 见全工程；`README.md` 数据声明 | 73 项 E2E；`detail.spec.ts`/`home.spec.ts`/`checklist.spec.ts` 真实链接与 `href="#"` 扫描；`previews.spec.ts` reduced-motion；`a11y.spec.ts` + `locale.spec.ts` 共 16 个状态 axe 0；`mobile.spec.ts` 触控目标 |
 | 10 双语（v2.0）：顶栏/命令面板切换、浏览器默认、持久化、全站文案/Demo/aria、英文零回归 | `i18n/`、`LanguageToggle.tsx`、Demo 本地 COPY、`i18n.css`、`index.html` | `tests/unit/i18n.test.ts` 6 项；`locale.spec.ts` 7 项；英文 66 项全量回归；详见 2.7 与 I18N.md |
-| 11 交付：先规范后工程、真实可运行代码 | `src/`、`tests/`、`docs/`、`scripts/` | 本报告第 2 节；截图 21 张英文 + 17 张中文 |
+| 11 公开部署（v2.1）：GitHub Pages 自动构建、子路径资源、深链回退、线上实测 | `.github/workflows/deploy.yml`、`vite.config.ts`、`App.tsx`、`SiteHeader.tsx`、`public/.nojekyll` | 2.8；[DEPLOYMENT.md](./DEPLOYMENT.md)；线上真实 Chrome 冒烟 |
+| 12 交付：先规范后工程、真实可运行代码 | `src/`、`tests/`、`docs/`、`scripts/` | 本报告第 2 节；截图 21 张英文 + 17 张中文 |
 
 ### 真实功能抽查（不是视觉装饰）
 
@@ -271,8 +289,10 @@ node scripts/capture-screenshots.mjs
 - [额外交互开发要求对照](./EXTRA-REQUIREMENTS.md) — v1.1 的 10 项要求、Hook 架构、生命周期与中断矩阵
 - [交互专项测试报告](./INTERACTION-AUDIT.md) — v1.2–v1.3 真实 Chrome 14 项清单、4 个复现问题与修复、GitHub 实测 200
 - [双语版本说明](./I18N.md) — v2.0 语言规则、翻译范围、LocaleProvider/useLocalized 架构、中文字体排版、7 项中文 E2E 与边界
+- [公开部署说明](./DEPLOYMENT.md) — v2.1 GitHub Pages 工作流、子路径、深链行为与线上实测；上线地址 https://wat-sons.github.io/wat-sons-lab/
 - [光标对齐证据截图](./evidence/cursor-alignment.png) — v1.3 用户反馈修复后，指针/红点/圆环中心重合（链接态）
 - [实施计划](./IMPLEMENTATION-PLAN.md)
 - [QA 报告](./QA-REPORT.md)（本文件）
 - [最终截图](./screenshots/)（英文 21 张）· [中文截图](./screenshots/zh/)（17 张）
+- [上线截图](./evidence/) — live-home.png、live-mobile-zh.png、live-404.png
 - [`src/`](../src) · [`tests/`](../tests) · [`scripts/`](../scripts) · `dist/`（生产构建）
