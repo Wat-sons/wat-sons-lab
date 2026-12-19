@@ -32,6 +32,7 @@ export function SiteHeader({
   const navigate = useNavigate();
   const location = useLocation();
   const shortcut = paletteShortcutLabel();
+  const homeHref = import.meta.env.BASE_URL || '/';
   const project: Project | undefined =
     variant === 'demo' ? getProjectBySlug(projectSlug ?? location.pathname.split('/').pop(), locale) : undefined;
 
@@ -51,7 +52,7 @@ export function SiteHeader({
       <div className="site-header__inner container">
         <a
           className={`brand ${variant === 'home' && activeSection === 'top' ? 'is-active' : ''}`}
-          href="/"
+          href={homeHref}
           onClick={onBrandClick}
           aria-label={variant === 'home' ? c.chrome.brandTopAria : c.chrome.brandHomeAria}
           aria-current={variant === 'home' && activeSection === 'top' ? 'location' : undefined}

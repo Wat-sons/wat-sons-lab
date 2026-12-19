@@ -11,6 +11,9 @@ import { DemoPage } from './routes/DemoPage';
 import { HomePage } from './routes/HomePage';
 import { NotFoundPage } from './routes/NotFoundPage';
 
+// BASE_URL is "/" locally and "/wat-sons-lab/" when built for GitHub Pages.
+const ROUTER_BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 function AppShell() {
   const { paletteOpen } = useSite();
   const { locale } = useLocale();
@@ -45,7 +48,7 @@ export default function App() {
     <LocaleProvider>
       <ThemeProvider>
         <SiteProvider>
-          <BrowserRouter>
+          <BrowserRouter basename={ROUTER_BASENAME}>
             <AppShell />
           </BrowserRouter>
         </SiteProvider>
