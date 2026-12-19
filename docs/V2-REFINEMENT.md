@@ -132,10 +132,11 @@
 |---|---|---|
 | TypeScript（应用 + 测试） | `npm run typecheck` | 通过 |
 | 单元测试 | `npm test`（Vitest） | **9 files / 60 tests passed**（新增 GitHub 解析/缓存 3、账本步进 1；更新 i18n / urlState / filterProjects / palette） |
-| 生产构建 | `npm run build` | 通过；**100 modules**，JS `489.37 kB` / gzip `153.68 kB`，CSS `176.04 kB` / gzip `32.53 kB`，5.46s |
+| 生产构建 | `npm run build` | 通过；**100 modules**，JS `489.37 kB` / gzip `153.68 kB`，CSS `176.04 kB` / gzip `32.53 kB`（首次 5.46s，最终复建 1.04s） |
 | E2E 全量 | `npx playwright test --reporter=list` | **89 passed**（原 73 + V2 新增 16：寄存器/类型筛选 2、五个可操作板 5、GitHub 成功/缓存/非阻塞 1 + 失败回退 2、reduced-motion 1、触屏 1；detail 扩充 3、ledger 完整页步进 1、演示补充等；详见下方文件分布） |
 | axe 可访问性 | Playwright + `@axe-core/playwright` | 16 个页面/状态，**0 violations**（英文首页浅/暗、面板、真实项目详情；五个 Demo + 404；移动端首页浅/暗 + XCPC；中文首页/面板/实验室详情） |
 | 外部链接 | `node scripts/audit-external-links.mjs` | **8/8 返回 200**（真实 Chrome；`docs/evidence/external-links-audit.txt`） |
+| 线上部署 | push `main` → Actions `Deploy to GitHub Pages` | 提交 `35a9793`；运行 `50496947395`：build success / deploy success；线上 Chrome 核验通过 |
 
 验证摘要：`docs/evidence/v3-verification-summary.txt`（已提交）；原始日志 `_e2e-v2-full.log` / `_build-v2.log` / `_a11y-v2.log` 为本地运行产物（`.gitignore` 忽略 `*.log`）。
 
@@ -160,6 +161,8 @@
 6. **部署验证**：推送 `main` 后等待 GitHub Actions `deploy.yml` 的 build/deploy 成功；线上复测：首页类型分组、`?kind=project`、真实外链（不拦截）、`/demo/flighty` 刷新、`/?project=flighty`、中文、390px 移动端与 `404` 回退。
 7. **无需改动**：GitHub Pages 的 Source 仍为 `GitHub Actions`；无需添加 Secret；不需要后端；不新增依赖（GitHub API 使用原生 `fetch`）。
 8. **缓存提示**：访问过旧版的浏览器可能仍持有旧 `localStorage` 键；现有 `wat-xcpc-preview-v1`、`wat-github-cache-v1`、`wat-ledger-demo-v1` 均为新增键，不会覆盖现有 `wat-theme` / `wat-locale`；如手动测试时看到旧数据，可清站点数据。
+9. **本次实际部署与线上验证（2026-12-19）**：提交 `35a9793` 已推送到 `main`；Actions 运行 `50496947395`（build + deploy）均 success。真实 Chrome 线上确认：Projects / Lab Experiments 分组、`?kind=project` → 2 个真实项目、Flightly 详情新结构与三个真实入口、Ledgerline 实验室详情无 GitHub 面板、旧 `?project=flighty` 规范化且保留筛选、`/demo/flighty` 重定向到 `/demo/flightly`、中文 390px 无溢出、404 正常；0 pageerror / 0 requestfailed。线上未认证 GitHub API 在本网络被限流/较慢，约 2.9s 后按设计回退 `Register snapshot` 并显示提示；live/cached 成功路径由确定性 fixture 测试覆盖。证据见 `docs/evidence/live-v2-*.png` 与 [DEPLOYMENT.md](./DEPLOYMENT.md) 第 7 节。
+10. **Pages 尾斜杠已知边界**：站内筛选/旧链接 canonicalise 后，地址栏可能短暂为 `/wat-sons-lab?...`（无尾斜杠）；刷新会 301 回带斜杠并保留查询，不影响功能。`/demo/:slug` 刷新仍走 404 回退。
 
 ## 5. 已知边界（如实说明）
 

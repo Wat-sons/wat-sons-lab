@@ -90,3 +90,19 @@ Remove-Item Env:VITE_BASE_PATH
 - **自定义域名**：Pages 设置里绑定域名后，需把 `VITE_BASE_PATH` 改为 `/`（或域名根路径）并同步 workflow，再重新部署。
 - **改为 Vercel/Netlify**：仓库已有 SPA rewrite 配置；在对应平台导入仓库、build `npm run build`、输出 `dist` 即可获得全路径 200 回退；届时可作为 GitHub Pages 的替代或并行入口。
 - **自动 E2E 上线前门禁**：可在部署 workflow 的 build job 前加入 `npm test` / Playwright（需要安装浏览器）；当前为避免拖慢 Pages 发布，工作流只跑构建。
+
+## 7. V2 refinement 上线记录（2026-12-19）
+
+- **提交**：`35a9793`（`feat(v2): split projects and lab experiments, add operable plates, detail upgrade and GitHub signals`）已推送到 `main`。
+- **Actions 运行**：`50496947395`（`Deploy to GitHub Pages`）→ build **success**、deploy **success**；线上仍为 https://wat-sons.github.io/wat-sons-lab/ 。GitHub 仓库 description 已同步为「2 shipped projects and 3 lab experiments …」。
+- **真实 Chrome 线上核验（2026-12-19）**：
+  - 首页出现 `Projects / Lab Experiments` 两组与 5 张卡片；类型筛选计数 `All files 05 / Projects 02 / Lab experiments 03`。
+  - 索引点击 Projects → URL 带 `kind=project`，显示 `Flightly`、`XCPC-VP-Tracker` 与 `Showing 02 of 05 files`。
+  - `/?project=flightly` 详情：`Background / The problem / The build & the in-page study`；真实入口为 `Open real demo → https://wat-sons.github.io/flightly/`、`GitHub repository → https://github.com/Wat-sons/flightly`、站内 `Try the in-page study → /wat-sons-lab/demo/flightly`。
+  - `/?project=ledgerline`：`data-kind=lab`；只有站内 `/wat-sons-lab/demo/ledgerline` 与本站仓库源码外链，没有 GitHub signals 面板。
+  - 旧链：`/?project=flighty&category=tools` → 前端规范为 `?category=tools&project=flightly` 并保留筛选；`/demo/flighty` → `/wat-sons-lab/demo/flightly`，渲染 Flightly Demo；未知 Demo 仍为站内 404。
+  - 简体中文移动端 390×844：`lang=zh-CN`，分组为「项目 / 实验室实验」，`scrollWidth=390` 无横向溢出。
+  - 0 个 `pageerror`、0 个 `requestfailed`；证据截图 [live-v2-home.png](./evidence/live-v2-home.png)、[live-v2-detail-flightly.png](./evidence/live-v2-detail-flightly.png)、[live-v2-mobile-zh.png](./evidence/live-v2-mobile-zh.png)。
+- **GitHub API 线上现场**：未认证公共 API 在本网络被限流/响应慢；打开详情约 2.9 秒后按设计回退为 `Register snapshot`，并显示「GitHub unavailable — showing the verified register snapshot」；标题、背景/问题、真实外链与其余内容始终可用。live / cached 成功路径由 `tests/e2e/v2.spec.ts` 的确定性 fixture 覆盖（校验值、缓存不再请求、无 Authorization 头）；仓库事实另经认证 API 核对。
+- **已知边界延续**：Pages 子路径下，站内筛选 / 关闭 / 旧链接 canonicalise 之后地址栏可能短暂为无尾斜杠的 `/wat-sons-lab?...`（例如 `/wat-sons-lab?kind=project`）；刷新时 GitHub Pages 自动 301 回到带斜杠并保留查询。这是 v2.1 已记录的 Pages 行为，不影响功能。`/demo/:slug` 直链刷新仍为 HTTP 404 + `404.html` 回退渲染，详见第 3 节。
+- **V2 完整报告**：[V2-REFINEMENT.md](./V2-REFINEMENT.md)；测试摘要：[v3-verification-summary.txt](./evidence/v3-verification-summary.txt)。

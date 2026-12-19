@@ -144,6 +144,7 @@ docs/                           V2-REFINEMENT、QA-REPORT、INTERACTION-SPEC、I
 - Axe：16 个页面/状态 **0 violations**（中英文首页、暗色、面板、真实项目/实验室详情、五个 Demo + 404、移动端）。
 - 生产构建：**100 modules**；JS `489.37 kB` / gzip `153.68 kB`，CSS `176.04 kB` / gzip `32.53 kB`。
 - 外链：真实 Chrome 核对 **8/8 = HTTP 200**，见 [external-links-audit.txt](docs/evidence/external-links-audit.txt)。
+- 线上部署：提交 `35a9793` → Actions 运行 `50496947395`，build / deploy 均 success；线上真实 Chrome 复测通过（见 [DEPLOYMENT.md](docs/DEPLOYMENT.md) 第 7 节）。
 - 证据文件：`docs/evidence/v3-verification-summary.txt`（命令与结果摘要）、`docs/evidence/external-links-audit.txt`、`docs/evidence/v2-*.png`、`docs/screenshots/v2/`；原始运行日志为本地 `.log`（`.gitignore` 忽略）；完整 V2 变更与部署注意见 [V2-REFINEMENT.md](docs/V2-REFINEMENT.md)。
 - 旧 v2.1 截图基线仍在 `docs/screenshots/` 与 `docs/screenshots/zh/`；V2 截图在 `docs/screenshots/v2/`（更新后以 V2 文件为准）。
 

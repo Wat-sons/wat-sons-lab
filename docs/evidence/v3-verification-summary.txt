@@ -22,7 +22,7 @@ Environment
   -> ✓ 100 modules transformed
   -> dist/assets/index-BT1zimL8.js   489.37 kB │ gzip: 153.68 kB
   -> dist/assets/index-DulD0xtE.css  176.04 kB │ gzip:  32.53 kB
-  -> ✓ built in 5.46s
+  -> ✓ built in 1.04s (final rebuild; cold run 5.46s)
   (Pages workflow builds the same tree with VITE_BASE_PATH=/wat-sons-lab/)
 
 4. Full E2E + axe (clean run, no concurrent Playwright jobs)
@@ -79,3 +79,17 @@ Environment
   No standalone repositories exist for Attention Atlas / Ledgerline / Typefield; those stay Lab.
 
 Raw local logs (gitignored): docs/evidence/_e2e-v2-full.log, _build-v2.log, _a11y-v2.log.
+
+8. Deployment and live verification (2026-12-19)
+  commit 35a9793 pushed to main; Actions run 50496947395: build success, deploy success.
+  Live URL https://wat-sons.github.io/wat-sons-lab/ checked in real Chrome:
+    Projects / Lab Experiments groups; index kind filter -> 2 project cards and "Showing 02 of 05 files";
+    Flightly detail headings Background / The problem / The build & the in-page study; real demo/repo
+    doors; lab Ledgerline detail has no GitHub panel; legacy ?project=flighty canonicalises and keeps
+    category=tools; /demo/flighty redirects to /demo/flightly; zh-CN 390px scrollWidth=390; 404 works.
+    pageerrors: 0; requestfailed: 0.
+  Live GitHub API on the unauthenticated public endpoint was rate-limited/slow in this network; the
+    detail fell back after ~2.9s to "Register snapshot" with the explicit unavailable notice while all
+    content remained usable. Live/cached success paths are covered by deterministic route fixtures in
+    tests/e2e/v2.spec.ts; repository facts were confirmed separately with an authenticated GitHub API read.
+  Live screenshots: docs/evidence/live-v2-home.png, live-v2-detail-flightly.png, live-v2-mobile-zh.png.
