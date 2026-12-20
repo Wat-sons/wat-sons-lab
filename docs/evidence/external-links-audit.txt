@@ -1,11 +1,20 @@
-External link audit — 2026-12-19T13:43:55.648Z
-Checked 8 URLs in real Google Chrome (Playwright, headless), following redirects.
+External link audit — 2026-12-20T06:10:44.446Z
+Checked 17 URLs in real Google Chrome (Playwright, headless), following redirects.
 
 200	https://wat-sons.github.io/flightly/	FLIGHTLY — AERIAL 航线图集
 200	https://wat-sons.github.io/XCPC-VP-Tracker/	XCPC VP 打卡台 · 已 VP 40/160
+200	https://wat-sons.github.io/quiz/	刷题小站 · 题库
+200	https://wat-sons.github.io/deal-radar/	团购雷达 · 白菜价
+200	https://wat-sons.github.io/	quchen — AI / Algorithms / Building
+200	https://wat-sons.github.io/Re01-one/	quchen的第一个网页
 200	https://github.com/Wat-sons/flightly	GitHub - Wat-sons/flightly: Personal flight price monitor - Terminal 02 · GitHub
 200	https://github.com/Wat-sons/XCPC-VP-Tracker	GitHub - Wat-sons/XCPC-VP-Tracker: XCPC 虚拟赛(VP)打卡面板 · 数据来自 XCPC-Solutions · GitHub
-200	https://github.com/Wat-sons/wat-sons-lab	GitHub - Wat-sons/wat-sons-lab: WAT-SONS / LAB - an interactive project register: five studies, five live demo
+200	https://github.com/Wat-sons/Wat-sons.github.io/tree/main/quiz	Wat-sons.github.io/quiz at main · Wat-sons/Wat-sons.github.io · GitHub
+200	https://github.com/Wat-sons/deal-radar	GitHub - Wat-sons/deal-radar: McDonald/KFC/Tastin group-buy deal radar · GitHub
+200	https://github.com/Wat-sons/Wat-sons.github.io	GitHub - Wat-sons/Wat-sons.github.io: quchen 的个人主页 — 算法竞赛奖项 / Codeforces 战绩 / 项目 · GitHub
+200	https://github.com/Wat-sons/XCPC-Solutions	GitHub - Wat-sons/XCPC-Solutions: XCPC-solutions TYUT集训队整理 · GitHub
+200	https://github.com/Yawn-Sean/Daily_CF_Problems	GitHub - Yawn-Sean/Daily_CF_Problems: To practice your competitive programming skills, try solving daily Codef
+200	https://github.com/Wat-sons/wat-sons-lab	GitHub - Wat-sons/wat-sons-lab: WAT-SONS / LAB - an interactive project register: 2 shipped projects and 3 lab
 200	https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/AttentionDemo.tsx	wat-sons-lab/src/routes/demos/AttentionDemo.tsx at main · Wat-sons/wat-sons-lab · GitHub
 200	https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/LedgerDemo.tsx	wat-sons-lab/src/routes/demos/LedgerDemo.tsx at main · Wat-sons/wat-sons-lab · GitHub
 200	https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/TypefieldDemo.tsx	wat-sons-lab/src/routes/demos/TypefieldDemo.tsx at main · Wat-sons/wat-sons-lab · GitHub

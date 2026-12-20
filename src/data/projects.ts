@@ -1,10 +1,36 @@
 import type { ProjectCategoryId } from './categories';
 
-export type ProjectKind = 'project' | 'lab';
+export type ProjectType = 'product' | 'tool' | 'experiment' | 'archive';
+export type ProjectStatus = 'live' | 'live-snapshot' | 'lab' | 'archive';
+export type VerificationLevel = 'verified' | 'partial' | 'pending';
+export type PreviewMode = 'snapshot' | 'sample' | 'illustrative';
 
-export type ProjectSlug = 'flightly' | 'xcpc-vp-tracker' | 'attention-atlas' | 'ledgerline' | 'typefield';
+export type PreviewType =
+  | 'route-field'
+  | 'quiz-index'
+  | 'contest-matrix'
+  | 'price-radar'
+  | 'attention-matrix'
+  | 'ledger-bars'
+  | 'type-specimen'
+  | 'homepage-archive';
 
-/** Confirmed public metadata for a real GitHub repository (register snapshot, 19 Dec 2026). */
+export type ProjectSlug =
+  | 'flightly'
+  | 'study-archive'
+  | 'xcpc-vp-tracker'
+  | 'food-price-radar'
+  | 'attention-atlas'
+  | 'ledgerline'
+  | 'typefield'
+  | 'data-driven-homepage';
+
+export interface LocalizedText {
+  en: string;
+  zh: string;
+}
+
+/** Confirmed public metadata for a real GitHub repository (register snapshot, 20 Dec 2026). */
 export interface GitHubSnapshot {
   repo: string;
   stars: number;
@@ -13,175 +39,328 @@ export interface GitHubSnapshot {
   pushedAt: string;
 }
 
+export interface ProjectFact {
+  label: LocalizedText;
+  value: string;
+  source: 'repo' | 'snapshot' | 'report' | 'local' | 'audit';
+  asOf?: string;
+  provisional?: boolean;
+}
+
+export interface ProjectCover {
+  kind: 'generated-plate';
+  art: PreviewType;
+}
+
+/** Canonical V2.5 project record. Add a project by adding a seed below + localized copy. */
 export interface Project {
+  id: ProjectSlug;
+  /** Compatibility alias of id, used by existing links and helpers. */
   slug: ProjectSlug;
-  kind: ProjectKind;
   number: string;
   code: string;
+  name: string;
+  nameZh: string;
+  /** Compatibility alias of name. */
   title: string;
-  categoryId: ProjectCategoryId;
-  tagline: string;
+  description: string;
+  useCase: string;
   summary: string;
   background: [string, string];
   problem: [string, string];
-  /** First paragraph: the real product / full study. Second: the compact in-page study. */
   interaction: [string, string];
-  stack: string[];
-  status: string;
+  category: ProjectCategoryId;
+  /** Compatibility alias of category. */
+  categoryId: ProjectCategoryId;
+  type: ProjectType;
+  status: ProjectStatus;
   statusDetail: string;
-  /** The register check date — not a claim about the project's last code change. Live repo dates come from GitHub. */
+  statusNote: string;
+  featured: boolean;
+  featuredRank: number | null;
+  stack: string[];
+  demoUrl?: string;
+  demoKind: 'external' | 'in-page';
+  githubUrl: string;
+  sourcePath: string;
+  githubRepo?: string;
+  githubSignals: 'repo' | 'parent' | 'none';
+  cover: ProjectCover;
+  previewType: PreviewType;
+  previewMode: PreviewMode;
+  previewNote: string;
+  lastUpdated: string;
+  lastCodeUpdate?: string;
+  snapshotAt?: string;
+  /** Register check display (localized); not the project's own last-update claim. */
   updated: string;
   updatedISO: string;
   updatedSource: string;
+  verified: VerificationLevel;
+  verifiedAt: string;
+  verificationNotes: string;
+  fields: string[];
+  facts?: ProjectFact[];
   artAlt: string;
   demoTitle: string;
   demoBlurb: string;
   demoDataNote: string;
-  paletteKeywords: string[];
-  /** Public deployed product, only for real Projects. Labs have no external demo. */
-  demoUrl?: string;
-  /** Real repository for Projects; source file in this register for Labs. */
-  repoUrl: string;
-  /** Present only when a real public repository exists. */
-  github?: GitHubSnapshot;
   previewLabel: string;
+  paletteKeywords: string[];
+  github?: GitHubSnapshot;
   githubNote: string;
+  /** True only for the two products that still ship a legacy in-page simulation. */
+  inPageStudy?: boolean;
 }
 
-const REGISTER_SOURCE = 'WAT—SONS / LAB project register · verified 19 Dec 2026';
+type ProjectSeed = Omit<Project, 'slug' | 'title' | 'categoryId'>;
+
+const REGISTER_SOURCE = 'WAT—SONS / LAB project register · verified 20 Dec 2026';
 
 const PROJECT_GITHUB_NOTE =
   'Stars, forks, language and last push come from the public GitHub REST API when reachable, cached locally for six hours. If the request fails, the verified register snapshot is shown. No token is sent from this page.';
 
+const PARENT_GITHUB_NOTE =
+  'The source lives in the quiz/ subdirectory of the Wat-sons.github.io repository. GitHub signals below describe that parent repository, not a standalone Study Archive repo.';
+
 const LAB_GITHUB_NOTE =
   'No standalone repository is claimed for this study — it lives inside this register. The source link opens the demo component in this site’s public repository.';
 
-export const PROJECTS: readonly Project[] = [
+const ARCHIVE_GITHUB_NOTE =
+  'This archive entry points at the previous personal homepage repository. It is kept for provenance; the current register is WAT—SONS / LAB.';
+
+const SEEDS: ProjectSeed[] = [
   {
-    slug: 'flightly',
-    kind: 'project',
-    number: '01',
-    code: 'PROJ—001',
-    title: 'Flightly',
-    categoryId: 'tools',
-    tagline: 'A personal flight price atlas.',
+    id: 'flightly',
+    number: 'P.01',
+    code: 'PROD—001',
+    name: 'Flightly',
+    nameZh: 'Flightly 航线图集',
+    description: 'A personal flight-price atlas.',
+    useCase:
+      'Follow five domestic one-way routes, read stored fare observations and compare a small monitored set. It is a personal observation atlas, not a booking engine.',
     summary:
-      'A one-person flight-price observation atlas: monitored routes, airport nodes and stored fares on one map.',
+      'A one-person flight-price observation atlas: monitored routes, airport nodes, stored fares and a collection log on one map.',
     background: [
       'Flightly — AERIAL — is a personal flight-price observation atlas. It began with a narrow question: can a tracker feel like a map you read rather than a dashboard you manage? Routes, airport nodes, observed fares and price history sit in one frame, built around a local SVG world map and one selected route.',
-      'A scheduled collector writes fare observations to JSON and JSONL files in the repository; the front end reads only what has been stored. There is no server, database or login. It is an instrument for one person, not a booking engine.',
+      'A scheduled collector writes fare observations from FlyAI (Fliggy’s official MCP/CLI) into JSON and JSONL files in the repository; the front end reads only what has been stored. There is no server, database or login. It is an instrument for one person, not a booking engine.',
     ],
     problem: [
       'Fare history usually arrives as a wall of search results: the price is there, but the shape of the decision is not. Flightly keeps the monitored set small and makes recorded fares legible together — latest observation, target price, lowest recorded fare and the collection log.',
-      'When there is no observation yet, it shows an empty state instead of inventing a curve. Map, analytics and route studio all read the same stored records, so a quiet empty state is part of the product rather than an error.',
+      'When there is no observation yet, it shows an empty state instead of inventing a curve. FlyAI sometimes returns no direct fare; the collector then keeps the last real observation and marks the recent failure. In the latest recorded window about half of collection attempts succeeded, so “live” here means an actively running experiment, not a promise of constant uptime.',
     ],
     interaction: [
       'In the real Flightly app, click a route or fare label to open its route file; map highlight, charts and the all-routes comparison move together. Target prices are edited in a local draft and exported as routes.json for the next scheduled collection. Settings switch English / 中文 and show data health. The browser never holds a GitHub token.',
-      'The in-page study on this register is a smaller, self-contained fare field: pick a simulated route through its airport nodes, then click a day on the curve to read that day’s simulated fare. Those numbers are generated for this study and are not Flightly’s recorded observations.',
+      'The plate on this register is a separate interpretive simulation: pick a generated route through airport nodes and click the curve to read a synthetic day. Those fares are drawn for this plate and are not Flightly’s recorded observations; the real app opens from the live button.',
     ],
-    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts', 'SVG', 'Python', 'GitHub Actions'],
-    status: 'Live',
-    statusDetail: 'Public build · GitHub Pages',
-    updated: '19 Dec 2026',
-    updatedISO: '2026-12-19',
+    category: 'monitoring',
+    type: 'product',
+    status: 'live',
+    statusDetail: 'Live public build · GitHub Pages',
+    statusNote:
+      'A live app with periodic collection. The plate on this page is an interpretive simulation, not the stored fare data.',
+    featured: true,
+    featuredRank: 1,
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts', 'SVG', 'Python', 'FlyAI'],
+    demoUrl: 'https://wat-sons.github.io/flightly/',
+    demoKind: 'external',
+    githubUrl: 'https://github.com/Wat-sons/flightly',
+    sourcePath: '',
+    githubRepo: 'Wat-sons/flightly',
+    githubSignals: 'repo',
+    cover: { kind: 'generated-plate', art: 'route-field' },
+    previewType: 'route-field',
+    previewMode: 'illustrative',
+    previewNote:
+      'Interpretive simulation (3 generated routes and fares) — not Flightly’s recorded observations.',
+    lastUpdated: '2026-12-20',
+    lastCodeUpdate: '2026-12-18',
+    snapshotAt: '2026-12-20T05:01:52Z',
+    updated: '20 Dec 2026',
+    updatedISO: '2026-12-20',
     updatedSource: REGISTER_SOURCE,
+    verified: 'verified',
+    verifiedAt: '2026-12-20',
+    verificationNotes:
+      'Verified: live app, 5 configured routes, 132 stored observations at the 20 Dec snapshot, FlyAI source, 51 collector tests passing. Gaps: collection attempts are unreliable (99 successes in the last 200 runs), target-price alerts have not fired online, the front end has no automated E2E suite, and the README/repo About still carry stale copy.',
+    fields: ['travel', 'prices', 'monitoring', 'maps'],
+    facts: [
+      { label: { en: 'Monitored routes', zh: '监测航线' }, value: '5', source: 'repo', asOf: '2026-12-20T05:01Z' },
+      { label: { en: 'Stored observations', zh: '已存观测' }, value: '132', source: 'repo', asOf: '2026-12-20T05:01Z' },
+      { label: { en: 'Last successful collection', zh: '最近成功采集' }, value: '20 Dec 2026 05:01 UTC', source: 'repo', asOf: '2026-12-20T05:01Z' },
+    ],
     artAlt:
-      'A paper-coloured fare plate with airport nodes, a dashed route and a price curve dipping to a marked low. Interpretive in-page study, not live fares.',
+      'A paper-coloured fare plate with airport nodes, a dashed route and a price curve dipping to a marked low. Interpretive simulation, not recorded fares.',
     demoTitle: 'In-page fare field',
     demoBlurb:
       'A compact simulated fare board. Switch routes at the airport nodes, click a day to read a generated fare, and compare the curve. The real project uses stored observations.',
     demoDataNote: 'In-page simulation · demo data — not Flightly’s recorded fares',
+    previewLabel: 'Fare field · airport nodes · simulated curve',
     paletteKeywords: [
-      'flightly',
-      'flighty',
-      'flighty',
-      'aerial',
-      'flight',
-      'flights',
-      'travel',
-      'fares',
-      'prices',
-      'airports',
-      'routes',
-      'observation',
-      'monitor',
-      '航班',
-      '机票',
-      '票价',
-      '航空',
-      '旅行',
-      '观测',
-      '航线',
+      'flightly', 'flighty', 'aerial', 'flight', 'flights', 'travel', 'fares', 'prices', 'airports', 'routes',
+      'observation', 'monitor', '航班', '机票', '票价', '航空', '旅行', '观测', '航线',
     ],
-    demoUrl: 'https://wat-sons.github.io/flightly/',
-    repoUrl: 'https://github.com/Wat-sons/flightly',
     github: {
       repo: 'Wat-sons/flightly',
       stars: 0,
       forks: 0,
       language: 'TypeScript',
-      pushedAt: '2026-12-19T13:46:22Z',
+      pushedAt: '2026-12-20T05:16:16Z',
     },
-    previewLabel: 'Fare field · airport nodes · simulated curve',
     githubNote: PROJECT_GITHUB_NOTE,
+    inPageStudy: true,
   },
   {
-    slug: 'xcpc-vp-tracker',
-    kind: 'project',
-    number: '02',
-    code: 'PROJ—002',
-    title: 'XCPC-VP-Tracker',
-    categoryId: 'competitive-programming',
-    tagline: 'Practice, made visible.',
+    id: 'study-archive',
+    number: 'P.02',
+    code: 'PROD—002',
+    name: 'Study Archive',
+    nameZh: '刷题小站',
+    description: 'Two question banks. One quiet place to practise.',
+    useCase:
+      'Revise course question banks with single, multiple and true–false practice, submit-to-score self-tests, a wrong-answer notebook and local DOCX/XLSX imports. Progress stays in the browser.',
+    summary:
+      'A local-first study archive with two question banks — 446 questions — built as a static PWA with an importer, practice mode and a wrong-answer notebook.',
+    background: [
+      'Study Archive is a personal study space hidden in the quiz/ subdirectory of the Wat-sons.github.io repository. Two banks are included: 区块链期末刷题 (100 single-choice questions across seven modules) and 习思想自测题库 (346 questions: 198 single, 140 multiple and 8 true/false across 18 chapters).',
+      'It is a static site with no account, server or framework: vanilla JavaScript, local fonts and icons, a service worker for offline use, and localStorage for progress. The banks are course revision material, not official exam papers; the app makes no claim to be an official question bank.',
+    ],
+    problem: [
+      'Revision works best in short loops: see a question, answer it, read why, return to the ones you missed. Study Archive keeps that loop local and immediate: single-choice and true/false answers are checked at once, multiple-choice answers are confirmed before feedback, and wrong answers join a notebook you can filter or retry.',
+      'The second problem is ownership. Importing a new DOCX or XLSX bank parses the file in the browser and stores it locally; nothing is uploaded. A reset clears answers and the wrong book while keeping imported questions, and a separate action removes only the imported set. The catch is that progress is per browser — there is no account or sync.',
+    ],
+    interaction: [
+      'In the real app, choose a bank, filter by module, answer in practice mode or switch to exam-style self-test mode and submit for a score breakdown. A wrong-answer notebook records mistakes and supports a retry pass. DOCX/XLSX templates can be imported locally; the PWA opens offline after a first online visit. The full app is one click away.',
+      'The plate on this register is an original three-question demo, not copied from the live banks: choose single, multiple or true–false, answer, read the explanation and watch a sample progress / wrong-notebook count. Real bank totals are shown, but the questions are written for this plate.',
+    ],
+    category: 'learning',
+    type: 'product',
+    status: 'live',
+    statusDetail: 'Live static PWA · GitHub Pages',
+    statusNote:
+      'Live static app; progress and imports stay in each browser. No account, no server, no official exam claims.',
+    featured: true,
+    featuredRank: 2,
+    stack: ['Vanilla JS', 'PWA / Service Worker', 'localStorage', 'SheetJS', 'Mammoth', 'Static HTML/CSS'],
+    demoUrl: 'https://wat-sons.github.io/quiz/',
+    demoKind: 'external',
+    githubUrl: 'https://github.com/Wat-sons/Wat-sons.github.io/tree/main/quiz',
+    sourcePath: 'quiz/',
+    githubRepo: 'Wat-sons/Wat-sons.github.io',
+    githubSignals: 'parent',
+    cover: { kind: 'generated-plate', art: 'quiz-index' },
+    previewType: 'quiz-index',
+    previewMode: 'sample',
+    previewNote:
+      'Original sample questions, not copied from the live banks; bank totals are real (2 banks, 446 questions). Progress is local to this preview.',
+    lastUpdated: '2026-12-17',
+    lastCodeUpdate: '2026-12-17',
+    snapshotAt: '2026-12-17T04:00:12Z',
+    updated: '20 Dec 2026',
+    updatedISO: '2026-12-20',
+    updatedSource: REGISTER_SOURCE,
+    verified: 'verified',
+    verifiedAt: '2026-12-20',
+    verificationNotes:
+      'Verified: live hub and both banks, 2 banks / 446 questions, practice, submit-to-score self-test, wrong-answer notebook, live XLSX import, offline reload and 9 smoke tests. Gaps: no exam timer; the hub first-load requests /sw.js and logs a 404; the xisi count label does not update after import; the Word pipe format imports columns wrongly; xisi has no explanations.',
+    fields: ['study', 'exams', 'pwa', 'local-first', 'import'],
+    facts: [
+      { label: { en: 'Question banks', zh: '题库' }, value: '2', source: 'repo', asOf: '2026-12-17' },
+      { label: { en: 'Questions', zh: '题目' }, value: '446', source: 'repo', asOf: '2026-12-17' },
+      { label: { en: 'Offline', zh: '离线' }, value: 'PWA', source: 'audit', asOf: '2026-12-20' },
+    ],
+    artAlt:
+      'A paper archive with two question-bank cards, one sample question and a wrong-answer stamp. Sample questions, not the live banks.',
+    demoTitle: 'Sample study desk',
+    demoBlurb:
+      'An original three-question sample: single, multiple and true–false. Answer, read the explanation and watch the wrong-book count. The live app has the real banks.',
+    demoDataNote: 'Sample questions · original demo content — not the live banks',
+    previewLabel: 'Question-bank cards · sample question · wrong-book stamp',
+    paletteKeywords: [
+      'study', 'archive', 'quiz', 'practice', 'exam', 'questions', 'wrong book', 'learning', 'pwa', 'offline',
+      '刷题', '题库', '考试', '错题本', '学习', '自测', '导入', '离线',
+    ],
+    github: {
+      repo: 'Wat-sons/Wat-sons.github.io',
+      stars: 1,
+      forks: 0,
+      language: 'JavaScript',
+      pushedAt: '2026-12-17T04:00:12Z',
+    },
+    githubNote: PARENT_GITHUB_NOTE,
+    inPageStudy: false,
+  },
+  {
+    id: 'xcpc-vp-tracker',
+    number: 'P.03',
+    code: 'TOOL—003',
+    name: 'XCPC-VP-Tracker',
+    nameZh: 'XCPC VP 打卡台',
+    description: 'Practice, made visible.',
+    useCase:
+      'Track XCPC virtual-contest progress: one card per contest, problem tiles, Codeforces VP markers and a local progress record. A personal utility, not an online judge.',
     summary:
       'A personal visual dashboard for XCPC virtual contests, built on top of the XCPC-Solutions archive.',
     background: [
-      'XCPC-VP-Tracker is a personal panel for XCPC virtual participation. It gathers the contest and solution links that used to sit across folders in XCPC-Solutions, then adds a local progress layer: one card per contest, each problem as a tile, and a clear place to start the next virtual round.',
-      'At the register check on 19 Dec 2026 the tracker covered 160 contests and 1,344 problems, including CF rounds absent from the original link list. Codeforces submissions carrying a VIRTUAL marker can tick a round automatically; manual marks always take priority.',
+      'XCPC-VP-Tracker is a personal panel for XCPC virtual participation. It gathers contest and solution links that used to sit across folders in XCPC-Solutions, then adds a local progress layer: one card per contest, each problem as a tile, and a clear place to start the next virtual round.',
+      'The displayed data is a 1 Oct 2026 snapshot: 160 cards, 1,344 tracked problem slots, 40 VP marks and 585 solved. The audit found one duplicate contest card and one example directory counted as a real contest, so those counts are marked provisional until the data is cleaned. Codeforces submissions with a VIRTUAL marker can tick a round; manual state lives in the browser.',
     ],
     problem: [
       'A solutions archive is not a training plan: scattered folders do not tell you which contests you have played, which problems are solved, or what to try next. The tracker turns that material into a filterable wall and adds a working progress model.',
-      'The hard part was evidence. Codeforces does not return VP participants from contest standings, so the tracker reads participantType from each submission instead: VIRTUAL counts, PRACTICE does not. QOJ sync is optional and runs locally with your own credentials; progress stays in your browser unless you export it.',
+      'The hard part was evidence. Codeforces does not return VP participants from contest standings, so the tracker reads participantType from each submission instead: VIRTUAL counts, PRACTICE does not. QOJ sync is a local script that is not wired into the page; progress stays in your browser unless you export it.',
     ],
     interaction: [
       'In the real tracker, click a contest card to expand it, click a problem tile to cycle 未做 → 已过 → 待复习, filter by contest family, year or status, and export or import local progress as JSON. Codeforces sync runs through scripts in the repository; the page is not connected to an online judge.',
-      'The in-page practice study on this register is a reduced ten-problem sample. Ticking rows, filtering, resetting and localStorage persistence are real; the titles are original placeholders, not the tracker’s 160-contest dataset.',
+      'The plate here is a 32-tile placeholder matrix with local preview state; the full in-page practice study has ten placeholder problems. Neither is the tracker’s real dataset. Manual tick, progress count and reset are real interactions in the preview, and the real snapshot is linked below.',
     ],
+    category: 'learning',
+    type: 'tool',
+    status: 'live-snapshot',
+    statusDetail: 'Live snapshot · GitHub Pages',
+    statusNote:
+      'The page is live, but its data is a 2026-10-01 snapshot and is pending cleanup. It is not a live judge or CF sync.',
+    featured: true,
+    featuredRank: 3,
     stack: ['JavaScript', 'HTML/CSS', 'Python', 'Codeforces API', 'localStorage', 'GitHub Pages'],
-    status: 'Live',
-    statusDetail: 'Public build · GitHub Pages',
-    updated: '19 Dec 2026',
-    updatedISO: '2026-12-19',
-    updatedSource: REGISTER_SOURCE,
-    artAlt:
-      'A dark problem grid with lettered tiles, highlighted solved cells, a solved count and a rating trajectory. Interpretive in-page study with placeholder data.',
-    demoTitle: 'In-page practice study',
-    demoBlurb:
-      'A ten-problem sample of the progress model: tick tiles, filter states, reset, and keep progress in this browser. Placeholder data — not the real tracker.',
-    demoDataNote: 'In-page study · 10 placeholder problems — no judge connection',
-    paletteKeywords: [
-      'xcpc',
-      'vp',
-      'virtual participation',
-      'competitive programming',
-      'codeforces',
-      'icpc',
-      'ccpc',
-      'problems',
-      'contest',
-      'practice',
-      'tracker',
-      '算法竞赛',
-      '虚拟赛',
-      '刷题',
-      '题目',
-      '赛站',
-      '练习',
-      '训练',
-      '打卡',
-    ],
     demoUrl: 'https://wat-sons.github.io/XCPC-VP-Tracker/',
-    repoUrl: 'https://github.com/Wat-sons/XCPC-VP-Tracker',
+    demoKind: 'external',
+    githubUrl: 'https://github.com/Wat-sons/XCPC-VP-Tracker',
+    sourcePath: '',
+    githubRepo: 'Wat-sons/XCPC-VP-Tracker',
+    githubSignals: 'repo',
+    cover: { kind: 'generated-plate', art: 'contest-matrix' },
+    previewType: 'contest-matrix',
+    previewMode: 'illustrative',
+    previewNote:
+      '32 placeholder tiles with local preview state — not the tracker’s real 160-card dataset.',
+    lastUpdated: '2026-10-01',
+    lastCodeUpdate: '2026-10-01',
+    snapshotAt: '2026-10-01T02:55:38Z',
+    updated: '20 Dec 2026',
+    updatedISO: '2026-12-20',
+    updatedSource: REGISTER_SOURCE,
+    verified: 'partial',
+    verifiedAt: '2026-12-20',
+    verificationNotes:
+      'Partial: page and interactions work, but the audit found a duplicate contest card (160 cards → 159 distinct events), a fake example directory counted as a real contest, a manual-VP override that resets after reload, a reset that reseeds on reload, QOJ sync not wired into the page, and counters that mix official problem counts with personally attempted slots. Refresh the snapshot and fix these before promoting to the first two slots.',
+    fields: ['algorithms', 'codeforces', 'practice', 'learning', 'local-first'],
+    facts: [
+      { label: { en: 'Contest cards', zh: '赛站卡片' }, value: '160 cards · provisional', source: 'snapshot', asOf: '2026-10-01T02:55:38Z', provisional: true },
+      { label: { en: 'VP marked', zh: '已 VP' }, value: '40', source: 'snapshot', asOf: '2026-10-01T02:55:38Z' },
+      { label: { en: 'Solved slots', zh: '已过题位' }, value: '585', source: 'snapshot', asOf: '2026-10-01T02:55:38Z' },
+      { label: { en: 'Tracked slots', zh: '跟踪题位' }, value: '1,344 · provisional', source: 'snapshot', asOf: '2026-10-01T02:55:38Z', provisional: true },
+    ],
+    artAlt:
+      'A dense paper problem matrix with lettered tiles, highlighted solved cells and a solved count. Placeholder preview data, not the real tracker dataset.',
+    demoTitle: 'In-page practice sample',
+    demoBlurb:
+      'A reduced problem set for the progress model: tick tiles, filter states, reset, and keep progress in this browser. Placeholder data — not the real tracker.',
+    demoDataNote: 'In-page study · 10 placeholder problems — no judge connection',
+    previewLabel: 'Problem matrix · progress count · placeholder set',
+    paletteKeywords: [
+      'xcpc', 'vp', 'virtual participation', 'competitive programming', 'codeforces', 'icpc', 'ccpc', 'problems',
+      'contest', 'practice', 'tracker', '算法竞赛', '虚拟赛', '刷题', '题目', '赛站', '练习', '训练', '打卡',
+    ],
     github: {
       repo: 'Wat-sons/XCPC-VP-Tracker',
       stars: 0,
@@ -189,17 +368,99 @@ export const PROJECTS: readonly Project[] = [
       language: 'JavaScript',
       pushedAt: '2026-10-01T02:55:38Z',
     },
-    previewLabel: 'Problem matrix · progress count · placeholder set',
     githubNote: PROJECT_GITHUB_NOTE,
+    inPageStudy: true,
   },
   {
-    slug: 'attention-atlas',
-    kind: 'lab',
-    number: '03',
-    code: 'LAB—003',
-    title: 'Attention Atlas',
-    categoryId: 'ai-research',
-    tagline: 'A map of where a sentence looks.',
+    id: 'food-price-radar',
+    number: 'P.04',
+    code: 'TOOL—004',
+    name: 'Food Price Radar',
+    nameZh: '团购雷达',
+    description: 'Three brands. One self-set price floor.',
+    useCase:
+      'Watch McDonald’s, KFC and Tastin group-buy deals from SMZDM posts against personal price floors, then read a static snapshot report. It is not official menu pricing or a live feed.',
+    summary:
+      'A personal group-buy price radar for McDonald’s, KFC and Tastin — SMZDM deal posts, a SQLite price store and a static GitHub Pages report, refreshed by GitHub Actions.',
+    background: [
+      'Food Price Radar is a personal data tool for one specific question: are any McDonald’s, KFC or Tastin group-buy deals below the price I am willing to pay? It searches a keyword matrix through the SMZDM deal API, identifies brands from titles, and applies personal floors, focus-item ceilings, discount thresholds and a same-item low check.',
+      'The project runs as a GitHub Actions workflow: it scans, stores prices in SQLite, renders a self-contained HTML report and publishes it to GitHub Pages. On the audit snapshot (20 Dec 2026 08:54 CST) the report showed 866 shortlisted deals, 1,097 in the library and 335 / 275 / 256 items for McDonald’s / Tastin / KFC. It is a static snapshot, not a real-time dashboard.',
+    ],
+    problem: [
+      'The official apps are not open to personal scraping: Meituan and Douyin gates, login walls and anti-bot checks block direct menu collection. The project therefore uses SMZDM’s public deal feed, which aggregates group-buy tips across Meituan, Douyin, Taobao and JD. Prices are the tipster’s price at post time and may expire or vary by city and account.',
+      'That choice sets honest limits: no official menu feed, no city or store dimension, no normalised cross-brand comparison and no price trend chart. The workflow runs less often than the README’s “hourly” line suggests (30 scheduled runs in 12.5 days, average gap 9.8 h). History lives in an Actions cache; if it is evicted, the same-item low resets. The actual UI is a read-only static report; threshold editing runs locally.',
+    ],
+    interaction: [
+      'In the real tool, the online page is a static snapshot report: top hits, focus items, recent alerts and recent deals; each card links to the original SMZDM post. Locally, python serve.py exposes a settings page for thresholds and can commit the config back to GitHub. Notifications (webhook, mail, Windows toast) exist in code but were not triggered in the audit and the online report does not claim delivery.',
+      'The plate on this register is an illustrative demo, not the live report: switch brands and example products, compare a demo price with its notional original price and price floor, and change a demo 7D/30D trend. It uses DEMO DATA only and never writes to the project. Real snapshot facts are shown separately and linked through the live report button.',
+    ],
+    category: 'monitoring',
+    type: 'tool',
+    status: 'live-snapshot',
+    statusDetail: 'Live snapshot report · GitHub Pages',
+    statusNote:
+      'The live page is a static report snapshot, not a real-time watchdog. The plate on this page uses DEMO DATA.',
+    featured: true,
+    featuredRank: 4,
+    stack: ['Python 3.12', 'SQLite', 'GitHub Actions', 'gh-pages', 'SMZDM search feed'],
+    demoUrl: 'https://wat-sons.github.io/deal-radar/',
+    demoKind: 'external',
+    githubUrl: 'https://github.com/Wat-sons/deal-radar',
+    sourcePath: '',
+    githubRepo: 'Wat-sons/deal-radar',
+    githubSignals: 'repo',
+    cover: { kind: 'generated-plate', art: 'price-radar' },
+    previewType: 'price-radar',
+    previewMode: 'illustrative',
+    previewNote:
+      'DEMO DATA only — illustrative brand, product and price examples. The live project is a static snapshot report without trend charts or store filters.',
+    lastUpdated: '2026-12-20',
+    lastCodeUpdate: '2026-12-07',
+    snapshotAt: '2026-12-20T00:54:31Z',
+    updated: '20 Dec 2026',
+    updatedISO: '2026-12-20',
+    updatedSource: REGISTER_SOURCE,
+    verified: 'verified',
+    verifiedAt: '2026-12-20',
+    verificationNotes:
+      'Verified: live static report, real SMZDM group-buy data, three brands, 866 shortlisted / 1,097 in library at the 20 Dec 08:54 CST report, actual GitHub Actions runs. Gaps: not official menus; no city/store, trend chart or normalised cross-brand compare; 30 scheduled runs average a 9.8 h gap rather than hourly; no tests; README threshold defaults and “hourly” copy need correction; notification delivery was not tested; history depends on Actions cache.',
+    fields: ['food', 'prices', 'monitoring', 'automation', 'smzdm'],
+    facts: [
+      { label: { en: 'Hit this round', zh: '本轮命中' }, value: '3', source: 'report', asOf: '2026-12-20T00:54:31Z' },
+      { label: { en: 'Shortlisted deals', zh: '套餐收录' }, value: '866', source: 'report', asOf: '2026-12-20T00:54:31Z' },
+      { label: { en: 'Items in library', zh: '库内全部' }, value: '1,097', source: 'report', asOf: '2026-12-20T00:54:31Z' },
+      { label: { en: 'Brand mix (M / T / K)', zh: '品牌数（麦 / 塔 / 肯）' }, value: '335 / 275 / 256', source: 'report', asOf: '2026-12-20T00:54:31Z' },
+    ],
+    artAlt:
+      'A paper price band for McDonald’s, KFC and Tastin with demo price tags, a self-set floor and a small demo trend line. DEMO DATA.',
+    demoTitle: 'Demo price band',
+    demoBlurb:
+      'Switch brands and example products, compare a demo price with a sample floor and change the demo trend window. DEMO DATA only — not the live report.',
+    demoDataNote: 'DEMO DATA · illustrative prices and history — not the live report',
+    previewLabel: 'Three-brand price band · demo trend · price floor',
+    paletteKeywords: [
+      'food', 'deal', 'radar', 'mcdonalds', 'mcdonald', 'kfc', 'tastin', 'tastien', 'price', 'monitor', 'group buy',
+      '团购', '快餐', '麦当劳', '肯德基', '塔斯汀', '白菜价', '价格', '优惠', '监测',
+    ],
+    github: {
+      repo: 'Wat-sons/deal-radar',
+      stars: 0,
+      forks: 0,
+      language: 'Python',
+      pushedAt: '2026-12-20T00:54:33Z',
+    },
+    githubNote: PROJECT_GITHUB_NOTE,
+    inPageStudy: false,
+  },
+  {
+    id: 'attention-atlas',
+    number: 'L.01',
+    code: 'LAB—001',
+    name: 'Attention Atlas',
+    nameZh: 'Attention Atlas',
+    description: 'A map of where a sentence looks.',
+    useCase:
+      'An exploratory reading desk for attention weights: pick a source token, change the head and watch where the illustrative weight travels.',
     summary:
       'An interpretive reading desk for attention weights: pick a token, change the head, and watch where the weight travels.',
     background: [
@@ -214,46 +475,59 @@ export const PROJECTS: readonly Project[] = [
       'In the full study, choose a sentence and a head, select a source token, and toggle the causal mask. The outgoing bars and top target re-normalise from the same illustrative matrix; link wires follow the selected source.',
       'The plate on the home page is an operable miniature of the same model: pick a token or head there first, then open the full study for sentences and masking.',
     ],
-    stack: ['React', 'TypeScript', 'SVG', 'CSS Grid', 'deterministic sample data'],
-    status: 'Lab experiment',
+    category: 'lab',
+    type: 'experiment',
+    status: 'lab',
     statusDetail: 'Self-initiated study',
-    updated: '19 Dec 2026',
-    updatedISO: '2026-12-19',
+    statusNote: 'Runs entirely in this page. Illustrative weights; not a trained model output.',
+    featured: false,
+    featuredRank: null,
+    stack: ['React', 'TypeScript', 'SVG', 'CSS Grid', 'deterministic sample data'],
+    demoUrl: '/demo/attention-atlas',
+    demoKind: 'in-page',
+    githubUrl: 'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/AttentionDemo.tsx',
+    sourcePath: 'src/routes/demos/AttentionDemo.tsx',
+    githubRepo: 'Wat-sons/wat-sons-lab',
+    githubSignals: 'none',
+    cover: { kind: 'generated-plate', art: 'attention-matrix' },
+    previewType: 'attention-matrix',
+    previewMode: 'illustrative',
+    previewNote: 'Illustrative weights — not a trained model output.',
+    lastUpdated: '2026-12-19',
+    updated: '20 Dec 2026',
+    updatedISO: '2026-12-20',
     updatedSource: REGISTER_SOURCE,
+    verified: 'verified',
+    verifiedAt: '2026-12-20',
+    verificationNotes:
+      'Verified in the V2 audit: source, online study, keyboard operation and illustrative-data labelling. Not a trained model; all weights are rule-based samples.',
+    fields: ['ai', 'attention', 'visualization', 'research'],
+    facts: [
+      { label: { en: 'Sample sentences', zh: '示例句子' }, value: '3', source: 'repo' },
+      { label: { en: 'Heads', zh: '注意力头' }, value: '3', source: 'repo' },
+    ],
     artAlt:
       'Two columns of token nodes joined by weighted curves, with an attention matrix strip and outgoing weight bars. Illustrative data.',
     demoTitle: 'Attention reader',
     demoBlurb:
       'An interpretive matrix for six-token sentences. Pick a source token, switch heads, and mask the future. All weights are illustrative.',
     demoDataNote: 'Illustrative weights — not a trained model output',
-    paletteKeywords: [
-      'ai',
-      'research',
-      'attention',
-      'transformer',
-      'tokens',
-      'matrix',
-      'language model',
-      'interpretability',
-      '注意力',
-      '词元',
-      '矩阵',
-      '语言模型',
-      '可解释性',
-      '实验',
-    ],
-    repoUrl: 'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/AttentionDemo.tsx',
     previewLabel: 'Token routing · attention matrix · illustrative weights',
+    paletteKeywords: [
+      'ai', 'research', 'attention', 'transformer', 'tokens', 'matrix', 'language model', 'interpretability',
+      '注意力', '词元', '矩阵', '语言模型', '可解释性', '实验',
+    ],
     githubNote: LAB_GITHUB_NOTE,
   },
   {
-    slug: 'ledgerline',
-    kind: 'lab',
-    number: '04',
-    code: 'LAB—004',
-    title: 'Ledgerline',
-    categoryId: 'tools',
-    tagline: 'Small money, made legible.',
+    id: 'ledgerline',
+    number: 'L.02',
+    code: 'LAB—002',
+    name: 'Ledgerline',
+    nameZh: 'Ledgerline',
+    description: 'Small money, made legible.',
+    useCase:
+      'Explore a weekly ledger: add or remove entries, adjust categories by a fixed step and watch the total, budget and category bars recompute.',
     summary:
       'A weekly ledger that turns a handful of receipts into one honest picture of where the money went.',
     background: [
@@ -268,47 +542,59 @@ export const PROJECTS: readonly Project[] = [
       'In the full study, add an entry with a description and amount, remove one, or adjust any category total by a small fixed step. The total, budget line and category shares recompute together; reset restores the sample week.',
       'The plate on the home page offers the same core gesture in miniature: nudge a category up or down and watch the total and budget bar answer immediately.',
     ],
-    stack: ['React', 'TypeScript', 'localStorage', 'SVG', 'CSS custom properties'],
-    status: 'Lab experiment',
+    category: 'lab',
+    type: 'experiment',
+    status: 'lab',
     statusDetail: 'Self-initiated study',
-    updated: '19 Dec 2026',
-    updatedISO: '2026-12-19',
+    statusNote: 'Runs entirely in this page. Sample week — no bank connection.',
+    featured: false,
+    featuredRank: null,
+    stack: ['React', 'TypeScript', 'localStorage', 'SVG', 'CSS custom properties'],
+    demoUrl: '/demo/ledgerline',
+    demoKind: 'in-page',
+    githubUrl: 'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/LedgerDemo.tsx',
+    sourcePath: 'src/routes/demos/LedgerDemo.tsx',
+    githubRepo: 'Wat-sons/wat-sons-lab',
+    githubSignals: 'none',
+    cover: { kind: 'generated-plate', art: 'ledger-bars' },
+    previewType: 'ledger-bars',
+    previewMode: 'illustrative',
+    previewNote: 'Sample week · demo data · CNY — not connected to a bank.',
+    lastUpdated: '2026-12-19',
+    updated: '20 Dec 2026',
+    updatedISO: '2026-12-20',
     updatedSource: REGISTER_SOURCE,
+    verified: 'verified',
+    verifiedAt: '2026-12-20',
+    verificationNotes:
+      'Verified in the V2 audit: source, online study, add/remove/step interactions, budget states and reduced-motion behaviour. Demo week only; no bank or account connection.',
+    fields: ['money', 'ledger', 'local-first', 'visualization'],
+    facts: [
+      { label: { en: 'Sample entries', zh: '示例条目' }, value: '6', source: 'repo' },
+      { label: { en: 'Budget', zh: '演示预算' }, value: '¥1,500', source: 'repo' },
+    ],
     artAlt:
       'A receipt-like ledger with category bars for Studio, Food, Transit, Materials and Culture, a total and a demo budget marker. Demo data.',
     demoTitle: 'Weekly ledger',
     demoBlurb:
       'A six-entry sample week in CNY. Add an expense, remove an entry or adjust a category, and watch the bars and budget line recompute.',
     demoDataNote: 'Sample week · local demo · CNY — not connected to a bank',
-    paletteKeywords: [
-      'ledger',
-      'money',
-      'finance',
-      'budget',
-      'expenses',
-      'receipts',
-      'spending',
-      '账本',
-      '记账',
-      '小钱',
-      '预算',
-      '开销',
-      '消费',
-      '支出',
-      '实验',
-    ],
-    repoUrl: 'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/LedgerDemo.tsx',
     previewLabel: 'Category bars · ledger total · demo budget',
+    paletteKeywords: [
+      'ledger', 'money', 'finance', 'budget', 'expenses', 'receipts', 'spending',
+      '账本', '记账', '小钱', '预算', '开销', '消费', '支出', '实验',
+    ],
     githubNote: LAB_GITHUB_NOTE,
   },
   {
-    slug: 'typefield',
-    kind: 'lab',
-    number: '05',
-    code: 'LAB—005',
-    title: 'Typefield',
-    categoryId: 'experiments',
-    tagline: 'A type specimen that misbehaves on purpose.',
+    id: 'typefield',
+    number: 'L.03',
+    code: 'LAB—003',
+    name: 'Typefield',
+    nameZh: 'Typefield',
+    description: 'A type specimen that misbehaves on purpose.',
+    useCase:
+      'A small type stage: change size, weight and tracking, switch Still / Echo / Tilt compositions, and reset or copy a specimen recipe.',
     summary:
       'A small stage for testing scale, weight, tracking and a little carefully rationed disorder.',
     background: [
@@ -323,48 +609,142 @@ export const PROJECTS: readonly Project[] = [
       'In the full study, type a new word, move the Font Size, Font Weight and Letter Spacing sliders, and switch between Still / Echo / Tilt compositions. Shuffle changes the composition and its seed; Copy settings writes the current specimen recipe to the clipboard; Reset returns to the opening sample.',
       'The plate on the home page carries the same three dials and compositions in miniature, so the effect of a setting can be read before opening the full stage.',
     ],
-    stack: ['React', 'TypeScript', 'variable fonts', 'CSS custom properties', 'no uploads'],
-    status: 'Lab experiment',
+    category: 'lab',
+    type: 'experiment',
+    status: 'lab',
     statusDetail: 'Self-initiated study',
-    updated: '19 Dec 2026',
-    updatedISO: '2026-12-19',
+    statusNote: 'Runs entirely in this page. Rule-based type; no uploads or model calls.',
+    featured: false,
+    featuredRank: null,
+    stack: ['React', 'TypeScript', 'variable fonts', 'CSS custom properties', 'no uploads'],
+    demoUrl: '/demo/typefield',
+    demoKind: 'in-page',
+    githubUrl: 'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/TypefieldDemo.tsx',
+    sourcePath: 'src/routes/demos/TypefieldDemo.tsx',
+    githubRepo: 'Wat-sons/wat-sons-lab',
+    githubSignals: 'none',
+    cover: { kind: 'generated-plate', art: 'type-specimen' },
+    previewType: 'type-specimen',
+    previewMode: 'illustrative',
+    previewNote: 'Rule-based demo — fonts, type and no uploads.',
+    lastUpdated: '2026-12-19',
+    updated: '20 Dec 2026',
+    updatedISO: '2026-12-20',
     updatedSource: REGISTER_SOURCE,
+    verified: 'verified',
+    verifiedAt: '2026-12-20',
+    verificationNotes:
+      'Verified in the V2 audit: source, online study, sliders/compositions, shuffle, copy settings and reset. Rule-based layout only; no uploads or model.',
+    fields: ['typography', 'generative', 'interface', 'experiment'],
+    facts: [
+      { label: { en: 'Compositions', zh: '构图模式' }, value: '3', source: 'repo' },
+      { label: { en: 'Controls', zh: '滑块' }, value: '3', source: 'repo' },
+    ],
     artAlt:
       'A signal-orange type stage with large letterforms, repeated glyph columns and registration marks that shift along the baseline. Rule-based demo.',
     demoTitle: 'Type stage',
     demoBlurb:
       'One line of type, a stage and four controls. Shape the specimen, switch composition and reset. No model, no uploads.',
     demoDataNote: 'Local demo — rules, type & no uploads',
-    paletteKeywords: [
-      'type',
-      'typography',
-      'font',
-      'specimen',
-      'variable font',
-      'layout',
-      'experiment',
-      '字体',
-      '排印',
-      '排版',
-      '字号',
-      '字重',
-      '字距',
-      '样本',
-      '可变字体',
-      '构图',
-      '实验',
-    ],
-    repoUrl: 'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/TypefieldDemo.tsx',
     previewLabel: 'Glyph columns · variable type · composition study',
+    paletteKeywords: [
+      'type', 'typography', 'font', 'specimen', 'variable font', 'layout', 'experiment',
+      '字体', '排印', '排版', '字号', '字重', '字距', '样本', '可变字体', '构图', '实验',
+    ],
     githubNote: LAB_GITHUB_NOTE,
   },
-] as const;
+  {
+    id: 'data-driven-homepage',
+    number: 'A.01',
+    code: 'ARCH—001',
+    name: 'Data-Driven Homepage',
+    nameZh: '数据驱动个人主页',
+    description: 'The previous home, kept as a reference.',
+    useCase:
+      'A legacy personal homepage: projects, Codeforces rating history, awards and a timeline generated from JSON with zero runtime dependencies. Kept for provenance, not as the current home.',
+    summary:
+      'The first data-driven personal homepage — projects, Codeforces ratings, awards and a timeline built from structured data with zero runtime dependencies.',
+    background: [
+      'The data-driven homepage at wat-sons.github.io is the previous/parallel personal site. It renders projects, a Codeforces rating history, competition awards and a timeline from structured JSON through a small Node build; the published page has no runtime framework or CDN dependencies.',
+      'It introduced the command palette, single-HTML offline export and a publication-time privacy check. The current register (wat-sons-lab) is a separate repository at /wat-sons-lab/; the old site stays online at the root for continuity.',
+    ],
+    problem: [
+      'A static site does not have to be a pile of hand-edited HTML. The homepage asks how far a small data model plus a deterministic build can go: profiles, awards, ratings, a timeline, search and accessible static pages, with a check that stops private material before publication.',
+      'The trade-off is maintenance: project data is now split between the old homepage and the current register. This archive entry keeps the old work discoverable while making clear which site is the current one.',
+    ],
+    interaction: [
+      'In the old home, you can read projects, open a Codeforces rating chart, query awards by year, jump through the timeline and use a command palette; the single-file export offers an offline copy. The audit verified structure, data and deployment, while the full browser interaction was not rerun here.',
+      'This index entry links to the live root and its repository. It is a static archive — no interactive plate is claimed, and it is not part of Selected Works.',
+    ],
+    category: 'archive',
+    type: 'archive',
+    status: 'archive',
+    statusDetail: 'Preserved previous home · live at root',
+    statusNote:
+      'A legacy entry. The current register is WAT—SONS / LAB at /wat-sons-lab/.',
+    featured: false,
+    featuredRank: null,
+    stack: ['Node.js', 'Static HTML/CSS', 'Vanilla JS', 'Codeforces API'],
+    demoUrl: 'https://wat-sons.github.io/',
+    demoKind: 'external',
+    githubUrl: 'https://github.com/Wat-sons/Wat-sons.github.io',
+    sourcePath: '',
+    githubRepo: 'Wat-sons/Wat-sons.github.io',
+    githubSignals: 'repo',
+    cover: { kind: 'generated-plate', art: 'homepage-archive' },
+    previewType: 'homepage-archive',
+    previewMode: 'sample',
+    previewNote: 'Archive card — static facts from the old homepage check; no live plate.',
+    lastUpdated: '2026-12-17',
+    lastCodeUpdate: '2026-12-17',
+    snapshotAt: '2026-12-17T04:00:12Z',
+    updated: '20 Dec 2026',
+    updatedISO: '2026-12-20',
+    updatedSource: REGISTER_SOURCE,
+    verified: 'partial',
+    verifiedAt: '2026-12-20',
+    verificationNotes:
+      'Partial: structure, data, build check and deployment verified; the full browser interaction suite was not rerun in this audit. It is a previous home, not the current register.',
+    fields: ['archive', 'static-site', 'portfolio', 'legacy'],
+    facts: [
+      { label: { en: 'Projects shown', zh: '展示项目' }, value: '3', source: 'repo', asOf: '2026-12-20' },
+      { label: { en: 'Awards indexed', zh: '收录奖项' }, value: '23', source: 'repo', asOf: '2026-12-20' },
+      { label: { en: 'Runtime deps', zh: '运行时依赖' }, value: '0', source: 'repo', asOf: '2026-12-20' },
+    ],
+    artAlt:
+      'A muted archive card for the previous personal homepage: three projects, twenty-three awards and zero runtime dependencies.',
+    demoTitle: 'Previous home',
+    demoBlurb:
+      'The old personal homepage at the root of wat-sons.github.io — projects, ratings, awards and a timeline.',
+    demoDataNote: 'Legacy static archive — not the current register',
+    previewLabel: 'Previous home · archive card · static facts',
+    paletteKeywords: [
+      'homepage', 'old home', 'legacy', 'archive', 'portfolio', 'data-driven', 'zero dependency', '个人主页', '旧站', '归档', '档案',
+    ],
+    github: {
+      repo: 'Wat-sons/Wat-sons.github.io',
+      stars: 1,
+      forks: 0,
+      language: 'JavaScript',
+      pushedAt: '2026-12-17T04:00:12Z',
+    },
+    githubNote: ARCHIVE_GITHUB_NOTE,
+    inPageStudy: false,
+  },
+];
+
+export const PROJECTS: readonly Project[] = SEEDS.map((seed) => ({
+  ...seed,
+  slug: seed.id,
+  title: seed.name,
+  categoryId: seed.category,
+}));
 
 export const PROJECT_BY_SLUG: Record<ProjectSlug, Project> = Object.fromEntries(
-  PROJECTS.map((project) => [project.slug, project]),
+  PROJECTS.map((project) => [project.id, project]),
 ) as Record<ProjectSlug, Project>;
 
-/** Old links used the shorter "flighty" spelling; keep them working and canonicalise to "flighty". */
+/** The shorter old spelling still resolves to the canonical 8-letter Flightly id. */
 export const LEGACY_PROJECT_SLUGS: Record<string, ProjectSlug> = {
   flighty: 'flightly',
 };
@@ -380,18 +760,31 @@ export function getProject(slug: string | null | undefined): Project | undefined
   return resolved ? PROJECT_BY_SLUG[resolved] : undefined;
 }
 
-export function isProjectKind(value: unknown): value is ProjectKind {
-  return value === 'project' || value === 'lab';
+export function isProjectType(value: unknown): value is ProjectType {
+  return value === 'product' || value === 'tool' || value === 'experiment' || value === 'archive';
 }
 
-export function getCategoryCount(categoryId: ProjectCategoryId | 'all', kind: ProjectKind | 'all' = 'all'): number {
+export function getFeaturedProjects(): readonly Project[] {
+  return [...PROJECTS]
+    .filter((project) => project.featured)
+    .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
+}
+
+export function getExperiments(): readonly Project[] {
+  return PROJECTS.filter((project) => project.type === 'experiment');
+}
+
+export function getCategoryCount(
+  categoryId: ProjectCategoryId | 'all',
+  type: ProjectType | 'all' = 'all',
+): number {
   return PROJECTS.filter(
     (project) =>
-      (kind === 'all' || project.kind === kind) &&
-      (categoryId === 'all' || project.categoryId === categoryId),
+      (type === 'all' || project.type === type) &&
+      (categoryId === 'all' || project.category === categoryId),
   ).length;
 }
 
-export function getKindCount(kind: ProjectKind): number {
-  return PROJECTS.filter((project) => project.kind === kind).length;
+export function getTypeCount(type: ProjectType): number {
+  return PROJECTS.filter((project) => project.type === type).length;
 }

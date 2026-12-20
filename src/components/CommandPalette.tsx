@@ -61,7 +61,7 @@ export function CommandPalette() {
       buildPalette({
         projects,
         sections,
-        filters: { category, query, kind: 'all' },
+        filters: { category, query, type: 'all' },
         theme,
         locale,
       }),
@@ -144,7 +144,8 @@ export function CommandPalette() {
           const current = parseFilters(location.search);
           const search = buildHomeSearch({
             category: current.category,
-            kind: current.kind,
+            type: current.type,
+            legacyKind: current.legacyKind,
             query: current.query,
           });
           const hadProject = Boolean(parseProjectSlug(location.search));
@@ -171,7 +172,8 @@ export function CommandPalette() {
         const current = parseFilters(location.search);
         const search = buildHomeSearch({
           category: current.category,
-          kind: current.kind,
+          type: current.type,
+          legacyKind: current.legacyKind,
           query: current.query,
           project: action.slug,
         });
@@ -349,7 +351,7 @@ export function CommandPalette() {
                 {item.label}
                 {item.id !== 'all' ? (
                   <span className="palette-chip__count">
-                    {String(projects.filter((project) => project.categoryId === item.id).length).padStart(2, '0')}
+          {String(projects.filter((project) => project.category === item.id).length).padStart(2, '0')}
                   </span>
                 ) : (
                   <span className="palette-chip__count">{String(projects.length).padStart(2, '0')}</span>

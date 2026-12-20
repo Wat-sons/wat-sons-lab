@@ -12,8 +12,9 @@ import { useLocale } from '../i18n/locale';
 export function GitHubSignals({ project }: { project: Project }) {
   const c = useUiCopy();
   const { locale } = useLocale();
-  const state = useGitHubRepo(project.github?.repo, project.github);
-  if (project.kind !== 'project' || !project.github || !state) return null;
+  const repo = project.githubRepo ?? project.github?.repo;
+  const state = useGitHubRepo(repo, project.github);
+  if (project.githubSignals === 'none' || !project.github || !state || !repo) return null;
 
   const badge =
     state.source === 'live'
@@ -37,7 +38,7 @@ export function GitHubSignals({ project }: { project: Project }) {
       aria-labelledby="detail-github-title"
       data-github-panel
       data-github-source={state.source}
-      data-github-repo={project.github.repo}
+      data-github-repo={repo}
     >
       <div className="detail__github-head">
         <h3 id="detail-github-title" className="detail__side-title mono">
@@ -66,6 +67,9 @@ export function GitHubSignals({ project }: { project: Project }) {
           <dd data-github-push>{formatGitHubDate(state.data.pushedAt, locale)}</dd>
         </div>
       </dl>
+      {project.githubSignals === 'parent' ? (
+        <p className="detail__github-parent mono">{c.detail.github.parentNote}</p>
+      ) : null}
       {state.unavailable ? (
         <p className="detail__github-status detail__github-status--warn" role="status">
           {c.detail.github.unavailable}

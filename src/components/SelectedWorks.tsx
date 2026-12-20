@@ -1,41 +1,27 @@
-import type { Project, ProjectKind } from '../data/projects';
+import type { Project } from '../data/projects';
+import { getFeaturedProjects } from '../data/projects';
 import { getProjects } from '../i18n/projectCopy';
 import { useLocale } from '../i18n/locale';
 import { useUiCopy } from '../i18n/copy';
 import { buildHomeSearch, type FilterState } from '../lib/urlState';
 import { ArrowDown } from './Icons';
-import { ProjectCard } from './ProjectCard';
+import { ProjectCard, type WorkCardVariant } from './ProjectCard';
 import { Reveal } from './Reveal';
 
 interface SelectedWorksProps {
   filters: FilterState;
-  onOpenProject: (slug: Project['slug'], trigger: HTMLElement | null) => void;
+  onOpenProject: (slug: Project['id'], trigger: HTMLElement | null) => void;
   onExploreIndex: () => void;
 }
+
+const VARIANTS: WorkCardVariant[] = ['lead', 'reverse', 'split', 'band'];
 
 export function SelectedWorks({ filters, onOpenProject, onExploreIndex }: SelectedWorksProps) {
   const { locale } = useLocale();
   const c = useUiCopy();
-  const projects = getProjects(locale);
-  const groups: Array<{
-    kind: ProjectKind;
-    label: string;
-    hint: string;
-    meta: string;
-  }> = [
-    {
-      kind: 'project',
-      label: c.works.projectGroupLabel,
-      hint: c.works.projectGroupHint,
-      meta: c.works.projectGroupMeta,
-    },
-    {
-      kind: 'lab',
-      label: c.works.labGroupLabel,
-      hint: c.works.labGroupHint,
-      meta: c.works.labGroupMeta,
-    },
-  ];
+  const localized = getProjects(locale);
+  const featuredIds = new Set(getFeaturedProjects().map((project) => project.id));
+  const featured = localized.filter((project) => featuredIds.has(project.id));
 
   return (
     <section id="work" className="works section" aria-labelledby="work-title" tabIndex={-1}>
@@ -70,33 +56,31 @@ export function SelectedWorks({ filters, onOpenProject, onExploreIndex }: Select
         </Reveal>
 
         <div className="works__list">
-          {groups.map((group) => {
-            const groupProjects = projects.filter((project) => project.kind === group.kind);
-            return (
-              <div className={`works__group works__group--${group.kind}`} key={group.kind} data-kind={group.kind}>
-                <Reveal className="works__group-head">
-                  <div className="works__group-title">
-                    <span className="works__group-label">{group.label}</span>
-                    <span className="mono works__group-meta">{group.meta}</span>
-                  </div>
-                  <p className="works__group-hint mono">{group.hint}</p>
-                </Reveal>
-                {groupProjects.map((project) => {
-                  const href = `?${buildHomeSearch({
-                    category: filters.category,
-                    kind: filters.kind,
-                    query: filters.query,
-                    project: project.slug,
-                  })}`;
-                  return (
-                    <Reveal key={project.slug} delay={40}>
-                      <ProjectCard project={project} href={href} onOpen={onOpenProject} />
-                    </Reveal>
-                  );
-                })}
+          <div className="works__group works__group--featured" data-group="featured">
+            <Reveal className="works__group-head">
+              <div className="works__group-title">
+                <span className="works__group-label">{c.works.groupLabel}</span>
+                <span className="mono works__group-meta">{c.works.groupMeta}</span>
               </div>
-            );
-          })}
+              <p className="works__group-hint mono">{c.works.groupHint}</p>
+            </Reveal>
+            {featured.map((project) => {
+              const rank = project.featuredRank ?? 1;
+              const variant = VARIANTS[Math.max(0, Math.min(VARIANTS.length - 1, rank - 1))] ?? 'split';
+              const href = `?${buildHomeSearch({
+                category: filters.category,
+                type: filters.type,
+                legacyKind: filters.legacyKind,
+                query: filters.query,
+                project: project.id,
+              })}`;
+              return (
+                <Reveal key={project.id} delay={40}>
+                  <ProjectCard project={project} href={href} onOpen={onOpenProject} variant={variant} />
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
 
         <Reveal className="works__outro">

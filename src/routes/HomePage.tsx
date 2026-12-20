@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { FieldNotes } from '../components/FieldNotes';
+import { Experiments } from '../components/Experiments';
 import { Hero } from '../components/Hero';
 import { ProjectDetailLayer } from '../components/ProjectDetailLayer';
 import { ProjectIndex } from '../components/ProjectIndex';
@@ -38,7 +39,7 @@ export function HomePage() {
   const [filters, setFilters] = useState<FilterState>(() => parseFilters(searchParams));
   const project = useMemo(() => {
     const base = parseProjectSlug(searchParams);
-    return base ? getProjectBySlug(base.slug, locale) : undefined;
+    return base ? getProjectBySlug(base.id, locale) : undefined;
   }, [searchParams, locale]);
   const activeSection = useActiveSection(SECTION_IDS, !project);
   const mountedRef = useRef(false);
@@ -54,7 +55,8 @@ export function HomePage() {
       setFilters((previous) =>
         previous.category === fromUrl.category &&
         previous.query === fromUrl.query &&
-        previous.kind === fromUrl.kind
+        previous.type === fromUrl.type &&
+        previous.legacyKind === fromUrl.legacyKind
           ? previous
           : fromUrl,
       );
@@ -66,12 +68,13 @@ export function HomePage() {
   // Old bookmarks used ?project=flighty. Resolve the real project, then canonicalise the URL.
   useEffect(() => {
     const raw = searchParams.get('project');
-    if (!project || !raw || raw === project.slug) return;
+    if (!project || !raw || raw === project.id) return;
     const search = buildHomeSearch({
       category: filters.category,
-      kind: filters.kind,
+      type: filters.type,
+      legacyKind: filters.legacyKind,
       query: filters.query,
-      project: project.slug,
+      project: project.id,
     });
     setSearchParams(search, { replace: true });
   }, [project, searchParams, filters, setSearchParams]);
@@ -107,9 +110,17 @@ export function HomePage() {
 
   const changeFilters = useCallback(
     (patch: Partial<FilterState>) => {
-      const next = { ...filters, ...patch };
+      const next: FilterState = { ...filters, ...patch };
+      if ('type' in patch || 'legacyKind' in patch) {
+        if ('type' in patch) next.legacyKind = undefined;
+      }
       setFilters(next);
-      const search = buildHomeSearch({ category: next.category, kind: next.kind, query: next.query });
+      const search = buildHomeSearch({
+        category: next.category,
+        type: next.type,
+        legacyKind: next.legacyKind,
+        query: next.query,
+      });
       setSearchParams(search, { replace: true });
     },
     [filters, setSearchParams],
@@ -121,12 +132,13 @@ export function HomePage() {
   }, [setSearchParams]);
 
   const openProject = useCallback(
-    (slug: Project['slug'], trigger: HTMLElement | null) => {
+    (slug: Project['id'], trigger: HTMLElement | null) => {
       triggerRef.current =
         trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
       const search = buildHomeSearch({
         category: filters.category,
-        kind: filters.kind,
+        type: filters.type,
+        legacyKind: filters.legacyKind,
         query: filters.query,
         project: slug,
       });
@@ -140,17 +152,19 @@ export function HomePage() {
     triggerRef.current = null;
     const search = buildHomeSearch({
       category: filters.category,
-      kind: filters.kind,
+      type: filters.type,
+      legacyKind: filters.legacyKind,
       query: filters.query,
     });
     setSearchParams(search, { replace: true });
   }, [filters, setSearchParams]);
 
   const selectProject = useCallback(
-    (slug: Project['slug']) => {
+    (slug: Project['id']) => {
       const search = buildHomeSearch({
         category: filters.category,
-        kind: filters.kind,
+        type: filters.type,
+        legacyKind: filters.legacyKind,
         query: filters.query,
         project: slug,
       });
@@ -188,6 +202,7 @@ export function HomePage() {
             onOpenProject={openProject}
             onOpenPalette={(trigger) => openPalette(trigger)}
           />
+          <Experiments filters={filters} onOpenProject={openProject} />
           <FieldNotes />
           <SiteFooter
             onBackToTop={backToTop}

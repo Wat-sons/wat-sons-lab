@@ -13,6 +13,8 @@ import { TypefieldDemo } from './demos/TypefieldDemo';
 import { XcpcDemo } from './demos/XcpcDemo';
 import { NotFoundPage } from './NotFoundPage';
 
+const DEMO_SLUGS = new Set(['flightly', 'xcpc-vp-tracker', 'attention-atlas', 'ledgerline', 'typefield']);
+
 export function DemoPage() {
   const { slug } = useParams<{ slug: string }>();
   const { locale } = useLocale();
@@ -21,7 +23,7 @@ export function DemoPage() {
   const canonicalSlug = resolveProjectSlug(slug);
 
   useEffect(() => {
-    if (project) document.title = c.meta.demoTitle(project.title);
+    if (project) document.title = c.meta.demoTitle(project.name);
   }, [project, c.meta]);
 
   useEffect(() => {
@@ -32,6 +34,8 @@ export function DemoPage() {
   if (canonicalSlug && canonicalSlug !== slug) {
     return <Navigate to={`/demo/${canonicalSlug}`} replace />;
   }
+  // Study Archive, Food Price Radar and the archived home have no in-page study route.
+  if (!DEMO_SLUGS.has(project.id)) return <NotFoundPage />;
 
   return (
     <div className="demo-page">

@@ -5,6 +5,7 @@ import type { Project } from '../data/projects';
 import { useSite } from '../context/SiteContext';
 import { useUiCopy } from '../i18n/copy';
 import { useLocale } from '../i18n/locale';
+import { projectStatusLabel } from '../i18n/projectLabels';
 import { getProjects } from '../i18n/projectCopy';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useInView } from '../hooks/useInView';
@@ -23,7 +24,7 @@ import { GitHubSignals } from './GitHubSignals';
 interface ProjectDetailLayerProps {
   project: Project | undefined;
   onClose: () => void;
-  onSelectProject: (slug: Project['slug']) => void;
+  onSelectProject: (slug: Project['id']) => void;
   returnFocus?: HTMLElement | null;
 }
 
@@ -82,10 +83,10 @@ export function ProjectDetailLayer({
   useEffect(() => {
     if (project) {
       const firstOpen = !wasOpenRef.current;
-      const slugChanged = lastSlugRef.current !== project.slug;
+      const slugChanged = lastSlugRef.current !== project.id;
       setDisplayedProject(project);
       setIsClosing(false);
-      lastSlugRef.current = project.slug;
+      lastSlugRef.current = project.id;
       if (firstOpen) {
         wasOpenRef.current = true;
         const activeElement = document.activeElement;
@@ -131,7 +132,7 @@ export function ProjectDetailLayer({
     // During an interrupted close the prop can change one render before the displayed
     // project catches up. Wait until both name the same file, otherwise this effect's
     // rAF is cancelled by the next render and the dialog never receives focus.
-    if (displayedProject.slug !== project.slug || didInitialFocusRef.current) return undefined;
+    if (displayedProject.id !== project.id || didInitialFocusRef.current) return undefined;
     didInitialFocusRef.current = true;
     const frame = requestAnimationFrame(() => {
       (closeRef.current ?? panelRef.current)?.focus({ preventScroll: true });
@@ -174,14 +175,17 @@ export function ProjectDetailLayer({
 
   if (!displayedProject) return null;
 
-  const category = getCategoryById(displayedProject.categoryId, locale);
-  const index = projects.findIndex((entry) => entry.slug === displayedProject.slug);
+  const category = getCategoryById(displayedProject.category, locale);
+  const index = projects.findIndex((entry) => entry.id === displayedProject.id);
   const previousProject = projects[(index - 1 + projects.length) % projects.length];
   const nextProject = projects[(index + 1) % projects.length];
   const artRunning =
     Boolean(project) && !isClosing && !reduced && !paletteOpen && artInView;
-  const isReal = displayedProject.kind === 'project';
+  const isExperiment = displayedProject.type === 'experiment';
+  const isArchive = displayedProject.type === 'archive';
+  const statusLabel = projectStatusLabel(displayedProject.status, locale);
   const demoUrl = displayedProject.demoUrl;
+  const sourceRepo = displayedProject.githubRepo ?? displayedProject.github?.repo ?? displayedProject.name;
   const displayUrl = (url: string | undefined) => (url ?? '').replace(/^https?:\/\//, '');
 
   return (
@@ -202,8 +206,8 @@ export function ProjectDetailLayer({
         aria-describedby="detail-purpose"
         tabIndex={-1}
         data-state={isClosing ? 'closing' : 'open'}
-        data-project={displayedProject.slug}
-        data-kind={displayedProject.kind}
+        data-project={displayedProject.id}
+        data-type={displayedProject.type}
       >
         <div className="detail__bar">
           <div className="detail__bar-left">
@@ -223,7 +227,7 @@ export function ProjectDetailLayer({
               type="button"
               className="detail__close"
               onClick={close}
-              aria-label={c.detail.closeAria(displayedProject.title)}
+              aria-label={c.detail.closeAria(displayedProject.name)}
               data-detail-close
               data-cursor="link"
             >
@@ -235,26 +239,32 @@ export function ProjectDetailLayer({
           </div>
         </div>
 
-        <div className="detail__content" key={displayedProject.slug}>
+        <div className="detail__content" key={displayedProject.id}>
           <header className="detail__hero">
             <div className="detail__topline">
-              <span className={`kind-tag kind-tag--${displayedProject.kind}`}>{c.kind[displayedProject.kind]}</span>
+              <span className={`kind-tag kind-tag--${displayedProject.type}`}>{c.type[displayedProject.type]}</span>
               <span className="detail__category">{category.label}</span>
               <span className="detail__code mono">{displayedProject.code}</span>
-              <span className={`detail__status-pill detail__status-pill--${displayedProject.kind}`}>
+              <span className={`detail__status-pill detail__status-pill--${displayedProject.type}`}>
                 <i aria-hidden="true" />
-                {displayedProject.status}
+                {statusLabel}
+              </span>
+              <span className={`detail__verified detail__verified--${displayedProject.verified}`} data-detail-verified>
+                {c.detail.verification} · {c.verification[displayedProject.verified]}
               </span>
             </div>
             <div className="detail__title-row">
               <h2 id="detail-title" className="detail__title">
-                {displayedProject.title}
+                {displayedProject.name}
               </h2>
               <span className="detail__big-index mono" aria-hidden="true">
                 /{displayedProject.number}
               </span>
             </div>
-            <p className="detail__tagline serif">{displayedProject.tagline}</p>
+            <p className="detail__tagline serif">{displayedProject.description}</p>
+            {displayedProject.nameZh && displayedProject.nameZh !== displayedProject.name ? (
+              <p className="detail__name-zh mono">{displayedProject.nameZh}</p>
+            ) : null}
             <p className="detail__purpose" id="detail-purpose">
               {displayedProject.summary}
             </p>
@@ -267,7 +277,30 @@ export function ProjectDetailLayer({
               <div>
                 <dt className="mono">{c.detail.status}</dt>
                 <dd>
-                  {displayedProject.status} <span>— {displayedProject.statusDetail}</span>
+                  {statusLabel} <span>— {displayedProject.statusDetail}</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="mono">{c.detail.lastActivity}</dt>
+                <dd>
+                  <time dateTime={displayedProject.lastUpdated}>{displayedProject.lastUpdated}</time>
+                  {displayedProject.lastCodeUpdate && displayedProject.lastCodeUpdate !== displayedProject.lastUpdated ? (
+                    <span> · code {displayedProject.lastCodeUpdate}</span>
+                  ) : null}
+                </dd>
+              </div>
+              {displayedProject.snapshotAt ? (
+                <div>
+                  <dt className="mono">{c.detail.snapshot}</dt>
+                  <dd>
+                    <time dateTime={displayedProject.snapshotAt}>{displayedProject.snapshotAt.replace('T', ' ').replace('Z', ' UTC')}</time>
+                  </dd>
+                </div>
+              ) : null}
+              <div>
+                <dt className="mono">{c.detail.verification}</dt>
+                <dd>
+                  {c.verification[displayedProject.verified]} <span>· {c.detail.verifiedOn} {displayedProject.verifiedAt}</span>
                 </dd>
               </div>
               <div>
@@ -286,7 +319,7 @@ export function ProjectDetailLayer({
 
           <figure className="detail__figure" ref={artRef}>
             <div className="detail__art" role="group" aria-label={displayedProject.previewLabel}>
-              <ProjectArt slug={displayedProject.slug} running={artRunning} />
+              <ProjectArt slug={displayedProject.id} running={artRunning} />
             </div>
             <figcaption className="detail__figcaption">
               <div className="detail__figcaption-main">
@@ -319,6 +352,9 @@ export function ProjectDetailLayer({
                 </p>
               ))}
 
+              <h3 className="detail__h3 detail__h3--second">{c.detail.whatItDoes}</h3>
+              <p className="detail__paragraph detail__use-case">{displayedProject.useCase}</p>
+
               <h3 className="detail__h3 detail__h3--second">{c.detail.theInteraction}</h3>
               {displayedProject.interaction.map((paragraph, paragraphIndex) => (
                 <p key={paragraphIndex} className="detail__paragraph">
@@ -328,39 +364,63 @@ export function ProjectDetailLayer({
 
               <div className="detail__data-label">
                 <span className="mono">{c.detail.dataNote}</span>
-                <p>{displayedProject.demoDataNote}</p>
+                <p>{displayedProject.previewNote}</p>
+              </div>
+
+              <div className="detail__verification" data-detail-verification>
+                <h3 className="detail__h3 detail__h3--second">{c.detail.howVerified}</h3>
+                <p className="detail__verification-state mono">
+                  <span className={`detail__verified-chip detail__verified-chip--${displayedProject.verified}`}>
+                    {c.verification[displayedProject.verified]}
+                  </span>
+                  <span>{c.detail.verifiedOn} {displayedProject.verifiedAt}</span>
+                </p>
+                {displayedProject.facts && displayedProject.facts.length > 0 ? (
+                  <ul className="detail__facts">
+                    {displayedProject.facts.map((fact) => (
+                      <li key={`${fact.label.en}-${fact.value}`}>
+                        <span className="detail__fact-value">{fact.value}</span>
+                        <span className="detail__fact-label">
+                          {fact.label[locale]}
+                          {fact.provisional ? ' · provisional' : ''}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                <p className="detail__verification-notes">{displayedProject.verificationNotes}</p>
               </div>
             </section>
 
             <aside className="detail__side" aria-label={c.detail.asideAria}>
               <div className="detail__links">
                 <h3 className="detail__side-title mono">{c.detail.takeItFurther}</h3>
-                {isReal && demoUrl ? (
+                {demoUrl && displayedProject.demoKind === 'external' ? (
                   <div className="detail__door">
                     <a
                       className="btn btn--primary btn--block"
                       href={demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={c.detail.demoExternalAria(displayedProject.title)}
+                      aria-label={c.detail.demoExternalAria(displayedProject.name)}
                       data-cursor="link"
                       data-detail-demo-link
                       data-external-demo
                     >
-                      {c.detail.openRealDemo}
+                      {isArchive ? c.card.openArchive : c.detail.openRealDemo}
                       <ExternalIcon size={16} />
                     </a>
                     <span className="detail__link-hint mono">
                       {c.detail.demoHintProject} · {displayUrl(demoUrl)}
                     </span>
                   </div>
-                ) : (
+                ) : demoUrl ? (
                   <div className="detail__door">
                     <Link
                       className="btn btn--primary btn--block"
-                      to={`/demo/${displayedProject.slug}`}
+                      to={demoUrl}
                       viewTransition
-                      aria-label={c.detail.inPageAria(displayedProject.title)}
+                      aria-label={c.detail.inPageAria(displayedProject.name)}
                       data-cursor="link"
                       data-detail-demo-link
                     >
@@ -369,36 +429,42 @@ export function ProjectDetailLayer({
                     </Link>
                     <span className="detail__link-hint mono">{c.detail.inPageHint}</span>
                   </div>
-                )}
+                ) : null}
 
                 <div className="detail__door">
                   <a
                     className="btn btn--block"
-                    href={displayedProject.repoUrl}
+                    href={displayedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={
-                      isReal
-                        ? c.detail.repoAria(displayedProject.github?.repo ?? displayedProject.title)
-                        : c.detail.repoLabAria(displayedProject.title)
+                      isExperiment
+                        ? c.detail.repoLabAria(displayedProject.name)
+                        : c.detail.repoAria(sourceRepo)
                     }
                     data-cursor="link"
                     data-source-link
                   >
-                    {isReal ? c.detail.repoProject : c.detail.repoLab}
+                    {isExperiment
+                      ? c.detail.repoLab
+                      : displayedProject.githubSignals === 'parent'
+                        ? c.detail.repoParent
+                        : c.detail.repoProject}
                     <ExternalIcon size={16} />
                   </a>
                   <span className="detail__link-hint mono">
-                    {isReal
-                      ? c.detail.repoHintProject(displayedProject.github?.repo ?? displayUrl(displayedProject.repoUrl))
-                      : c.detail.repoHintLab}
+                    {isExperiment
+                      ? c.detail.repoHintLab
+                      : displayedProject.githubSignals === 'parent'
+                        ? c.detail.repoHintParent(sourceRepo, displayedProject.sourcePath)
+                        : c.detail.repoHintProject(sourceRepo || displayUrl(displayedProject.githubUrl))}
                   </span>
                 </div>
 
-                {isReal ? (
+                {displayedProject.inPageStudy ? (
                   <div className="detail__in-page">
                     <Link
-                      to={`/demo/${displayedProject.slug}`}
+                      to={`/demo/${displayedProject.id}`}
                       viewTransition
                       className="text-link"
                       data-cursor="link"
@@ -409,12 +475,12 @@ export function ProjectDetailLayer({
                     </Link>
                     <span className="detail__link-hint mono">{c.detail.inPageHint}</span>
                   </div>
-                ) : (
+                ) : isExperiment || isArchive ? (
                   <p className="detail__github-note">{displayedProject.githubNote}</p>
-                )}
+                ) : null}
               </div>
 
-              <GitHubSignals key={displayedProject.slug} project={displayedProject} />
+              <GitHubSignals key={displayedProject.id} project={displayedProject} />
 
               <div className="detail__stack">
                 <h3 className="detail__side-title mono">{c.detail.stack}</h3>
@@ -428,8 +494,18 @@ export function ProjectDetailLayer({
               <div className="detail__live-note">
                 <span className="detail__live-dot" aria-hidden="true" />
                 <p>
-                  <strong>{isReal ? c.detail.liveStrongProject : c.detail.liveStrongLab}</strong>
-                  {isReal ? c.detail.liveTextProject : c.detail.liveTextLab}
+                  <strong>
+                    {isExperiment
+                      ? c.detail.liveStrongLab
+                      : isArchive
+                        ? c.detail.liveStrongArchive
+                        : c.detail.liveStrongProject}
+                  </strong>
+                  {isExperiment
+                    ? c.detail.liveTextLab
+                    : isArchive
+                      ? c.detail.liveTextArchive
+                      : c.detail.liveTextProject}
                 </p>
               </div>
             </aside>
@@ -440,24 +516,24 @@ export function ProjectDetailLayer({
               <button
                 type="button"
                 className="detail__pager-btn"
-                onClick={() => onSelectProject(previousProject.slug)}
+                onClick={() => onSelectProject(previousProject.id)}
                 data-cursor="link"
               >
                 <ArrowLeft size={16} />
                 <span>
                   <span className="mono">{c.detail.previousFile}</span>
-                  <strong>{previousProject.title}</strong>
+                  <strong>{previousProject.name}</strong>
                 </span>
               </button>
               <button
                 type="button"
                 className="detail__pager-btn detail__pager-btn--next"
-                onClick={() => onSelectProject(nextProject.slug)}
+                onClick={() => onSelectProject(nextProject.id)}
                 data-cursor="link"
               >
                 <span>
                   <span className="mono">{c.detail.nextFile}</span>
-                  <strong>{nextProject.title}</strong>
+                  <strong>{nextProject.name}</strong>
                 </span>
                 <ArrowRight size={16} />
               </button>

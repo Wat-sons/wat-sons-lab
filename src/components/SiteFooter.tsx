@@ -22,7 +22,7 @@ export function SiteFooter({ onBackToTop, onNavigateSection, onOpenPalette }: Si
         <div className="site-footer__head">
           <div>
             <p className="eyebrow">
-              <span className="eyebrow__index">05</span>
+              <span className="eyebrow__index" aria-hidden="true">—</span>
               <span className="eyebrow__line" aria-hidden="true" />
               <span>{c.footer.eyebrow}</span>
             </p>

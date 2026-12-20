@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useUiCopy } from '../i18n/copy';
-import { PlusIcon } from './Icons';
+import { ExternalIcon, PlusIcon } from './Icons';
 import { Reveal } from './Reveal';
 
 export function FieldNotes() {
@@ -14,7 +14,7 @@ export function FieldNotes() {
         <Reveal className="section__head notes__head">
           <div>
             <p className="eyebrow">
-              <span className="eyebrow__index">04</span>
+              <span className="eyebrow__index">05</span>
               <span className="eyebrow__line" aria-hidden="true" />
               <span>{c.notes.eyebrow}</span>
             </p>
@@ -74,6 +74,46 @@ export function FieldNotes() {
             );
           })}
         </Reveal>
+
+        <div className="notes__meta">
+          <Reveal className="release-log" delay={120}>
+            <div className="notes__meta-head">
+              <h3 className="notes__meta-title mono">{c.notes.release.label}</h3>
+              <span className="notes__meta-hint mono">{c.notes.release.hint}</span>
+            </div>
+            <ol className="release-log__list">
+              {c.notes.release.items.map((item) => (
+                <li key={item.version} className={`release-log__item ${item.current ? 'is-current' : ''}`}>
+                  <div className="release-log__top">
+                    <span className="release-log__version mono">{item.version}</span>
+                    <span className="release-log__date mono">{item.date}</span>
+                    {item.current ? <span className="release-log__current mono">{c.notes.release.current}</span> : null}
+                  </div>
+                  <strong className="release-log__title">{item.title}</strong>
+                  <p>{item.note}</p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+
+          <Reveal className="earlier-traces" delay={160}>
+            <div className="notes__meta-head">
+              <h3 className="notes__meta-title mono">{c.notes.traces.label}</h3>
+              <span className="notes__meta-hint mono">{c.notes.traces.hint}</span>
+            </div>
+            <ul className="earlier-traces__list">
+              {c.notes.traces.items.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" data-cursor="link">
+                    <span className="earlier-traces__label">{item.label}</span>
+                    <ExternalIcon size={13} />
+                  </a>
+                  <p>{item.note}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -1,159 +1,127 @@
-# WAT—SONS / LAB · Vol. 01
+# WAT—SONS / LAB · Vol. 02
 
-一个可探索、可操作的个人项目主站。视觉方向为 **Swiss Editorial Design + Digital Brutalism + Experimental Interface**：暖灰纸、墨黑、信号橙，Archivo / Instrument Serif / JetBrains Mono，编辑式编号与五块自绘数据板。
+一个可探索、可操作的个人数字项目集合：**产品展厅 + 项目索引 + 数据工具集 + 技术实验室 + 个人数字档案**。视觉延续 **Swiss Editorial Design + Digital Brutalism + Experimental Interface**：暖灰纸、墨黑、信号橙、鼠尾草绿，Archivo / Instrument Serif / JetBrains Mono，`IDEAS INTO SYSTEMS.` Hero 与自绘 SVG 展板。
 
-**V2 产品优化已上线**：站点现在明确区分 **Projects（真实项目，2 个）** 与 **Lab Experiments（实验室实验，3 个）**；真实项目提供真实 Demo、真实 GitHub 仓库与运行时 GitHub 信号，实验室只提供页内研究与本站源码链接。五个预览数据板从「观看」升级成可直接操作的小 Demo；详情页、索引、命令面板、双语、移动端和旧链接一并升级。设计系统与原有全部交互保留，**不是重做**。
+**V2.5 已上线（2026-12-20）**：站点从 V2 的「2 个真实项目 + 3 个实验」升级为 **8 条登记** —— 4 件已上线（Flightly、Study Archive、XCPC-VP-Tracker、Food Price Radar）、3 项实验室实验（Attention Atlas、Ledgerline、Typefield）、1 份档案（Data-Driven Homepage）。新增第 04 章 Experiments；Selected Works 改为 4 种节奏；Study Archive 与 Food Price Radar 接入独立可操作展板与真实入口；详情、索引、命令面板、中英文、移动端与可访问性一并升级。设计系统与原有交互保留，不是重做。
 
-> 当前版本：**v3.0 / V2 refinement**（2026-12-19）  
-> 工作目录：`D:\Claude Code project\projects\项目主站`  
-> 完整变更、数据核对、外链与部署说明：[docs/V2-REFINEMENT.md](docs/V2-REFINEMENT.md)
+> 当前版本：**V2.5 / Vol. 02**（2026-12-20）
+>
+> 工作目录：`D:\Claude Code project\projects\项目主站`
+>
+> 完整改动、数据边界与部署：[docs/V2.5-UPGRADE.md](docs/V2.5-UPGRADE.md)
 
 ## 在线访问
 
 - **公开站点：https://wat-sons.github.io/wat-sons-lab/**
 - **GitHub 仓库：https://github.com/Wat-sons/wat-sons-lab**
-- 真实项目：
+- 四件已上线：
   - **Flightly** — [真实 Demo](https://wat-sons.github.io/flightly/) · [GitHub](https://github.com/Wat-sons/flightly)
-  - **XCPC-VP-Tracker** — [真实 Demo](https://wat-sons.github.io/XCPC-VP-Tracker/) · [GitHub](https://github.com/Wat-sons/XCPC-VP-Tracker)
+  - **Study Archive** — [真实刷题小站](https://wat-sons.github.io/quiz/) · [源码（父仓库 `quiz/`）](https://github.com/Wat-sons/Wat-sons.github.io/tree/main/quiz)
+  - **XCPC-VP-Tracker** — [真实面板](https://wat-sons.github.io/XCPC-VP-Tracker/) · [GitHub](https://github.com/Wat-sons/XCPC-VP-Tracker)
+  - **Food Price Radar** — [真实快照报告](https://wat-sons.github.io/deal-radar/) · [GitHub](https://github.com/Wat-sons/deal-radar)
+- 档案：**Data-Driven Homepage** — [旧主页（根路径）](https://wat-sons.github.io/) · [GitHub](https://github.com/Wat-sons/Wat-sons.github.io)
 - 托管：GitHub Pages（`main` push 自动构建部署，`.github/workflows/deploy.yml`）
 
 ## 先读这些
 
-- [V2 交互与产品优化说明（结论 / 修改 / 交互 / 外链 / 测试 / 部署注意）](docs/V2-REFINEMENT.md)
-- [QA 报告（v3.0 / V2 结果 + v2.1 历史基线）](docs/QA-REPORT.md)
-- [交互设计规范](docs/INTERACTION-SPEC.md) · [双语版本说明](docs/I18N.md) · [部署说明](docs/DEPLOYMENT.md)
-- [额外交互要求对照](docs/EXTRA-REQUIREMENTS.md) · [交互专项审计](docs/INTERACTION-AUDIT.md) · [实施计划](docs/IMPLEMENTATION-PLAN.md)
-- V2 真实浏览器证据：[external-links-audit.txt](docs/evidence/external-links-audit.txt)、`docs/evidence/v2-*.png`
+- [V2.5 项目架构升级（分类 / 结构 / 新展板 / 数据边界 / 修改清单 / 部署）](docs/V2.5-UPGRADE.md)
+- [部署说明](docs/DEPLOYMENT.md) · [双语说明](docs/I18N.md) · [交互设计规范](docs/INTERACTION-SPEC.md)
+- 历史记录（V2 及更早，保留备查）：[V2-REFINEMENT](docs/V2-REFINEMENT.md) · [QA-REPORT](docs/QA-REPORT.md) · [INTERACTION-AUDIT](docs/INTERACTION-AUDIT.md)
 
 ## 启动与测试
 
-环境：Node.js 22+（开发使用 v22.23）、npm；端到端与 axe 测试使用系统 Google Chrome（Playwright `channel: 'chrome'`）。
+环境：Node.js 22+、npm；E2E 与 axe 使用系统 Google Chrome（Playwright `channel: 'chrome'`）。
 
 ```powershell
 npm install
 npm run dev            # http://127.0.0.1:4321（strictPort）
 npm run typecheck      # TypeScript 严格检查（应用 + 测试）
-npm test               # Vitest：9 files / 60 tests
-npm run build          # tsc + Vite 生产构建（100 modules → dist/）
+npm test               # Vitest：9 files / 61 tests
+npm run build          # tsc + Vite 生产构建
 npm run preview        # 预览生产构建（4321）
-npm run test:e2e       # Playwright：89 个端到端 / 可访问性 / 移动端 / 双语 / V2 专项
-node scripts/audit-external-links.mjs   # 真实 Chrome 核对 8 个外部目的地 → 200
+npm run test:e2e       # Playwright：115 tests（端到端 / a11y / 移动端 / 双语 / V2.5 专项）
 ```
 
-线上由 GitHub Pages 托管在 `/wat-sons-lab/` 子路径；`main` 推送后自动部署。GitHub Pages 不支持服务端 rewrite，因此 `/demo/:slug` 直接刷新由 `404.html` 回退加载同一 SPA（HTTP 404 但页面正确渲染）；`/?project=slug` 为 HTTP 200。`public/_redirects` 与 `vercel.json` 仍保留，供 Netlify/Vercel 等支持 rewrite 的平台使用；详见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+线上由 GitHub Pages 托管在 `/wat-sons-lab/` 子路径；`main` 推送后自动部署。GitHub Pages 不支持服务端 rewrite，`/demo/:slug` 等深链刷新由 `404.html` 回退加载同一 SPA（HTTP 404 但页面正确渲染）；`/?project=slug` 为 HTTP 200。`public/_redirects` 与 `vercel.json` 仍保留，供支持 rewrite 的平台使用。
 
-## 项目事实（唯一口径）
+## 项目登记（唯一口径）
 
-| 项目 | 类型 | 状态 | 真实 Demo | 仓库 / 源码 | 2026-12-19 核对 |
-|---|---|---|---|---|---|
-| **Flightly** | Project | Live · Public build | https://wat-sons.github.io/flightly/ | https://github.com/Wat-sons/flightly | TypeScript · ★0 · forks 0 · pushed `2026-12-19T13:46:22Z` |
-| **XCPC-VP-Tracker** | Project | Live · Public build | https://wat-sons.github.io/XCPC-VP-Tracker/ | https://github.com/Wat-sons/XCPC-VP-Tracker | JavaScript · ★0 · forks 0 · pushed `2026-10-01T02:55:38Z` |
-| **Attention Atlas** | Lab Experiment | Lab experiment | 本站 `/demo/attention-atlas` | 本站 `src/routes/demos/AttentionDemo.tsx` | 无独立仓库 / 无独立部署 |
-| **Ledgerline** | Lab Experiment | Lab experiment | 本站 `/demo/ledgerline` | 本站 `src/routes/demos/LedgerDemo.tsx` | 无独立仓库 / 无独立部署 |
-| **Typefield** | Lab Experiment | Lab experiment | 本站 `/demo/typefield` | 本站 `src/routes/demos/TypefieldDemo.tsx` | 无独立仓库 / 无独立部署 |
+| # | 项目 | 形态 / 领域 | 状态 | 真实入口 | 源码 | 展板数据 |
+|---|---|---|---|---|---|---|
+| P.01 | **Flightly** | product / monitoring | live · verified | https://wat-sons.github.io/flighty/ | https://github.com/Wat-sons/flightly | 解释性模拟（3 生成航线）；真实产品为 5 航线 / 132 观测 |
+| P.02 | **Study Archive** | product / learning | live · verified | https://wat-sons.github.io/quiz/ | https://github.com/Wat-sons/Wat-sons.github.io/tree/main/quiz | 原创示例题；真实 2 题库 / 446 题 |
+| P.03 | **XCPC-VP-Tracker** | tool / learning | live-snapshot · partial | https://wat-sons.github.io/XCPC-VP-Tracker/ | https://github.com/Wat-sons/XCPC-VP-Tracker | 占位矩阵；真实 2026-10-01 快照，待清理 |
+| P.04 | **Food Price Radar** | tool / monitoring | live-snapshot · verified | https://wat-sons.github.io/deal-radar/ | https://github.com/Wat-sons/deal-radar | **DEMO DATA**；真实项目是静态快照报告 |
+| L.01 | **Attention Atlas** | experiment / lab | lab · verified | 本站 `/demo/attention-atlas` | 本站 `src/routes/demos/AttentionDemo.tsx` | 说明性权重 |
+| L.02 | **Ledgerline** | experiment / lab | lab · verified | 本站 `/demo/ledgerline` | 本站 `src/routes/demos/LedgerDemo.tsx` | 示例周，CNY |
+| L.03 | **Typefield** | experiment / lab | lab · verified | 本站 `/demo/typefield` | 本站 `src/routes/demos/TypefieldDemo.tsx` | 规则字体实验 |
+| A.01 | **Data-Driven Homepage** | archive / archive | archive · partial | https://wat-sons.github.io/ | https://github.com/Wat-sons/Wat-sons.github.io | 静态档案卡；旧版主页，非当前主站 |
 
-> 真实项目的 Demo 与仓库由真实外部项目维护；本站不拥有、不嵌入、不代理它们。实验室三个项目没有独立 GitHub 仓库，源码链接指向本仓库真实存在的组件文件。旧拼写 `?project=flighty` 与 `/demo/flighty` 仍可用并自动规范化到 `flighty`。
+> 真实产品由外部仓库维护；本站不拥有、不嵌入、不代理它们。Study Archive 的源码是父仓库的 `quiz/` 子目录，不是独立仓库；GitHub 信号面板会注明「父仓库」。旧短拼写 `?project=flighty` / `/demo/flighty` 仍解析到 `flightly` 并规范化。Data-Driven Homepage 属于档案，不进入 Selected Works。
 
-## V2 能做什么
+## V2.5 结构
 
-| 区域 | 真实交互 |
+| 章节 | 内容 |
 |---|---|
-| Hero | 保留原 Hero：`IDEAS INTO SYSTEMS.` 遮罩入场、指针驱动网格与轨道、滚动退场、无加载等待与粒子；登记表数字改为 `02 Projects / 03 Lab experiments` |
-| Selected Works | 按 **Projects** 与 **Lab Experiments** 两组陈列 5 个项目；每张卡片有类型标签、状态与编号；五块数据板在 Hover / Focus / 触屏进入视口时可操作，统一 `Play / Pause preview`，离屏停止；reduced-motion 下关闭动画但保留全部操作 |
-| Project Index | `ALL / TOOLS / AI & RESEARCH / COMPETITIVE PROGRAMMING / EXPERIMENTS` 分类 + **All files / Projects / Lab experiments** 类型筛选 + 实时搜索 + 计算计数 + URL 恢复；`?kind=project|lab` 可与分类/搜索组合；清除按钮一并清空；`/` 聚焦搜索 |
-| 项目详情 | 新结构：类型标签与真实状态 → 可操作封面 + 图注说明 → The brief → Background / The problem / The build & the in-page study → 真实 Demo / GitHub / 站内研究三层入口 → GitHub signals → 技术栈 → live note；抽屉内阅读进度；上/下一个项目；编号与标题同步过渡；Back/Forward 历史、焦点陷阱与还原 |
-| 真实外链与 GitHub API | 真实项目打开真实公网 Demo 与真实仓库；详情异步读取 GitHub 公开 API（无 Token、6s 超时、6h 缓存、失败回退登记快照、不阻塞首屏）；实验室只给站内 Demo 与本站源码，不虚构仓库 |
-| 命令面板 | 全局 `Ctrl+K` / `⌘K`；分组 `Register / Jump to / Source / Actions`；`Source` 打开真实仓库或本站源码；17 条命令、分类过滤、键盘循环、空状态、Reset 与焦点还原保持 |
-| 语言与主题 | 顶栏与命令面板即时切换 English / 简体中文，`localStorage["wat-locale"]` 持久化；中文浏览器首次自动中文；Light/Dark 持久化跟随系统；新增 V2 文案全部双语；切换不丢主题、焦点、已开案卷与面板状态 |
-| 五个完整页内研究 | `/demo/:slug`；顶部新增类型与真实入口上下文条；保留并强化各 Demo 交互（见下） |
-| Field Notes / 404 / 页脚 | 保留三条可展开札记、品牌 404 与命令面板恢复；页脚 GitHub 改指本站真实仓库 |
+| **01 Intro** | 保留 `IDEAS INTO SYSTEMS.` Hero；登记数字 08 / 04 Shipped / 03 Lab / 01 Archive；Vol. 02 |
+| **02 Selected Works** | P.01–P.04 四件已上线；Lead / Reverse split / Split / Full-width band 四种节奏；每张卡有真实 Demo/研究、源码与案卷入口 |
+| **03 Project Index** | 8 条完整登记；类型（Products 02 / Tools 02 / Lab Experiments 03 / Archive 01）+ 领域（Monitoring 02 / Learning 02 / Lab 03 / Archive 01）筛选、搜索、计数、URL 恢复 |
+| **04 Experiments** | 3 列 lab bench：Attention Atlas / Ledgerline / Typefield；站内研究与源码链接；不声称生产部署 |
+| **05 Field Notes** | 3 条手记 + Release log + Earlier traces（旧主页、Re01-one、XCPC-Solutions、上游贡献） |
+| footer | Colophon 降为页脚题记；保留 `#colophon` 锚点与回顶/命令面板 |
 
-### 五个可操作预览板（首页 / 详情封面共用）
-
-| 预览 | 新增 / 强化交互 | 数据徽标 |
-|---|---|---|
-| Flightly · Fare field | 3 个机场节点按钮切换模拟航线；SVG 曲线指针选日；`← → ↑ ↓ Home End` 键盘逐日读取；价格、最低点与日期读数同步 | `Simulation · demo data` |
-| XCPC-VP-Tracker · Practice matrix | 8×4 共 32 个占位格点击/键盘切换、方向键 roving focus、已完成/待完成/进度条同步、Reset；`localStorage["wat-xcpc-preview-v1"]` 持久化 | `Placeholder tiles · local state` |
-| Attention Atlas · Attention reader | 6 个 token 作为 source；Head 01/02/03 切换；6×6 热图、3 条 strongest wires、active row、top target 与读数实时重算 | `Illustrative · demo data` |
-| Ledgerline · Weekly ledger | 每个分类 `− / + ¥10` 步进；总支出、预算剩余/超支与占比实时更新；Reset 回示例周 | `Demo data · local state` |
-| Typefield · Type stage | 字号 / 字重 / 字距滑块实时改字形；Still / Echo / Tilt 三种排版构图；Reset | `Rule-based · no uploads` |
-
-### 五个完整页内研究
-
-- **Flightly — Fare field**（`/demo/flighty`）：三条模拟航线 × 14/30/60 天窗口；新增 3 个机场节点按钮并联动；SVG 票价曲线指针/键盘读日、最低观测价、中位区间、Demo 信号与可访问数据表。所有数字为确定性模拟，页头带真实 Demo / GitHub 入口。
-- **XCPC-VP-Tracker — Practice session**（`/demo/xcpc-vp-tracker`）：十道原创占位题、勾选/筛选、已解数、进度、Reset、localStorage。**不是**真实站点的 160 站/1,344 题，也不连接 OJ。
-- **Attention Atlas — Attention reader**（`/demo/attention-atlas`）：3 句示例 × 3 Head、源 token、6×6/7×7 热图、权重条、Causal mask 行重归一化；解释性规则，不是真实模型输出。
-- **Ledgerline — Weekly ledger**（`/demo/ledgerline`）：样例周增删改、前置校验、合计/分类柱图/预算超支/空账本/Reset/localStorage；新增分类 `−/+ ¥10` 步进；不连接银行。
-- **Typefield — Type stage**（`/demo/typefield`）：≤10 字符、字号/字重/字距、Still/Echo/Tilt、Shuffle、Reset、Copy settings；纯规则排版，无模型、无上传。
-
-## 关键交互约定（保留）
-
-- **设计系统未重做**：`tokens.css` 的纸/墨/信号橙与暗色鼠尾草绿、三套字体、断点、圆角与动效四组 easing 保持；V2 仅在最后加载的 `src/styles/v2.css` 增量覆盖新结构。
-- **只为真实状态付费**：预览动画仅在 `data-running="true"`；关闭/离屏/暂停即无动画；V2 的控件不触发额外循环动画。
-- **触屏不是降级**：新增 chip、节点、重置、步进器、range 在粗指针下均为 ≥44px；XCPC 占位格 44px 高；悬停不承载必读信息；移动端无横向溢出。
-- **键盘完整**：跳转链接、导航、筛选、搜索、详情焦点陷阱与还原、命令面板 combobox、方向键/Enter、手风琴、Demo 表单/滑块/开关/token/矩阵格均可完成；XCPC 预览使用 roving tabindex（32 格只有 1 个 Tab 停靠）。
-- **减少动效**：CSS + JS 双通道；视差、磁吸、预览、标题位移、抽屉滑入、光标缓动关闭/退化；V2 五个预览仍可操作。
-- **真实入口**：无 `href="#"`、无空事件、无假按钮、无 GitHub 搜索兜底。详情外链带 `target="_blank"` + `rel="noopener noreferrer"`。
-- **语言不是整页重载**：`LocaleProvider` 是唯一语言状态源；中文长文本不溢出；新 V2 文案与已有 demo 中文全部保持。
+- 命令面板：23 条（8 项目 + 5 跳转 + 8 源码 + 2 动作），支持类别筛选、搜索与键盘操作。
+- 详情：背景、问题、实际用途、构建与预览、核实情况（facts / gaps / 时间）、真实 Demo、GitHub、状态；ESC、URL `?project=`、浏览器前进后退、pager 与移动全屏保留。
+- 旧锚点 `#top / #work / #index / #notes / #colophon` 保留；新增 `#experiments`。旧 `?kind=project|lab` 与旧 category 值由 `urlState` 兼容映射；新 canonical 为 `?type=` + 新 `category`。
 
 ## 数据诚实声明
 
-1. **项目身份**：`Projects` 是已上线的真实个人项目；`Lab Experiments` 是站内进行的实验研究。研究页不连接真实账户、银行、评测平台或模型 API；不编造用户数、邮箱、社交账号或仓库。
-2. **链接**：Flightly 与 XCPC-VP-Tracker 的真实 Demo / GitHub 仓库均来自实际公开仓库（见上表与 [V2-REFINEMENT.md](docs/V2-REFINEMENT.md)）；三个实验室只链接本站仓库里真实存在的 `.tsx` 源文件。
-3. **GitHub signals**：Stars / Forks / Language / Last push 仅来自公开 GitHub REST API，页面不内置 Token；6 小时缓存；失败/超时/字段异常回退到 2026-12-19 登记快照并明示来源。快照与真实 API 可能随时间不同。
-4. **所有页内数据都是解释性模拟**：Flightly 票价由 `lib/flighty.ts` 确定性生成；XCPC 预览是 32 个占位格、完整 Demo 是 10 道占位题；Attention 权重为解释性规则；Ledgerline 是样例周；Typefield 是规则排版。每块预览/每页顶部与底部都给出明确徽标，不提供支付、预订、OJ 连接或真实模型调用。
-5. **不编造**：没有虚构的仓库、部署、Telemetry、联系方式或使用数据。
+1. **Flightly 展板**：3 条生成航线与模拟票价为解释性模拟，不是已采集的观测（真实产品 5 航线 / 132 观测，20 Dec 2026 快照；采集约有一半尝试失败）。
+2. **XCPC 展板/页内研究**：32 格 / 10 题占位数据；真实面板是 2026-10-01 快照，`verified: partial` —— 重复卡、示例目录污染、手动 VP 复位、QOJ 未接线、计数口径混合等已写入详情，数据清理刷新后才可升回 P.02。
+3. **Study Archive 展板**：三道原创示例题（单选 / 多选 / 判断），不是真实题库；真实题库总计 2 / 446 已核实（区块链 100；习思想 346 = 198 单选 + 140 多选 + 8 判断）；进度只在当前预览；不称官方真题/官方题库，未实现计时。
+4. **Food Price Radar 展板**：全部价格/趋势/日志是固定 **DEMO DATA**；真实项目由 SMZDM 好价爆料驱动，是静态快照报告 —— 不是官方菜单、无城市/门店、无趋势图、无跨品牌同价比较，实际定时运行平均约 9.8 小时间隔（并非每小时）。
+5. **实验**：三个页内研究均为说明性/规则驱动，不是模型输出/生产部署；源码指向本站真实组件；不编造 Stars、账号或用户量。
+6. **档案**：Data-Driven Homepage 是上一任/并行主页，不是当前主站；旧主页链接指向根路径。私有归档不公开、不链接、不摘录。
+
+## 关键交互约定
+
+- 预览动画只在 `data-running="true"` 时运行；离屏/暂停关闭；hover / focus / 触屏唤活动效；`prefers-reduced-motion` 下关闭动效但所有控件与内容完整可操作。
+- 新展板触控目标在粗指针下 ≥44px；键盘可完成全部操作；正确/错误、命中/未命中不只靠颜色（含文字/符号）。
+- 中英文与明暗主题持久化；切换语言/主题不丢案卷、筛选与焦点；中文界面无横向溢出。
+- 所有外部链接 `target="_blank"` + `rel="noopener noreferrer"`；生产页面/资源路径不包含 `127.0.0.1` / `localhost` 开发地址（第三方 Router 内部 sentinel 除外，不渲染为链接）；不发送 GitHub token。
 
 ## 工程结构
 
 ```text
 src/
-  App.tsx / main.tsx            BrowserRouter、Providers、inert 页面壳、全局面板/光标挂载、v2.css 引入
-  data/                         projects（唯一事实来源：kind / 真实链接 / GitHub 快照）、categories、sections
-  lib/                          urlState（kind）、filterProjects（kind 搜索）、palette（source 动作）、github（API 解析/缓存）、flighty、attention、xcpc、ledger（adjustCategoryTotal）、theme、scroll、platform
-  hooks/                        useGitHubRepo（fetch/缓存/回退）、useCustomCursor、useGlobalShortcuts、useRouteLifecycle、usePageActivity、useHeroMotion、useFocusTrap、useInView、useActiveSection、useScrollLock、usePersistentState、useReducedMotion
-  i18n/                         locale.tsx、copy.ts（V2 新文案）、projectCopy.ts（真实背景/问题）、previewCopy.ts（五块可操作板文案）
-  components/                   Hero、SelectedWorks、ProjectCard、ProjectIndex、ProjectDetailLayer、GitHubSignals、DemoChrome、CommandPalette、SiteFooter、五个 previews、Cursor、Magnetic、LanguageToggle…
-  routes/                       HomePage、DemoPage、NotFoundPage、demos/*（FlightlyDemo 等五个完整页内研究）
-  styles/                       tokens、base、chrome、hero、home、previews、overlays、demos、i18n、v2（V2 增量层）
-tests/unit/                     9 files / 60 tests（含 github.test.ts、ledger adjust、更新后的 i18n/urlState/filterProjects/palette）
-tests/e2e/                      89 tests（含 v2.spec.ts、detail、demos、previews、mobile、a11y、locale、checklist 等）
-scripts/                        capture-screenshots.mjs、audit-external-links.mjs（Chrome 真实外链审计）
-docs/                           V2-REFINEMENT、QA-REPORT、INTERACTION-SPEC、I18N、DEPLOYMENT、evidence/、screenshots/
+  data/       projects.ts（V2.5 统一数据模型）、categories.ts、sections.ts
+  lib/        urlState（type / legacyKind / 旧值映射）、filterProjects、palette、github、flighty、attention、xcpc、ledger、theme、scroll
+  i18n/       locale.tsx、copy.ts、projectCopy.ts、projectLabels.ts、previewCopy.ts、studyPreviewCopy.ts、foodRadarPreviewCopy.ts
+  components/ Experiments、ProjectCard、ProjectIndex、ProjectDetailLayer、GitHubSignals、DemoChrome、
+              SiteFooter、CommandPalette、previews/{Flighty,Study,Xcpc,FoodRadar,Attention,Ledger,Typefield,Archive}Preview…
+  routes/     HomePage.tsx、DemoPage.tsx、demos/*（5 个原页内研究）、NotFoundPage.tsx
+  styles/     tokens / base / chrome / hero / home / previews / overlays / demos / i18n / v2 / v25 /
+              study-preview / food-radar-preview
+tests/
+  unit/       9 files / 61 tests
+  e2e/        home、index、detail、demos、previews、mobile、a11y、palette、locale、checklist、extra、v2、v25…
+docs/
+  V2.5-UPGRADE.md、DEPLOYMENT.md、I18N.md、INTERACTION-SPEC.md、V2-REFINEMENT.md、QA-REPORT.md…
 ```
 
-## 设计系统速查（未改）
+- 路由：`#experiments` 新章节；`/demo/flightly`、`/demo/xcpc-vp-tracker` 仍为明确标为解释性研究的旧页（真实 Demo 用外部链接）；`/demo/attention-atlas`、`/demo/ledgerline`、`/demo/typefield` 保留；Study Archive / Food Price Radar / Data-Driven Homepage 不提供 `/demo` 路由，直接访问会进入站内 404。
+- 依赖：React 19、TypeScript、Vite、React Router、Playwright（dev）；V2.5 未新增运行时依赖。
 
-| Token | Light | Dark |
-|---|---|---|
-| Paper | `#eeebe3` 暖灰纸 | `#111411` 深墨绿 |
-| Raised | `#f7f4ec` | `#181c18` |
-| Ink | `#12120f` | `#edf0e8` |
-| Accent / signal | `#ef5327` 信号橙 | `#b7d2ab` 鼠尾草绿 |
-| Footer | `#14130f` 墨黑底 | `#090c09` |
-| Display | Archivo Variable（wght 100–900 / wdth 62–125，自托管） | 同左 |
-| Editorial italic / Mono | Instrument Serif Italic / JetBrains Mono Variable | 同左 |
+## 部署
 
-断点：`≤1000px` 项目行纵向；`≤899px` 移动导航第二行；`≤760px` 详情全屏、Demo 堆叠；粗指针由 `(hover: none), (pointer: coarse)` 判断。V2 控件只在既有 token 上增加少量颜色混合，不引入新主题。
+```powershell
+npm ci
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
+```
 
-## 验收与证据
-
-- 类型检查：`npm run typecheck` 通过。
-- 单元测试：**9 files / 60 tests passed**。
-- 端到端：**89 passed**（原 73 回归 + V2 新增 16；含 `v2.spec.ts` 12 项、detail 扩充 3 项、完整页内研究新增 1 项）。
-- Axe：16 个页面/状态 **0 violations**（中英文首页、暗色、面板、真实项目/实验室详情、五个 Demo + 404、移动端）。
-- 生产构建：**100 modules**；JS `489.37 kB` / gzip `153.68 kB`，CSS `176.04 kB` / gzip `32.53 kB`。
-- 外链：真实 Chrome 核对 **8/8 = HTTP 200**，见 [external-links-audit.txt](docs/evidence/external-links-audit.txt)。
-- 线上部署：提交 `35a9793` → Actions 运行 `50496947395`，build / deploy 均 success；线上真实 Chrome 复测通过（见 [DEPLOYMENT.md](docs/DEPLOYMENT.md) 第 7 节）。
-- 证据文件：`docs/evidence/v3-verification-summary.txt`（命令与结果摘要）、`docs/evidence/external-links-audit.txt`、`docs/evidence/v2-*.png`、`docs/screenshots/v2/`；原始运行日志为本地 `.log`（`.gitignore` 忽略）；完整 V2 变更与部署注意见 [V2-REFINEMENT.md](docs/V2-REFINEMENT.md)。
-- 旧 v2.1 截图基线仍在 `docs/screenshots/` 与 `docs/screenshots/zh/`；V2 截图在 `docs/screenshots/v2/`（更新后以 V2 文件为准）。
-
-## 已知边界
-
-- 纯前端单页应用（BrowserRouter）；没有后端、账号、数据库或分析脚本。演示持久化仅 localStorage，清除站点数据即回示例状态。
-- GitHub 公共 API 无 Token 限额约 60 次/小时/IP；命中限额/断网/字段异常时显示已核对快照，不阻塞页面。
-- 真实项目的外部 Demo / 仓库归其各自仓库所有；其数据与可用性可能随时变化；本站只做外链与核对快照，不实时同步其内容。
-- 旧版 `docs/QA-REPORT.md` 的 v2.1 数字、旧 `docs/screenshots/` 是历史基线，保留用于追溯；当前结果以本 README 与 [V2-REFINEMENT.md](docs/V2-REFINEMENT.md) / QA 报告 V3 段为准。
-- 旧 `/demo/flighty`、`?project=flighty` 会先在 SPA 内规范到新拼写；直接刷新 `/demo/<slug>` 在 GitHub Pages 上仍走 `404.html` 回退（页面正常渲染）。
-- 语言仅 English / 简体中文；不写入 URL，分享链接按对方浏览器语言/保存偏好显示；中文字体系统回退。
-- E2E 使用系统 Chrome；未安装 Chrome 的环境可 `npx playwright install chrome` 或改 `playwright.config.ts` 的 channel。
+- GitHub Actions workflow：`main` push 后安装依赖 → `VITE_BASE_PATH=/wat-sons-lab/ npm run build` → 生成 `dist/404.html` / `dist/.nojekyll` → 上传并部署 GitHub Pages。
+- 详细步骤、线上核对清单与回滚见 [docs/V2.5-UPGRADE.md](docs/V2.5-UPGRADE.md) 与 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+- 本地审计稿与规划稿不随源码提交；公开源码不包含私有归档。

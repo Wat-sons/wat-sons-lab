@@ -15,22 +15,31 @@ test.describe('Mobile + touch', () => {
     await page.locator('.primary-nav__link', { hasText: 'Index' }).tap();
     await expect(page.locator('.primary-nav__link', { hasText: 'Index' })).toHaveAttribute('aria-current', 'location');
 
-    // Filter chips scroll horizontally and still filter with a tap.
-    const experiments = page.locator('#index .filter-chip', { hasText: 'EXPERIMENTS' });
-    await experiments.scrollIntoViewIfNeeded();
-    await experiments.tap();
-    await expect(page).toHaveURL(/category=experiments/);
-    await expect(page.locator('#index .index-card')).toHaveCount(1);
-    await expect(page.locator('#index .index-card__title')).toHaveText(['Typefield']);
+    // Type chips filter by form; the long category row scrolls horizontally and still filters with a tap.
+    const experimentsKind = page.locator('#index .kind-chip[data-type-filter="experiment"]');
+    await experimentsKind.scrollIntoViewIfNeeded();
+    await experimentsKind.tap();
+    await expect(page).toHaveURL(/type=experiment/);
+    await expect(page.locator('#index .index-card')).toHaveCount(3);
+    await expect(page.locator('#index .index-card__title')).toHaveText(['Attention Atlas', 'Ledgerline', 'Typefield']);
     await page.locator('#index .index__clear').tap();
-    await expect(page.locator('#index .index-card')).toHaveCount(5);
+    await expect(page.locator('#index .index-card')).toHaveCount(8);
+
+    const learning = page.locator('#index .filter-chip', { hasText: 'LEARNING & COMPETITION' });
+    await learning.scrollIntoViewIfNeeded();
+    await learning.tap();
+    await expect(page).toHaveURL(/category=learning/);
+    await expect(page.locator('#index .index-card')).toHaveCount(2);
+    await expect(page.locator('#index .index-card__title')).toHaveText(['Study Archive', 'XCPC-VP-Tracker']);
+    await page.locator('#index .index__clear').tap();
+    await expect(page.locator('#index .index-card')).toHaveCount(8);
 
     // Mobile search accepts text (16px, no iOS zoom) and clearing works by tap.
     const search = page.locator('#index-search');
     await search.fill('ledgerline');
     await expect(page.locator('#index .index-card')).toHaveCount(1);
     await page.getByRole('button', { name: 'Clear search' }).tap();
-    await expect(page.locator('#index .index-card')).toHaveCount(5);
+    await expect(page.locator('#index .index-card')).toHaveCount(8);
 
     // Palette opens as a near-full-width sheet and selecting a project opens a full-screen case file.
     await page.locator('.site-header .palette-trigger').tap();
@@ -83,6 +92,73 @@ test.describe('Mobile + touch', () => {
         });
     });
     expect(undersized).toEqual([]);
+
+    // V2.5: every visible card action (live demo / in-page study / source) is a real link and clears the 44px coarse floor.
+    const cardActions = await page.evaluate(() =>
+      [...document.querySelectorAll('.work-card')].flatMap((card) =>
+        [...card.querySelectorAll('[data-card-demo], [data-card-source], .work-card__open')]
+          .filter((link) => {
+            const style = getComputedStyle(link);
+            const rect = link.getBoundingClientRect();
+            return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+          })
+          .map((link) => {
+            const rect = link.getBoundingClientRect();
+            return {
+              project: card.getAttribute('data-project'),
+              action: link.hasAttribute('data-card-demo')
+                ? 'demo'
+                : link.hasAttribute('data-card-source')
+                  ? 'source'
+                  : 'open',
+              width: Math.round(rect.width),
+              height: Math.round(rect.height),
+            };
+          }),
+      ),
+    );
+    // 7 cards × (demo + source); the "open case" link is display:none below 760px, so it is not a touch target here.
+    expect(cardActions).toHaveLength(14);
+    for (const action of cardActions) {
+      expect(action.width, `${action.project} ${action.action} width`).toBeGreaterThanOrEqual(44);
+      expect(action.height, `${action.project} ${action.action} height`).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test.describe('coarse pointer above the mobile stack', () => {
+    test.use({ viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+
+    test('case-file, demo and source links stay at least 44px tall when the open-case link is shown', async ({ page }) => {
+      await page.goto('/', { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(300);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(820);
+
+      const links = await page.locator('.work-card__links a').evaluateAll((anchors) =>
+        anchors.map((anchor) => {
+          const rect = anchor.getBoundingClientRect();
+          const style = getComputedStyle(anchor);
+          return {
+            project: anchor.closest('.work-card')?.getAttribute('data-project'),
+            action: anchor.hasAttribute('data-card-demo')
+              ? 'demo'
+              : anchor.hasAttribute('data-card-source')
+                ? 'source'
+                : 'open',
+            visible: style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0,
+            width: Math.round(rect.width),
+            height: Math.round(rect.height),
+          };
+        }),
+      );
+      // 7 cards × (demo + source + open case): all three actions show at this width.
+      expect(links).toHaveLength(21);
+      for (const link of links) {
+        expect(link.visible, `${link.project} ${link.action} visible`).toBe(true);
+        expect(link.width, `${link.project} ${link.action} width`).toBeGreaterThanOrEqual(44);
+        expect(link.height, `${link.project} ${link.action} height`).toBeGreaterThanOrEqual(44);
+      }
+    });
   });
 
   test('all five live demos fit the mobile viewport and remain usable by touch', async ({ page }) => {

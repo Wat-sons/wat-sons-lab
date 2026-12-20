@@ -1,6 +1,7 @@
 import { getCategoryById } from '../data/categories';
-import type { Project } from '../data/projects';
+import type { Project, ProjectType } from '../data/projects';
 import type { Locale } from '../i18n/locale';
+import { projectStatusLabel, projectTypeLabel } from '../i18n/projectLabels';
 import type { FilterState } from './urlState';
 
 export function normalizeSearchText(value: string): string {
@@ -18,26 +19,39 @@ export function queryTokens(query: string): string[] {
 }
 
 export function projectHaystack(project: Project, locale: Locale = 'en'): string {
-  const category = getCategoryById(project.categoryId, locale);
+  const category = getCategoryById(project.category, locale);
+  const type = projectTypeLabel(project.type, locale);
+  const status = projectStatusLabel(project.status, locale);
   const parts = [
-    project.title,
-    project.slug.replace(/-/g, ' '),
-    project.kind === 'project' ? 'project live build repository real' : 'lab experiment prototype study',
-    project.kind === 'project' ? '项目 已上线 仓库 真实' : '实验室 实验 研究 原型',
+    project.name,
+    project.nameZh,
+    project.id.replace(/-/g, ' '),
+    project.number,
+    project.code,
+    project.type,
+    project.status,
+    project.verified,
+    type,
+    status,
+    status === 'Live' || project.status === 'live' ? 'project live build repository real' : '',
+    project.type === 'experiment' ? 'lab experiment prototype study' : '',
+    project.type === 'archive' ? 'archive legacy old home' : '',
+    project.type === 'product' || project.type === 'tool' ? 'shipped real project' : '',
+    '真实 已上线 项目 工具 产品 实验 实验室 档案 归档',
     category.label,
     category.shortLabel,
     category.hint,
-    project.tagline,
+    project.description,
+    project.useCase,
     project.summary,
     project.stack.join(' '),
+    project.fields.join(' '),
     project.paletteKeywords.join(' '),
-    project.code,
-    project.status,
     project.statusDetail,
+    project.previewType,
   ];
   if (locale === 'zh') {
-    // Let English and Chinese terms both find a project in either language.
-    const english = getCategoryById(project.categoryId, 'en');
+    const english = getCategoryById(project.category, 'en');
     parts.push(english.label, english.shortLabel, english.hint, 'prototype');
   }
   return normalizeSearchText(parts.join(' '));
@@ -50,15 +64,21 @@ export function projectMatchesQuery(project: Project, query: string, locale: Loc
   return tokens.every((token) => haystack.includes(token));
 }
 
+function matchesType(project: Project, filters: FilterState): boolean {
+  if (filters.type !== 'all') return project.type === filters.type;
+  if (filters.legacyKind === 'project') return project.type === 'product' || project.type === 'tool';
+  if (filters.legacyKind === 'lab') return project.type === 'experiment';
+  return true;
+}
+
 export function filterProjects(
   projects: readonly Project[],
   filters: FilterState,
   locale: Locale = 'en',
 ): Project[] {
   return projects.filter((project) => {
-    const categoryMatches = filters.category === 'all' || project.categoryId === filters.category;
-    const kindMatches = filters.kind === 'all' || project.kind === filters.kind;
-    return categoryMatches && kindMatches && projectMatchesQuery(project, filters.query, locale);
+    const categoryMatches = filters.category === 'all' || project.category === filters.category;
+    return categoryMatches && matchesType(project, filters) && projectMatchesQuery(project, filters.query, locale);
   });
 }
 
@@ -68,26 +88,52 @@ export function describeEmptyResult(
   locale: Locale = 'en',
 ): string {
   const query = filters.query.trim();
-  const kind = filters.kind ?? 'all';
+  const type: ProjectType | 'all' = filters.type !== 'all' ? filters.type : filters.legacyKind === 'project' ? 'product' : filters.legacyKind === 'lab' ? 'experiment' : 'all';
   if (locale === 'zh') {
-    const kindWord = kind === 'project' ? '项目' : kind === 'lab' ? '实验室实验' : '项目';
-    if (kind !== 'all') {
-      if (filters.category !== 'all' && query) return `「${categoryLabel}」中没有与“${query}”匹配的${kindWord}。`;
-      if (query) return `没有与“${query}”匹配的${kindWord}。`;
-      if (filters.category !== 'all') return `「${categoryLabel}」下还没有归档任何${kindWord}。`;
-      return `当前视图里还没有${kindWord}。`;
+    const typeWord =
+      filters.legacyKind === 'project'
+        ? '已上线作品'
+        : filters.legacyKind === 'lab'
+          ? '实验室实验'
+          : type === 'product'
+            ? '产品'
+            : type === 'tool'
+              ? '工具'
+              : type === 'experiment'
+                ? '实验室实验'
+                : type === 'archive'
+                  ? '档案'
+                  : '项目';
+    if (type !== 'all' || filters.legacyKind) {
+      if (filters.category !== 'all' && query) return `「${categoryLabel}」中没有与“${query}”匹配的${typeWord}。`;
+      if (query) return `没有与“${query}”匹配的${typeWord}。`;
+      if (filters.category !== 'all') return `「${categoryLabel}」下还没有归档任何${typeWord}。`;
+      return `当前视图里还没有${typeWord}。`;
     }
     if (filters.category !== 'all' && query) return `「${categoryLabel}」中没有与“${query}”匹配的项目。`;
     if (query) return `没有与“${query}”匹配的项目。`;
     if (filters.category !== 'all') return `「${categoryLabel}」下还没有归档任何项目。`;
     return '没有符合这些筛选条件的项目。';
   }
-  const kindPlural = kind === 'project' ? 'projects' : 'lab experiments';
-  if (kind !== 'all') {
-    if (filters.category !== 'all' && query) return `No ${kindPlural} match “${query}” in ${categoryLabel}.`;
-    if (query) return `No ${kindPlural} match “${query}”.`;
-    if (filters.category !== 'all') return `No ${kindPlural} have been filed under ${categoryLabel} yet.`;
-    return `No ${kindPlural} in this view yet.`;
+  const typePlural =
+    filters.legacyKind === 'project'
+      ? 'shipped works'
+      : filters.legacyKind === 'lab'
+        ? 'lab experiments'
+        : type === 'product'
+          ? 'products'
+          : type === 'tool'
+            ? 'tools'
+            : type === 'experiment'
+              ? 'lab experiments'
+              : type === 'archive'
+                ? 'archive entries'
+                : 'projects';
+  if (type !== 'all' || filters.legacyKind) {
+    if (filters.category !== 'all' && query) return `No ${typePlural} match “${query}” in ${categoryLabel}.`;
+    if (query) return `No ${typePlural} match “${query}”.`;
+    if (filters.category !== 'all') return `No ${typePlural} have been filed under ${categoryLabel} yet.`;
+    return `No ${typePlural} in this view yet.`;
   }
   if (filters.category !== 'all' && query) {
     return `No projects match “${query}” in ${categoryLabel}.`;

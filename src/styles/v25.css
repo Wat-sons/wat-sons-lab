@@ -1,0 +1,1120 @@
+/* V2.5 — project architecture layer. Loaded last; keeps the V2 design system,
+   adds the four shipped plates, lab bench, index ledger fields, release log
+   and verification surface. */
+
+/* ── Type tags, statuses, verification ─────────────────────────────────── */
+
+.kind-tag--product,
+.kind-tag--tool {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.kind-tag--experiment,
+.kind-tag--archive {
+  border-color: color-mix(in srgb, var(--accent-ink) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--accent-ink);
+}
+
+.kind-tag--archive {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.work-card__status--live-snapshot i,
+.work-card__status--archive i {
+  background: var(--ink-3);
+}
+
+.work-card__status--archive {
+  color: var(--ink-3);
+}
+
+.work-card__verified {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 6px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.work-card__verified--partial {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+.work-card__verified--pending {
+  border-color: var(--ink-3);
+  color: var(--ink-3);
+}
+
+html[data-locale='zh'] .work-card__verified {
+  letter-spacing: 0.02em;
+}
+
+/* ── Hero register: shipped / lab / archive ────────────────────────────── */
+
+.hero__register-row--sub {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+/* ── Selected Works: four rhythms, one shelf ───────────────────────────── */
+
+.works__group--featured + .works__group {
+  margin-top: 0;
+}
+
+.works__group--featured .works__group-head {
+  border-top: 0;
+}
+
+/* The title anchor used to stretch an invisible overlay across the whole card.
+   In V2.5 the plate and the real links are operable, so the overlay is removed. */
+.work-card__title a::after {
+  display: none;
+}
+
+.work-card__copy {
+  z-index: 1;
+}
+
+.work-card__name-zh {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-family: var(--font-body, var(--font-display));
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.work-card__tagline {
+  margin-top: 10px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1.75vw, 1.85rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.work-card__summary {
+  margin-top: 10px;
+  max-width: 520px;
+  font-size: clamp(13px, 0.98vw, 14.5px);
+  line-height: 1.55;
+}
+
+.work-card__bottom {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.work-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 13px;
+  width: 100%;
+}
+
+.work-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.work-card__link:hover {
+  color: var(--accent-ink);
+  border-color: currentColor;
+}
+
+.work-card__link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.work-card__link--primary {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.work-card__link--primary:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.work-card__links .work-card__open {
+  margin-left: auto;
+  text-decoration: none;
+  min-height: 32px;
+}
+
+.work-card__links .work-card__open:hover {
+  color: var(--accent-ink);
+}
+
+.work-card__links .work-card__open:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+html[data-locale='zh'] .work-card__link {
+  letter-spacing: 0.03em;
+  text-transform: none;
+  font-size: 9px;
+}
+
+/* P.01 — Lead: the fare atlas opens the shelf. */
+.work-card--lead {
+  padding-top: clamp(20px, 2.8vw, 36px);
+  border-top: 2px solid var(--ink);
+}
+
+.work-card--lead .work-card__num {
+  font-size: 28px;
+}
+
+.work-card--lead .work-card__title {
+  font-size: clamp(2.6rem, 5.15vw, 5.4rem);
+}
+
+.work-card--lead .work-card__summary {
+  max-width: 500px;
+}
+
+/* P.02 — Reverse: the archive slips sit on the left, copy on the right. */
+.work-card--reverse {
+  grid-template-columns: 54px minmax(320px, 0.92fr) minmax(0, 1.04fr);
+}
+
+.work-card--reverse .work-card__visual {
+  order: 2;
+}
+
+.work-card--reverse .work-card__copy {
+  order: 3;
+}
+
+/* P.04 — Band: a wide ticker strip, lower and more horizontal than the rows above. */
+.work-card--band {
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px clamp(16px, 2.6vw, 40px);
+}
+
+.work-card--band .work-card__index {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: stretch;
+}
+
+.work-card--band .work-card__copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.work-card--band .work-card__visual {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 2px;
+}
+
+.work-card--band .work-card__title {
+  font-size: clamp(2rem, 3.7vw, 3.8rem);
+}
+
+.work-card--band .work-card__summary {
+  max-width: 720px;
+}
+
+/* The archive is not a Selected Works card; it only appears in the index. */
+
+/* ── Experiments: the lab bench ────────────────────────────────────────── */
+
+.experiments {
+  border-top: 1px solid var(--line-strong);
+}
+
+.experiments .section__head {
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+.lab-bench {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.lab-bench > .reveal {
+  display: block;
+  min-width: 0;
+  border-right: 1px solid var(--line-strong);
+}
+
+.lab-bench > .reveal:last-child {
+  border-right: 0;
+}
+
+.lab-bench .work-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  height: 100%;
+  min-width: 0;
+  padding: 20px clamp(16px, 2vw, 24px) 22px;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.lab-bench .work-card__index {
+  flex-direction: row;
+  align-items: center;
+  align-self: auto;
+  gap: 9px;
+  padding-top: 0;
+}
+
+.lab-bench .work-card__num {
+  font-size: 22px;
+}
+
+.lab-bench .work-card__rule {
+  width: 24px;
+  height: 1px;
+}
+
+.lab-bench .work-card__code {
+  writing-mode: horizontal-tb;
+  transform: none;
+  font-size: 7px;
+}
+
+.lab-bench .work-card__meta {
+  margin-bottom: 10px;
+  font-size: 8px;
+  gap: 5px 8px;
+}
+
+.lab-bench .work-card__title {
+  font-size: clamp(1.8rem, 2.45vw, 2.8rem);
+  line-height: 0.98;
+}
+
+.lab-bench .work-card__tagline {
+  margin-top: 8px;
+  font-size: 1.2rem;
+}
+
+.lab-bench .work-card__summary {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.lab-bench .work-card__bottom {
+  margin-top: 10px;
+  gap: 8px;
+}
+
+.lab-bench .work-card__tags {
+  gap: 4px;
+}
+
+.lab-bench .work-card__tags li {
+  font-size: 7px;
+  padding: 4px 6px;
+}
+
+.lab-bench .work-card__links {
+  gap: 3px 10px;
+}
+
+.lab-bench .work-card__link {
+  font-size: 7.5px;
+  min-height: 30px;
+}
+
+.lab-bench .work-card__link--primary {
+  min-height: 34px;
+  padding: 0 9px;
+}
+
+.lab-bench .work-card__links .work-card__open {
+  margin-left: 0;
+}
+
+.lab-bench .work-card__visual {
+  margin-top: 2px;
+}
+
+.lab-bench .work-card__art .art {
+  min-height: 300px;
+}
+
+.lab-bench .work-card__visual-bar {
+  gap: 8px;
+}
+
+.experiments__outro {
+  margin-top: 14px;
+  color: var(--ink-3);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+/* ── Project Index V2.5: new types, archive row, verification ─────────── */
+
+.index-card--product,
+.index-card--tool {
+  border-top-color: var(--ink);
+}
+
+.index-card--experiment {
+  border-top-color: var(--line-strong);
+}
+
+.index-card--archive {
+  border-top-color: var(--line);
+  background: color-mix(in srgb, var(--paper-raised) 35%, transparent);
+}
+
+.index-card__name-zh {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-3);
+  font-family: var(--font-body, var(--font-display));
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.index-card__foot {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.index-card__verified {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 6px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 6.8px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.index-card__verified--partial {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+.index-card__verified--pending {
+  color: var(--ink-3);
+}
+
+html[data-locale='zh'] .index-card__verified {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.index__kinds {
+  row-gap: 6px;
+}
+
+.kind-chip--all.is-active,
+.kind-chip--product.is-active,
+.kind-chip--tool.is-active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ── Field Notes V2.5: release log + earlier traces ────────────────────── */
+
+.notes__meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(26px, 3.6vw, 44px);
+  padding-top: clamp(20px, 2.4vw, 30px);
+  border-top: 1px solid var(--line-strong);
+}
+
+.notes__meta-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.notes__meta-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.notes__meta-hint {
+  color: var(--ink-3);
+  font-size: 7px;
+  line-height: 1.5;
+  letter-spacing: 0.025em;
+}
+
+.release-log__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.release-log__item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.release-log__item.is-current {
+  border-left: 2px solid var(--accent);
+  padding-left: 11px;
+}
+
+.release-log__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+  color: var(--ink-3);
+  font-size: 6.8px;
+  letter-spacing: 0.045em;
+}
+
+.release-log__version {
+  color: var(--ink);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.release-log__date {
+  opacity: 0.8;
+}
+
+.release-log__current {
+  margin-left: auto;
+  padding: 3px 5px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent-ink);
+  font-size: 5.8px;
+  letter-spacing: 0.055em;
+}
+
+.release-log__title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.release-log__item p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 10.5px;
+  line-height: 1.55;
+  max-width: 54ch;
+}
+
+.earlier-traces__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.earlier-traces__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.earlier-traces__list a {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  min-height: 30px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.earlier-traces__list a:hover {
+  color: var(--accent-ink);
+  border-color: currentColor;
+}
+
+.earlier-traces__list p {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+/* ── Detail V2.5: verification + type surface ──────────────────────────── */
+
+.detail__name-zh {
+  margin: 9px 0 0;
+  color: var(--ink-2);
+  font-family: var(--font-body, var(--font-display));
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.detail__verified {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 7px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 6.8px;
+  letter-spacing: 0.045em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.detail__verified--partial {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+.detail__status-pill--product,
+.detail__status-pill--tool {
+  border-color: var(--ink);
+}
+
+.detail__status-pill--product i,
+.detail__status-pill--tool i {
+  background: var(--success);
+}
+
+.detail__status-pill--live-snapshot i {
+  background: var(--ink-3);
+}
+
+.detail__status-pill--experiment i {
+  background: var(--accent-ink);
+}
+
+.detail__status-pill--archive {
+  border-style: dashed;
+}
+
+.detail__status-pill--archive i {
+  background: var(--ink-3);
+}
+
+.detail__use-case {
+  color: var(--ink);
+}
+
+.detail__verification {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.detail__verification-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 9px;
+  color: var(--ink-3);
+  font-size: 7px;
+  letter-spacing: 0.035em;
+}
+
+.detail__verified-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 6.8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.detail__verified-chip--partial {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+.detail__verified-chip--pending {
+  color: var(--ink-3);
+}
+
+.detail__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 0 0 11px;
+  padding: 0;
+  list-style: none;
+}
+
+.detail__facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+
+.detail__fact-value {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.detail__fact-label {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 6.5px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+.detail__verification-notes {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.detail__github-parent {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 7.2px;
+  line-height: 1.5;
+  letter-spacing: 0.015em;
+}
+
+.detail__links .btn--primary {
+  min-height: 50px;
+}
+
+/* Long English caption used to run past a 390px drawer; allow it to wrap. */
+.detail__figcaption-note {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+/* ── Demo context type variants ────────────────────────────────────────── */
+
+.demo-context--product .kind-tag,
+.demo-context--tool .kind-tag {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.demo-context--experiment .kind-tag,
+.demo-context--archive .kind-tag {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink-2);
+}
+
+/* ── Archive preview: a muted card, not an operable plate ──────────────── */
+
+.art--archive {
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--art-ink) 5%, transparent) 1px, transparent 1px),
+    var(--art-bg);
+  background-size: 28px 28px;
+  color: var(--art-ink);
+}
+
+.archive-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 10px;
+  padding: 18px 16px 15px;
+  border: 1px dashed color-mix(in srgb, var(--art-ink) 36%, transparent);
+  background: color-mix(in srgb, var(--art-bg) 88%, white);
+  transform: rotate(-0.7deg);
+}
+
+.archive-card__stamp {
+  align-self: flex-start;
+  padding: 4px 7px;
+  border: 1px solid var(--art-ink);
+  color: var(--art-ink);
+  font-size: 6.4px;
+  letter-spacing: 0.08em;
+  transform: rotate(1.2deg);
+}
+
+.archive-card__line {
+  margin: 3px 0 5px;
+  color: var(--art-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-style: italic;
+  line-height: 1.05;
+}
+
+.archive-card__rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  border-top: 1px solid var(--art-line, var(--line));
+  padding-top: 8px;
+}
+
+.archive-card__rows > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.archive-card__rows strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.archive-card__rows span {
+  color: color-mix(in srgb, var(--art-ink) 60%, transparent);
+  font-family: var(--font-mono);
+  font-size: 6.2px;
+  letter-spacing: 0.04em;
+}
+
+.archive-card__rule {
+  height: 1px;
+  background: var(--art-line, var(--line));
+}
+
+.archive-card__note {
+  margin: 0;
+  color: color-mix(in srgb, var(--art-ink) 60%, transparent);
+  font-size: 6.3px;
+  line-height: 1.4;
+  letter-spacing: 0.035em;
+}
+
+/* ── Responsive V2.5 ───────────────────────────────────────────────────── */
+
+@media (max-width: 1000px) {
+  .work-card--reverse {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .work-card--reverse .work-card__visual,
+  .work-card--reverse .work-card__copy {
+    order: initial;
+  }
+
+  .work-card--band {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .work-card--band .work-card__index {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .work-card--band .work-card__copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .work-card--band .work-card__visual {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .lab-bench {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-bench > .reveal:nth-child(2) {
+    border-right: 0;
+  }
+
+  .lab-bench > .reveal:nth-child(3) {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .lab-bench > .reveal:nth-child(3) .work-card {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .lab-bench > .reveal:nth-child(3) .work-card__visual {
+    grid-column: 3;
+  }
+
+  .notes__meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+}
+
+@media (max-width: 760px) {
+  .work-card--reverse,
+  .work-card--band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-card--reverse .work-card__index,
+  .work-card--band .work-card__index {
+    grid-column: auto;
+    grid-row: auto;
+    flex-direction: row;
+    align-items: center;
+    align-self: auto;
+    gap: 9px;
+  }
+
+  .work-card--reverse .work-card__visual,
+  .work-card--band .work-card__visual,
+  .work-card--reverse .work-card__copy,
+  .work-card--band .work-card__copy {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .work-card--reverse .work-card__copy,
+  .work-card--band .work-card__copy {
+    order: 1;
+  }
+
+  .work-card--reverse .work-card__visual,
+  .work-card--band .work-card__visual {
+    order: 2;
+  }
+
+  .work-card--lead .work-card__title,
+  .work-card--band .work-card__title {
+    font-size: clamp(2.3rem, 10.5vw, 3.6rem);
+  }
+
+  .lab-bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-bench > .reveal,
+  .lab-bench > .reveal:nth-child(2),
+  .lab-bench > .reveal:nth-child(3) {
+    grid-column: auto;
+    border-right: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .lab-bench > .reveal:last-child {
+    border-bottom: 0;
+  }
+
+  .lab-bench > .reveal:nth-child(3) .work-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lab-bench .work-card {
+    padding: 20px 0 24px;
+    gap: 12px;
+  }
+
+  .lab-bench .work-card__title {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  .work-card__links .work-card__open {
+    margin-left: 0;
+  }
+
+  .work-card__link--primary {
+    min-height: 44px;
+  }
+
+  .detail__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .work-card__title a {
+    min-height: 44px;
+  }
+
+  .work-card__link {
+    min-height: 44px;
+  }
+
+  .work-card__link--primary {
+    min-height: 44px;
+  }
+
+  .lab-bench .work-card__link,
+  .lab-bench .work-card__link--primary {
+    min-height: 44px;
+  }
+
+  .work-card__links .work-card__open {
+    min-height: 44px;
+  }
+
+  .earlier-traces__list a {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card__link,
+  .release-log__item,
+  .archive-card {
+    transition: none;
+  }
+}
+
+/* Chinese typography adjustments. */
+html[data-locale='zh'] .work-card__tagline {
+  font-family: var(--font-body, var(--font-display));
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+html[data-locale='zh'] .work-card__title {
+  letter-spacing: -0.02em;
+}
+
+html[data-locale='zh'] .work-card__meta {
+  letter-spacing: 0.03em;
+}
+
+html[data-locale='zh'] .work-card__name-zh {
+  letter-spacing: 0.02em;
+}
+
+html[data-locale='zh'] .work-card__summary {
+  line-height: 1.65;
+}
+
+html[data-locale='zh'] .works__group-hint,
+html[data-locale='zh'] .notes__meta-hint {
+  letter-spacing: 0.02em;
+}
+
+html[data-locale='zh'] .release-log__title {
+  letter-spacing: 0;
+}
+
+html[data-locale='zh'] .earlier-traces__list a {
+  font-family: var(--font-body, var(--font-display));
+  letter-spacing: 0;
+}
+
+html[data-locale='zh'] .detail__verified,
+html[data-locale='zh'] .detail__verified-chip,
+html[data-locale='zh'] .detail__verified-chip {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+html[data-locale='zh'] .archive-card__line {
+  font-family: var(--font-body, var(--font-display));
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0;
+}

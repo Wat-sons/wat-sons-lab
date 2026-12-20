@@ -13,74 +13,77 @@ import type { FilterState } from '../../src/lib/urlState';
 const filters = (input: Partial<FilterState> = {}): FilterState => ({
   category: 'all',
   query: '',
-  kind: 'all',
+  type: 'all',
   ...input,
 });
 
-describe('filterProjects', () => {
-  it('returns every project for the default filter', () => {
-    expect(filterProjects(PROJECTS, filters())).toHaveLength(5);
-  });
+const ids = (input: Partial<FilterState>) => filterProjects(PROJECTS, filters(input)).map((p) => p.id);
 
-  it('separates real Projects from Lab Experiments', () => {
-    expect(filterProjects(PROJECTS, filters({ kind: 'project' })).map((p) => p.slug)).toEqual([
+describe('filterProjects — V2.5 register', () => {
+  it('returns all eight entries for the default filter', () => {
+    expect(filterProjects(PROJECTS, filters())).toHaveLength(8);
+    expect(ids({})).toEqual([
       'flightly',
+      'study-archive',
       'xcpc-vp-tracker',
-    ]);
-    expect(filterProjects(PROJECTS, filters({ kind: 'lab' })).map((p) => p.slug)).toEqual([
+      'food-price-radar',
       'attention-atlas',
       'ledgerline',
       'typefield',
+      'data-driven-homepage',
     ]);
-    expect(filterProjects(PROJECTS, filters({ kind: 'lab', category: 'tools' })).map((p) => p.slug)).toEqual([
-      'ledgerline',
-    ]);
-    expect(filterProjects(PROJECTS, filters({ kind: 'project', category: 'experiments' }))).toEqual([]);
   });
 
-  it('filters by category', () => {
-    expect(filterProjects(PROJECTS, filters({ category: 'tools' })).map((p) => p.slug)).toEqual([
-      'flightly',
-      'ledgerline',
-    ]);
-    expect(
-      filterProjects(PROJECTS, filters({ category: 'competitive-programming' })).map((p) => p.slug),
-    ).toEqual(['xcpc-vp-tracker']);
+  it('separates products, tools, experiments and archive', () => {
+    expect(ids({ type: 'product' })).toEqual(['flightly', 'study-archive']);
+    expect(ids({ type: 'tool' })).toEqual(['xcpc-vp-tracker', 'food-price-radar']);
+    expect(ids({ type: 'experiment' })).toEqual(['attention-atlas', 'ledgerline', 'typefield']);
+    expect(ids({ type: 'archive' })).toEqual(['data-driven-homepage']);
   });
 
-  it('searches title, tagline, summary, stack and keywords without case sensitivity', () => {
-    expect(filterProjects(PROJECTS, filters({ query: 'FLIGHTLY' })).map((p) => p.slug)).toEqual([
+  it('keeps old ?kind=project|lab links meaningful through legacyKind', () => {
+    expect(ids({ legacyKind: 'project' })).toEqual([
       'flightly',
+      'study-archive',
+      'xcpc-vp-tracker',
+      'food-price-radar',
     ]);
-    expect(filterProjects(PROJECTS, filters({ query: 'attention' })).map((p) => p.slug)).toContain(
-      'attention-atlas',
-    );
-    expect(filterProjects(PROJECTS, filters({ query: 'localStorage' })).map((p) => p.slug)).toEqual(
-      expect.arrayContaining(['xcpc-vp-tracker', 'ledgerline']),
-    );
-    // Kind keywords are searchable too.
-    expect(filterProjects(PROJECTS, filters({ query: 'lab experiment' })).map((p) => p.slug)).toEqual([
-      'attention-atlas',
-      'ledgerline',
-      'typefield',
-    ]);
-    expect(filterProjects(PROJECTS, filters({ query: 'real project' })).map((p) => p.slug)).toEqual([
-      'flightly',
+    expect(ids({ legacyKind: 'lab' })).toEqual(['attention-atlas', 'ledgerline', 'typefield']);
+    expect(ids({ legacyKind: 'project', category: 'learning' })).toEqual([
+      'study-archive',
       'xcpc-vp-tracker',
     ]);
+    expect(ids({ legacyKind: 'project', category: 'lab' })).toEqual([]);
   });
 
-  it('requires every token to match and combines category with query', () => {
-    expect(filterProjects(PROJECTS, filters({ category: 'tools', query: 'fare' })).map((p) => p.slug)).toEqual([
+  it('filters by the four V2.5 disciplines', () => {
+    expect(ids({ category: 'monitoring' })).toEqual(['flightly', 'food-price-radar']);
+    expect(ids({ category: 'learning' })).toEqual(['study-archive', 'xcpc-vp-tracker']);
+    expect(ids({ category: 'lab' })).toEqual(['attention-atlas', 'ledgerline', 'typefield']);
+    expect(ids({ category: 'archive' })).toEqual(['data-driven-homepage']);
+    expect(ids({ category: 'monitoring', type: 'product' })).toEqual(['flightly']);
+  });
+
+  it('searches names, descriptions, stack and keywords without case sensitivity', () => {
+    expect(ids({ query: 'FLIGHTLY' })).toEqual(['flightly']);
+    expect(ids({ query: 'attention' })).toContain('attention-atlas');
+    expect(ids({ query: 'localStorage' })).toEqual(expect.arrayContaining(['xcpc-vp-tracker', 'ledgerline']));
+    expect(ids({ query: 'lab experiment' })).toEqual(['attention-atlas', 'ledgerline', 'typefield']);
+    expect(ids({ query: 'real project' })).toEqual([
       'flightly',
+      'study-archive',
+      'xcpc-vp-tracker',
+      'food-price-radar',
     ]);
-    expect(filterProjects(PROJECTS, filters({ category: 'tools', query: 'fare ledger' }))).toHaveLength(0);
-    expect(filterProjects(PROJECTS, filters({ category: 'experiments', query: 'flightly' }))).toHaveLength(0);
+    expect(ids({ query: '刷题' })).toEqual(['study-archive', 'xcpc-vp-tracker']);
+    expect(ids({ query: '团购' })).toEqual(['food-price-radar']);
   });
 
-  it('returns an empty list when nothing matches', () => {
-    const filtered = filterProjects(PROJECTS, filters({ query: 'zzzz-no-match' }));
-    expect(filtered).toEqual([]);
+  it('requires every token and combines category with query', () => {
+    expect(ids({ category: 'monitoring', query: 'fare' })).toEqual(['flightly']);
+    expect(ids({ category: 'monitoring', query: 'fare ledger' })).toEqual([]);
+    expect(ids({ category: 'lab', query: 'flightly' })).toEqual([]);
+    expect(ids({ query: 'zzzz-no-match' })).toEqual([]);
   });
 
   it('normalises accents and whitespace', () => {
@@ -89,18 +92,20 @@ describe('filterProjects', () => {
     expect(projectMatchesQuery(PROJECTS[0], '')).toBe(true);
   });
 
-  it('describes empty results using query, kind and category labels', () => {
-    const categoryLabel = CATEGORY_BY_ID.experiments.label;
-    expect(
-      describeEmptyResult(filters({ category: 'experiments', query: 'flight' }), categoryLabel),
-    ).toBe('No projects match “flight” in EXPERIMENTS.');
+  it('describes empty results with query, type and category labels', () => {
+    const labLabel = CATEGORY_BY_ID.lab.label;
+    const archiveLabel = CATEGORY_BY_ID.archive.label;
+    expect(describeEmptyResult(filters({ category: 'lab', query: 'flight' }), labLabel)).toBe(
+      'No projects match “flight” in LAB & INTERFACE.',
+    );
     expect(describeEmptyResult(filters({ query: 'zzzz' }), 'ALL')).toBe('No projects match “zzzz”.');
     expect(describeEmptyResult(filters(), 'ALL')).toBe('Nothing matches those filters.');
-    expect(describeEmptyResult(filters({ kind: 'project', category: 'experiments' }), categoryLabel)).toBe(
-      'No projects have been filed under EXPERIMENTS yet.',
+    expect(describeEmptyResult(filters({ type: 'product', category: 'archive' }), archiveLabel)).toBe(
+      'No products have been filed under ARCHIVE yet.',
     );
-    expect(describeEmptyResult(filters({ kind: 'lab', category: 'experiments', query: 'zz' }), categoryLabel)).toBe(
-      'No lab experiments match “zz” in EXPERIMENTS.',
-    );
+    expect(
+      describeEmptyResult(filters({ type: 'experiment', category: 'lab', query: 'zz' }), labLabel),
+    ).toBe('No lab experiments match “zz” in LAB & INTERFACE.');
+    expect(describeEmptyResult(filters({ type: 'tool', query: 'zz' }), 'ALL')).toBe('No tools match “zz”.');
   });
 });

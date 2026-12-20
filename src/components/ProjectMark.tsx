@@ -69,6 +69,29 @@ export function ProjectMark({ slug }: { slug: ProjectSlug }) {
           <rect x="48" y="28" width="14" height="7" className="project-mark__accent" />
         </>
       ) : null}
+      {slug === 'study-archive' ? (
+        <>
+          <rect x="8" y="8" width="34" height="26" className="project-mark__stroke" />
+          <rect x="18" y="14" width="34" height="24" className="project-mark__fill" />
+          <path d="M25 23h17M25 29h11" className="project-mark__line project-mark__line--soft" />
+          <circle cx="55" cy="30" r="5" className="project-mark__accent" />
+        </>
+      ) : null}
+      {slug === 'food-price-radar' ? (
+        <>
+          <path d="M8 36V14M28 36V8M48 36V20M64 36V26" className="project-mark__line" />
+          <path d="M8 24L28 16L48 25L64 18" className="project-mark__line project-mark__line--accent" />
+          <circle cx="28" cy="16" r="2.5" className="project-mark__fill" />
+          <circle cx="64" cy="18" r="2.5" className="project-mark__fill" />
+        </>
+      ) : null}
+      {slug === 'data-driven-homepage' ? (
+        <>
+          <path d="M8 16L36 6L64 16V38H8Z" className="project-mark__stroke" />
+          <path d="M20 38V24h10v14M38 24h16v8H38z" className="project-mark__line" />
+          <rect x="42" y="27" width="8" height="2" className="project-mark__accent" />
+        </>
+      ) : null}
     </svg>
   );
 }

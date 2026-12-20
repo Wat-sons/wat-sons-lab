@@ -8,8 +8,8 @@ import { ArrowLeft, ArrowUpRight, ExternalIcon } from './Icons';
 export function DemoIntro({ project }: { project: Project }) {
   const { locale } = useLocale();
   const c = useUiCopy();
-  const category = getCategoryById(project.categoryId, locale);
-  const isReal = project.kind === 'project';
+  const category = getCategoryById(project.category, locale);
+  const isReal = project.type === 'product' || project.type === 'tool';
   return (
     <header className="demo-hero container">
       <p className="eyebrow demo-hero__eyebrow">
@@ -23,8 +23,8 @@ export function DemoIntro({ project }: { project: Project }) {
       </p>
       <div className="demo-hero__grid">
         <div className="demo-hero__title-wrap">
-          <h1 className="demo-hero__title">{project.title}</h1>
-          <p className="demo-hero__tagline serif">{project.demoTitle} — {project.tagline}</p>
+          <h1 className="demo-hero__title">{project.name}</h1>
+          <p className="demo-hero__tagline serif">{project.demoTitle} — {project.description}</p>
         </div>
         <div className="demo-hero__meta">
           <span className="demo-data-badge">
@@ -35,13 +35,13 @@ export function DemoIntro({ project }: { project: Project }) {
           <span className="demo-hero__case mono">{c.demoChrome.caseLine(project.number, project.code)}</span>
         </div>
       </div>
-      <div className={`demo-context demo-context--${project.kind}`} data-kind={project.kind}>
+      <div className={`demo-context demo-context--${project.type}`} data-type={project.type}>
         <div className="demo-context__main">
-          <span className={`kind-tag kind-tag--${project.kind}`}>{c.kind[project.kind]}</span>
+          <span className={`kind-tag kind-tag--${project.type}`}>{c.type[project.type]}</span>
           <p>{isReal ? c.demoChrome.studyNoteProject : c.demoChrome.studyNoteLab}</p>
         </div>
         <div className="demo-context__links">
-          {project.demoUrl ? (
+          {project.demoUrl && project.demoKind === 'external' ? (
             <a
               className="demo-context__link"
               href={project.demoUrl}
@@ -56,7 +56,7 @@ export function DemoIntro({ project }: { project: Project }) {
           ) : null}
           <a
             className="demo-context__link"
-            href={project.repoUrl}
+            href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="link"
@@ -73,17 +73,17 @@ export function DemoIntro({ project }: { project: Project }) {
 
 export function DemoFooter({ project }: { project: Project }) {
   const c = useUiCopy();
-  const isReal = project.kind === 'project';
+  const isReal = project.type === 'product' || project.type === 'tool';
   return (
     <footer className="demo-footer">
       <div className="container demo-footer__inner">
-        <Link to={`/?project=${project.slug}`} className="text-link" viewTransition data-cursor="link">
+        <Link to={`/?project=${project.id}`} className="text-link" viewTransition data-cursor="link">
           <ArrowLeft size={14} />
           {c.demoChrome.backToCase}
         </Link>
         <p className="demo-footer__note mono">{c.demoChrome.footerNote}</p>
         <div className="demo-footer__links">
-          {project.demoUrl ? (
+          {project.demoUrl && project.demoKind === 'external' ? (
             <a
               className="text-link"
               href={project.demoUrl}
@@ -97,7 +97,7 @@ export function DemoFooter({ project }: { project: Project }) {
           ) : null}
           <a
             className="text-link"
-            href={project.repoUrl}
+            href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="link"

@@ -6,76 +6,199 @@ import {
   waitForDetailClosed,
 } from './helpers';
 
-test.describe('V2 register: Projects vs Lab Experiments', () => {
+test.describe('V2.5 register: shipped work, lab bench and the complete index', () => {
   test.beforeEach(async ({ page }) => {
     await gotoHome(page);
   });
 
-  test('Selected Works presents two registers with honest kinds and statuses', async ({ page }) => {
-    await expect(page.locator('.works__group-label')).toHaveText(['Projects', 'Lab Experiments']);
-    await expect(page.locator('.works__group--project .work-card')).toHaveCount(2);
-    await expect(page.locator('.works__group--lab .work-card')).toHaveCount(3);
-    await expect(page.locator('.work-card')).toHaveCount(5);
+  test('Selected Works lists one shipped group, the lab bench lists three experiments, and every card carries its type and real links', async ({ page }) => {
+    await expect(page.locator('.works__group-label')).toHaveText(['Shipped']);
+    await expect(page.locator('.works__group-meta')).toHaveText('04 shipped / 03 lab / 01 archive');
+    await expect(page.locator('.works__group--featured .work-card')).toHaveCount(4);
+    await expect(page.locator('.works__group--lab')).toHaveCount(0);
+    await expect(page.locator('.lab-bench .work-card')).toHaveCount(3);
+    await expect(page.locator('.work-card')).toHaveCount(7);
     await expect(page.locator('.work-card__status')).toHaveText([
       'Live',
       'Live',
+      'Live snapshot',
+      'Live snapshot',
       'Lab experiment',
       'Lab experiment',
       'Lab experiment',
     ]);
-    await expect(page.locator('.work-card--project .work-card__meta')).toContainText(['Project 01', 'Project 02']);
-    await expect(page.locator('.work-card--lab .work-card__meta')).toContainText([
-      'Lab experiment 03',
-      'Lab experiment 04',
-      'Lab experiment 05',
+    await expect(page.locator('.works__group--featured .work-card__meta')).toContainText([
+      'MONITORING & DATA',
+      'LEARNING & COMPETITION',
+      'LEARNING & COMPETITION',
+      'MONITORING & DATA',
     ]);
+    await expect(page.locator('.work-card--product .work-card__meta')).toContainText(['Product · P.01', 'Product · P.02']);
+    await expect(page.locator('.work-card--tool .work-card__meta')).toContainText(['Tool · P.03', 'Tool · P.04']);
+    await expect(page.locator('.lab-bench .work-card__meta')).toContainText([
+      'Lab experiment · L.01',
+      'Lab experiment · L.02',
+      'Lab experiment · L.03',
+    ]);
+    expect(
+      await page.locator('.work-card').evaluateAll((cards) => cards.map((card) => card.getAttribute('data-type'))),
+    ).toEqual(['product', 'product', 'tool', 'tool', 'experiment', 'experiment', 'experiment']);
+    await expect(page.locator('.work-card[data-kind]')).toHaveCount(0);
+
+    // Shipped cards open external live builds; the lab bench opens in-register /demo/<id> studies.
+    expect(
+      await page
+        .locator('.works__group--featured [data-card-demo]')
+        .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+    ).toEqual([
+      'https://wat-sons.github.io/flightly/',
+      'https://wat-sons.github.io/quiz/',
+      'https://wat-sons.github.io/XCPC-VP-Tracker/',
+      'https://wat-sons.github.io/deal-radar/',
+    ]);
+    expect(
+      await page
+        .locator('.lab-bench [data-card-demo]')
+        .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+    ).toEqual(['/demo/attention-atlas', '/demo/ledgerline', '/demo/typefield']);
+    await expect(page.locator('.work-card [data-card-demo]')).toHaveCount(7);
+    await expect(page.locator('.work-card [data-card-source]')).toHaveCount(7);
+    await expect(page.locator('#work-flightly [data-card-demo]')).toHaveAttribute(
+      'href',
+      'https://wat-sons.github.io/flightly/',
+    );
+    await expect(page.locator('#work-flightly [data-card-demo]')).toHaveAttribute('target', '_blank');
+    await expect(page.locator('#work-flightly [data-card-source]')).toHaveAttribute(
+      'href',
+      'https://github.com/Wat-sons/flightly',
+    );
+    await expect(page.locator('#work-study-archive [data-card-source]')).toHaveAttribute(
+      'href',
+      'https://github.com/Wat-sons/Wat-sons.github.io/tree/main/quiz',
+    );
+    await expect(page.locator('#work-attention-atlas [data-card-source]')).toHaveAttribute(
+      'href',
+      'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/AttentionDemo.tsx',
+    );
+    // The case file opens from the title link or the dedicated "Open case file" anchor, not the whole card.
+    for (const slug of [
+      'flightly',
+      'study-archive',
+      'xcpc-vp-tracker',
+      'food-price-radar',
+      'attention-atlas',
+      'ledgerline',
+      'typefield',
+    ]) {
+      const card = page.locator(`#work-${slug}`);
+      await expect(card.locator('.work-card__title a[data-project-trigger]')).toHaveAttribute(
+        'href',
+        `?project=${slug}`,
+      );
+      await expect(card.locator('a.work-card__open')).toHaveAttribute('href', `?project=${slug}`);
+    }
   });
 
-  test('kind filter combines with category and search, survives reload, and clears cleanly', async ({ page }) => {
+  test('type filter combines with category and search, survives reload, keeps legacy links working, and clears cleanly', async ({ page }) => {
     const index = page.locator('#index');
     await index.scrollIntoViewIfNeeded();
-    await expect(index.locator('.kind-chip')).toHaveCount(3);
-    await expect(index.locator('.kind-chip')).toHaveText(['All files05', 'Projects02', 'Lab Experiments03']);
+    await expect(index.locator('.kind-chip')).toHaveCount(5);
+    await expect(index.locator('.kind-chip')).toHaveText([
+      'All files08',
+      'Products02',
+      'Tools02',
+      'Lab Experiments03',
+      'Archive01',
+    ]);
+    await expect(index.locator('.filter-chip')).toHaveText([
+      'ALL08',
+      'MONITORING & DATA02',
+      'LEARNING & COMPETITION02',
+      'LAB & INTERFACE03',
+      'ARCHIVE01',
+    ]);
+    await expect(index.locator('[data-kind-filter]')).toHaveCount(0);
+    await expect(index.locator('.index__kinds-note')).toHaveText('04 shipped · 03 lab experiments · 01 archive');
+    await expect(page.locator('#index-results-count')).toHaveText('Showing 08 of 08 files');
 
-    await index.locator('[data-kind-filter="project"]').click();
-    await expect(page).toHaveURL(/kind=project/);
+    await index.locator('[data-type-filter="product"]').click();
+    await expect(page).toHaveURL(/type=product/);
     await expect(index.locator('.index-card')).toHaveCount(2);
-    await expect(index.locator('.index-card__title')).toHaveText(['Flightly', 'XCPC-VP-Tracker']);
-    await expect(index.locator('.kind-chip[data-kind-filter="project"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(index.locator('.filter-chip', { hasText: 'TOOLS' })).toContainText('01');
-    await expect(index.locator('.filter-chip', { hasText: 'EXPERIMENTS' })).toContainText('00');
-    await expect(page.locator('#index-results-count')).toHaveText('Showing 02 of 05 files');
+    await expect(index.locator('.index-card__title')).toHaveText(['Flightly', 'Study Archive']);
+    await expect(index.locator('.kind-chip[data-type-filter="product"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(index.locator('.kind-chip[data-type-filter="all"]')).toHaveAttribute('aria-pressed', 'false');
+    await expect(index.locator('.filter-chip[data-category="monitoring"] .filter-chip__count')).toHaveText('01');
+    await expect(index.locator('.filter-chip[data-category="learning"] .filter-chip__count')).toHaveText('01');
+    await expect(index.locator('.filter-chip[data-category="lab"] .filter-chip__count')).toHaveText('00');
+    await expect(index.locator('.filter-chip[data-category="archive"] .filter-chip__count')).toHaveText('00');
+    await expect(page.locator('#index-results-count')).toHaveText('Showing 02 of 08 files');
 
-    await index.locator('[data-kind-filter="lab"]').click();
+    await index.locator('.filter-chip[data-category="learning"]').click();
+    await expect(index.locator('.index-card')).toHaveCount(1);
+    await expect(index.locator('.index-card__title')).toHaveText(['Study Archive']);
+    await expect(page).toHaveURL(/type=product/);
+    await expect(page).toHaveURL(/category=learning/);
+    await expect(page.locator('#index-results-count')).toHaveText('Showing 01 of 08 files');
+
+    await index.getByLabel('Search projects').fill('study');
+    await expect(index.locator('.index-card')).toHaveCount(1);
+    await expect(page).toHaveURL(/q=study/);
+    await index.locator('.index__clear').click();
+    await expect(index.locator('.index-card')).toHaveCount(8);
+    await expect(index.locator('[data-type-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(index.locator('.filter-chip[data-category="all"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).not.toHaveURL(/type=|category=|q=|kind=/);
+
+    // The new experiment type chip is what now selects the lab experiments.
+    await index.locator('[data-type-filter="experiment"]').click();
+    await expect(page).toHaveURL(/type=experiment/);
     await expect(index.locator('.index-card')).toHaveCount(3);
     await expect(index.locator('.index-card__title')).toHaveText([
       'Attention Atlas',
       'Ledgerline',
       'Typefield',
     ]);
-    await index.locator('.filter-chip', { hasText: 'TOOLS' }).click();
-    await expect(index.locator('.index-card__title')).toHaveText(['Ledgerline']);
-    await expect(page).toHaveURL(/kind=lab/);
-    await expect(page).toHaveURL(/category=tools/);
+    await expect(index.locator('.kind-chip[data-type-filter="experiment"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(index.locator('.index__kinds-note')).toHaveText('Studies that live inside this register.');
+    expect(
+      await index.locator('.index-card').evaluateAll((cards) => cards.map((card) => card.getAttribute('data-type'))),
+    ).toEqual(['experiment', 'experiment', 'experiment']);
 
-    await index.getByLabel('Search projects').fill('ledger');
-    await expect(index.locator('.index-card')).toHaveCount(1);
-    await expect(page).toHaveURL(/q=ledger/);
-    await index.locator('.index__clear').click();
-    await expect(index.locator('.index-card')).toHaveCount(5);
-    await expect(index.locator('[data-kind-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page).not.toHaveURL(/kind=|category=|q=/);
-
-    await gotoHome(page, '/?kind=project&category=tools');
+    // Reloading a URL with type + category + query restores the chips, the input and the single result.
+    await gotoHome(page, '/?type=tool&category=learning&q=xcpc');
     await expect(page.locator('#index .index-card')).toHaveCount(1);
-    await expect(page.locator('#index .index-card__title')).toHaveText(['Flightly']);
-    await expect(page.locator('#index [data-kind-filter="project"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#index .filter-chip', { hasText: 'TOOLS' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#index .index-card__title')).toHaveText(['XCPC-VP-Tracker']);
+    await expect(page.locator('#index [data-type-filter="tool"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#index [data-category="learning"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#index-search')).toHaveValue('xcpc');
+    await page.locator('#index .index__clear').click();
+    await expect(page.locator('#index .index-card')).toHaveCount(8);
+
+    // Old ?kind= links still filter through the legacy kind: no specific type chip (product/tool/
+    // experiment/archive) is lit; the filter is carried by the legacy kind, not by a V2.5 type.
+    await gotoHome(page, '/?kind=project&category=learning');
+    await expect(page.locator('#index .index-card')).toHaveCount(2);
+    await expect(page.locator('#index .index-card__title')).toHaveText(['Study Archive', 'XCPC-VP-Tracker']);
+    for (const type of ['product', 'tool', 'experiment', 'archive']) {
+      await expect(page.locator(`#index [data-type-filter="${type}"]`)).toHaveAttribute('aria-pressed', 'false');
+    }
+    await expect(page.locator('#index .filter-chip[data-category="learning"]')).toHaveAttribute('aria-pressed', 'true');
+
+    await gotoHome(page, '/?kind=lab');
+    await expect(page.locator('#index .index-card__title')).toHaveText(['Attention Atlas', 'Ledgerline', 'Typefield']);
+    await expect(page.locator('#index [data-type-filter="experiment"]')).toHaveAttribute('aria-pressed', 'false');
+
+    // Legacy category names map onto the V2.5 disciplines: tools → all, experiments → lab.
+    await gotoHome(page, '/?kind=project&category=tools');
+    await expect(page.locator('#index .index-card')).toHaveCount(4);
+    await expect(page.locator('#index .filter-chip[data-category="all"]')).toHaveAttribute('aria-pressed', 'true');
 
     await gotoHome(page, '/?kind=project&category=experiments');
     await expect(page.locator('#index .index-card')).toHaveCount(0);
     await expect(page.locator('#index .index-empty')).toBeVisible();
-    await expect(page.locator('#index .index-empty__text')).toContainText('No projects have been filed under EXPERIMENTS');
+    await expect(page.locator('#index .index-empty__text')).toContainText(
+      'No shipped works have been filed under LAB & INTERFACE',
+    );
   });
 });
 
@@ -226,6 +349,12 @@ test.describe('V2 operable plates', () => {
     await card.locator('[data-preview-control="weight"]').fill('500');
     await card.locator('[data-preview-control="tracking"]').fill('8');
     await expect(outputs).toHaveText(['140px', '500', '+0.08em']);
+    await expect(card.locator('[data-preview-control="weight"]')).toHaveValue('500');
+    // The stage transitions font-weight (a variable axis), so an immediate computed-style read can land
+    // on an in-between value such as 500.5. Wait for the transition to settle on the real 500.
+    await expect
+      .poll(async () => word.evaluate((node) => getComputedStyle(node).fontWeight))
+      .toBe('500');
     const after = await word.evaluate((node) => {
       const style = getComputedStyle(node);
       return { fontSize: parseFloat(style.fontSize), fontWeight: style.fontWeight, letterSpacing: parseFloat(style.letterSpacing) };
@@ -245,6 +374,9 @@ test.describe('V2 operable plates', () => {
     await reset.click();
     await expect(outputs).toHaveText(['112px', '900', '−0.05em']);
     await expect(card.locator('.art')).toHaveAttribute('data-mode', 'still');
+    await expect
+      .poll(async () => word.evaluate((node) => getComputedStyle(node).fontWeight))
+      .toBe('900');
     await expect(reset).toBeDisabled();
   });
 });
@@ -323,7 +455,7 @@ test.describe('V2 GitHub signals', () => {
       await expect(dialog.locator('[data-github-push]')).toHaveText('1 Oct 2026');
       await expect(dialog.locator('.detail__github-status')).toContainText('GitHub unavailable');
       await expect(dialog.locator('[data-github-panel] .detail__github-note')).toContainText(
-        'Verified against the public repository on 19 Dec 2026',
+        'Verified against the public repository on 20 Dec 2026',
       );
       await expect(dialog.locator('[data-external-demo]')).toHaveAttribute(
         'href',
@@ -336,6 +468,56 @@ test.describe('V2 GitHub signals', () => {
       expect(errors).toEqual([]);
     });
   }
+
+  test('Study Archive reads the parent repository signals and lab case files never mount a GitHub panel', async ({ page }) => {
+    test.setTimeout(60_000);
+    const calls: string[] = [];
+    await page.route('https://api.github.com/**', async (route) => {
+      calls.push(route.request().url());
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(GITHUB_STUB_DATA),
+      });
+    });
+    await gotoHome(page, '/?project=study-archive');
+    const study = page.getByRole('dialog', { name: 'Study Archive' });
+    await expect(study).toBeVisible();
+    await expect(study).toHaveAttribute('data-type', 'product');
+    const studyPanel = study.locator('[data-github-panel]');
+    await expect(studyPanel).toHaveAttribute('data-github-repo', 'Wat-sons/Wat-sons.github.io');
+    await expect(studyPanel).toHaveAttribute('data-github-source', 'live');
+    await expect(study.locator('[data-github-badge]')).toContainText('Live from GitHub');
+    await expect(study.locator('.detail__github-parent')).toContainText('parent repository');
+    await expect(studyPanel.locator('.detail__github-note')).toContainText('Read from the public GitHub REST API');
+    await expect(study.locator('.detail__links')).toContainText('Source in parent repository');
+    await expect(study.locator('[data-source-link]')).toHaveAttribute(
+      'href',
+      'https://github.com/Wat-sons/Wat-sons.github.io/tree/main/quiz',
+    );
+    expect(calls.length).toBeGreaterThan(0);
+    expect(calls.every((url) => url === 'https://api.github.com/repos/Wat-sons/Wat-sons.github.io')).toBe(true);
+
+    await page.keyboard.press('Escape');
+    await waitForDetailClosed(page);
+
+    // Lab studies claim no standalone repository: no panel, no GitHub request, source points into this repo.
+    const callsBeforeLab = calls.length;
+    await gotoHome(page, '/?project=attention-atlas');
+    const lab = page.getByRole('dialog', { name: 'Attention Atlas' });
+    await expect(lab).toBeVisible();
+    await expect(lab).toHaveAttribute('data-type', 'experiment');
+    await expect(lab.locator('[data-github-panel]')).toHaveCount(0);
+    await expect(lab.locator('.detail__links')).toContainText('View source in this register');
+    await expect(lab.locator('[data-source-link]')).toHaveAttribute(
+      'href',
+      'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/AttentionDemo.tsx',
+    );
+    await expect(lab.locator('.detail__github-note')).toContainText('No standalone repository is claimed');
+    await page.waitForTimeout(400);
+    expect(calls.length).toBe(callsBeforeLab);
+  });
 });
 
 test.describe('V2 reduced motion and touch equivalence', () => {

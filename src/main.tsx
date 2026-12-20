@@ -13,6 +13,9 @@ import './styles/overlays.css';
 import './styles/demos.css';
 import './styles/i18n.css';
 import './styles/v2.css';
+import './styles/food-radar-preview.css';
+import './styles/study-preview.css';
+import './styles/v25.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(

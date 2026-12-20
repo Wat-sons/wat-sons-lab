@@ -81,7 +81,7 @@ export function NotFoundPage() {
         </div>
       </main>
       <footer className="notfound__foot container">
-        <span className="mono">WAT—SONS / LAB · Vol. 01</span>
+            <span className="mono">WAT—SONS / LAB · Vol. 02</span>
         <span className="mono">{c.notFound.footError}</span>
       </footer>
     </div>

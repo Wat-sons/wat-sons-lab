@@ -120,6 +120,7 @@ export function Hero({ onExplore, onOpenPalette }: HeroProps) {
             <div className="hero__register-row hero__register-row--sub">
               <span className="mono">{c.hero.registerProjects}</span>
               <span className="mono">{c.hero.registerLabs}</span>
+              <span className="mono">{c.hero.registerArchive}</span>
             </div>
           </div>
         </div>

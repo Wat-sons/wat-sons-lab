@@ -108,7 +108,8 @@ test.describe('animation interruption and recovery', () => {
     await expect(page.locator('.palette-layer')).toHaveCount(1);
     await expect(page.locator('.palette-layer')).toHaveAttribute('data-state', 'open');
     await expect(page.locator('#palette-input')).toBeFocused();
-    await expect(page.locator('.palette__option')).toHaveCount(17);
+    // 8 registered files + 5 sections + 8 source entries + theme/language actions.
+    await expect(page.locator('.palette__option')).toHaveCount(23);
     await page.keyboard.press('Escape');
     await expect(page.locator('.palette')).toHaveCount(0);
   });

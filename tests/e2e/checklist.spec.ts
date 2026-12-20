@@ -98,7 +98,7 @@ test('interactive elements expose accurate hover, active, focus-visible and disa
   await expect(page.locator('.skip-link')).toBeFocused();
   expect(await page.locator('.skip-link').evaluate((node) => getComputedStyle(node).outlineStyle)).not.toBe('none');
 
-  const chip = page.locator('#index .filter-chip', { hasText: 'TOOLS' });
+  const chip = page.locator('#index .filter-chip', { hasText: 'LEARNING' });
   await chip.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   const base = await chip.evaluate((node) => {
@@ -124,7 +124,7 @@ test('interactive elements expose accurate hover, active, focus-visible and disa
   await page.mouse.up();
   await expect(chip).toHaveAttribute('aria-pressed', 'true');
   await expect(chip).toHaveClass(/is-active/);
-  await expect(page).toHaveURL(/category=tools/);
+  await expect(page).toHaveURL(/category=learning/);
 
   // Disabled state is native + visibly different on a real reset control.
   await page.goto('/demo/xcpc-vp-tracker', { waitUntil: 'networkidle' });
@@ -295,8 +295,17 @@ test('all internal links, section anchors and external GitHub destinations are r
     await page.evaluate(() => document.fonts.ready);
     await collect();
   }
-  // Case files contain the real demo/repo doors and the in-register source links.
-  for (const slug of ['flightly', 'xcpc-vp-tracker', 'attention-atlas', 'ledgerline', 'typefield']) {
+  // Every case file: the real demo/repo or in-register doors, including the archive and parent-repo entries.
+  for (const slug of [
+    'flighty',
+    'study-archive',
+    'xcpc-vp-tracker',
+    'food-price-radar',
+    'attention-atlas',
+    'ledgerline',
+    'typefield',
+    'data-driven-homepage',
+  ]) {
     await page.goto(`${base}/?project=${slug}`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.detail')).toBeVisible();
     await collect();
@@ -315,22 +324,32 @@ test('all internal links, section anchors and external GitHub destinations are r
     }),
   );
 
-  // External destinations: two real GitHub repositories, two real public builds,
-  // three in-register lab sources and the site's own repository. No search fallbacks.
-  expect(external.size).toBeGreaterThanOrEqual(8);
+  // External destinations: real repositories and public builds for the four shipped
+  // projects, the archive's previous home, three in-register lab sources, the site's
+  // own repository and the earlier traces. No search fallbacks.
+  expect(external.size).toBeGreaterThanOrEqual(17);
   for (const url of external) {
-    expect(url, url).toMatch(/^https:\/\/(?:github\.com\/Wat-sons\/|wat-sons\.github\.io\/)/);
+    expect(url, url).toMatch(/^https:\/\/(?:github\.com\/(?:Wat-sons|Yawn-Sean)\/|wat-sons\.github\.io\/)/);
     expect(url, url).not.toContain('github.com/search');
   }
   for (const expected of [
     'https://wat-sons.github.io/flightly/',
+    'https://wat-sons.github.io/quiz/',
     'https://wat-sons.github.io/XCPC-VP-Tracker/',
+    'https://wat-sons.github.io/deal-radar/',
+    'https://wat-sons.github.io/',
+    'https://wat-sons.github.io/Re01-one/',
     'https://github.com/Wat-sons/flightly',
+    'https://github.com/Wat-sons/Wat-sons.github.io/tree/main/quiz',
+    'https://github.com/Wat-sons/Wat-sons.github.io',
     'https://github.com/Wat-sons/XCPC-VP-Tracker',
+    'https://github.com/Wat-sons/deal-radar',
+    'https://github.com/Wat-sons/XCPC-Solutions',
     'https://github.com/Wat-sons/wat-sons-lab',
     'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/AttentionDemo.tsx',
     'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/LedgerDemo.tsx',
     'https://github.com/Wat-sons/wat-sons-lab/blob/main/src/routes/demos/TypefieldDemo.tsx',
+    'https://github.com/Yawn-Sean/Daily_CF_Problems',
   ]) {
     expect([...external], expected).toContain(expected);
   }
