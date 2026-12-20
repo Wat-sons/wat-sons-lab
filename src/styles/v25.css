@@ -2,6 +2,12 @@
    adds the four shipped plates, lab bench, index ledger fields, release log
    and verification surface. */
 
+.skip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 /* ── Type tags, statuses, verification ─────────────────────────────────── */
 
 .kind-tag--product,
@@ -550,7 +556,7 @@ html[data-locale='zh'] .index-card__verified {
 }
 
 .release-log__date {
-  opacity: 0.8;
+  color: var(--ink-2);
 }
 
 .release-log__current {
@@ -778,6 +784,13 @@ html[data-locale='zh'] .index-card__verified {
 
 .detail__links .btn--primary {
   min-height: 50px;
+}
+
+/* The orange Typefield stage needs stronger label contrast than the shared
+   default 66–70% ink mix. Keep the tiny labels readable (WCAG AA 4.5:1). */
+.art--type .art__mini-label,
+.art--type .art__slider output {
+  color: color-mix(in srgb, var(--art-ink) 92%, transparent);
 }
 
 /* Long English caption used to run past a 390px drawer; allow it to wrap. */
@@ -1029,6 +1042,56 @@ html[data-locale='zh'] .index-card__verified {
   .detail__facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Stack the XCPC readout beneath the matrix at phone widths so the eight
+     columns get the full art width (tiles grow from ~24px to ~37px wide). */
+  .art--xcpc .xcpc__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .art--xcpc .xcpc__readout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    align-self: auto;
+    justify-content: flex-start;
+    gap: 6px 12px;
+    padding: 8px 0 0;
+    border-top: 1px solid color-mix(in srgb, var(--art-ink) 16%, transparent);
+    border-left: 0;
+  }
+
+  .art--xcpc .xcpc__readout .art__label {
+    flex: 1 0 100%;
+  }
+
+  .art--xcpc .xcpc__readout .xcpc__fraction strong {
+    font-size: 30px;
+  }
+
+  .art--xcpc .xcpc__progress {
+    flex: 1 1 90px;
+    min-width: 70px;
+  }
+
+  .art--xcpc .xcpc__stats {
+    margin-top: 0;
+  }
+
+  .art--xcpc .xcpc__readout .art__reset {
+    margin-top: 0;
+    margin-left: auto;
+  }
+}
+
+/* XcpcPreview sets --cols responsively (4 on phones, 8 otherwise). */
+.xcpc__col-labels {
+  grid-template-columns: repeat(var(--cols, 8), 1fr);
+}
+
+.xcpc__matrix--interactive {
+  grid-template-columns: repeat(var(--cols, 8), minmax(0, 1fr));
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -1038,6 +1101,7 @@ html[data-locale='zh'] .index-card__verified {
 
   .work-card__link {
     min-height: 44px;
+    min-width: 44px;
   }
 
   .work-card__link--primary {
@@ -1053,6 +1117,15 @@ html[data-locale='zh'] .index-card__verified {
     min-height: 44px;
   }
 
+  .study-type {
+    min-width: 44px;
+  }
+
+  /* Keep the compact lab-preview chips easy to hit on touch screens. */
+  .art--interactive .art__chip {
+    min-width: 44px;
+  }
+
   .earlier-traces__list a {
     min-height: 44px;
   }
@@ -1063,6 +1136,27 @@ html[data-locale='zh'] .index-card__verified {
   .release-log__item,
   .archive-card {
     transition: none;
+  }
+}
+
+/* Fine-pointer desktop/tablet: keep compact controls at the WCAG 2.2 AA
+   24px minimum without changing the larger touch-target rules above. */
+@media (hover: hover) and (pointer: fine) {
+  .art__stepper {
+    width: 26px;
+    height: 26px;
+  }
+
+  .art__slider input[type='range'] {
+    height: 24px;
+  }
+
+  .xcpc__cell--interactive {
+    min-height: 24px;
+  }
+
+  .study-foot a {
+    min-height: 24px;
   }
 }
 

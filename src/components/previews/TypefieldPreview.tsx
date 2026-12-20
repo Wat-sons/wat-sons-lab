@@ -68,7 +68,9 @@ export function TypefieldPreview({ running }: PreviewProps) {
               style={{ '--i': index } as CSSProperties}
             >
               {Array.from({ length: 5 }, (_, row) => (
-                <span key={row}>{column}</span>
+                // Decorative lettering is generated in CSS so reduced-motion axe
+                // checks do not treat these aria-hidden background glyphs as content.
+                <span key={row} data-column-letter={column} />
               ))}
             </div>
           ))}

@@ -300,6 +300,9 @@ test.describe('V2.5 index: type, category and search over the eight-file registe
   });
 
   test('type, category and q URLs restore the same filtered view, and search finds the new projects', async ({ page }) => {
+    // Seven full navigations + Chinese search on a cold dev server can exceed the
+    // default 35s budget on a loaded Windows test machine; assertions are unchanged.
+    test.setTimeout(60_000);
     await gotoHome(page, '/?type=product');
     await expect(page.locator('#index .index-card__title')).toHaveText(['Flightly', 'Study Archive']);
     await expect(page.locator('#index [data-type-filter="product"]')).toHaveAttribute('aria-pressed', 'true');

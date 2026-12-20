@@ -156,7 +156,7 @@ const SEEDS: ProjectSeed[] = [
     category: 'monitoring',
     type: 'product',
     status: 'live',
-    statusDetail: 'Live public build · GitHub Pages',
+    statusDetail: 'Public app · GitHub Pages',
     statusNote:
       'A live app with periodic collection. The plate on this page is an interpretive simulation, not the stored fare data.',
     featured: true,
@@ -236,7 +236,7 @@ const SEEDS: ProjectSeed[] = [
     category: 'learning',
     type: 'product',
     status: 'live',
-    statusDetail: 'Live static PWA · GitHub Pages',
+    statusDetail: 'Static PWA · GitHub Pages',
     statusNote:
       'Live static app; progress and imports stay in each browser. No account, no server, no official exam claims.',
     featured: true,
@@ -316,7 +316,7 @@ const SEEDS: ProjectSeed[] = [
     category: 'learning',
     type: 'tool',
     status: 'live-snapshot',
-    statusDetail: 'Live snapshot · GitHub Pages',
+    statusDetail: 'Snapshot page · GitHub Pages',
     statusNote:
       'The page is live, but its data is a 2026-10-01 snapshot and is pending cleanup. It is not a live judge or CF sync.',
     featured: true,
@@ -397,7 +397,7 @@ const SEEDS: ProjectSeed[] = [
     category: 'monitoring',
     type: 'tool',
     status: 'live-snapshot',
-    statusDetail: 'Live snapshot report · GitHub Pages',
+    statusDetail: 'Static snapshot report · GitHub Pages',
     statusNote:
       'The live page is a static report snapshot, not a real-time watchdog. The plate on this page uses DEMO DATA.',
     featured: true,

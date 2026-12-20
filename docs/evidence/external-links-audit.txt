@@ -1,4 +1,4 @@
-External link audit — 2026-12-20T06:10:44.446Z
+External link audit — 2026-12-20T07:22:46.156Z
 Checked 17 URLs in real Google Chrome (Playwright, headless), following redirects.
 
 200	https://wat-sons.github.io/flightly/	FLIGHTLY — AERIAL 航线图集

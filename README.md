@@ -25,6 +25,7 @@
 ## 先读这些
 
 - [V2.5 项目架构升级（分类 / 结构 / 新展板 / 数据边界 / 修改清单 / 部署）](docs/V2.5-UPGRADE.md)
+- [V2.5 Final QA 报告（修复 / 未修复 / 项目与链接清单 / 交互 / 视觉矩阵 / 部署注意）](docs/V2.5-QA-REPORT.md)
 - [部署说明](docs/DEPLOYMENT.md) · [双语说明](docs/I18N.md) · [交互设计规范](docs/INTERACTION-SPEC.md)
 - 历史记录（V2 及更早，保留备查）：[V2-REFINEMENT](docs/V2-REFINEMENT.md) · [QA-REPORT](docs/QA-REPORT.md) · [INTERACTION-AUDIT](docs/INTERACTION-AUDIT.md)
 
@@ -39,7 +40,7 @@ npm run typecheck      # TypeScript 严格检查（应用 + 测试）
 npm test               # Vitest：9 files / 61 tests
 npm run build          # tsc + Vite 生产构建
 npm run preview        # 预览生产构建（4321）
-npm run test:e2e       # Playwright：115 tests（端到端 / a11y / 移动端 / 双语 / V2.5 专项）
+npm run test:e2e       # Playwright：117 tests（端到端 / a11y / 移动端 / 双语 / V2.5 专项）
 ```
 
 线上由 GitHub Pages 托管在 `/wat-sons-lab/` 子路径；`main` 推送后自动部署。GitHub Pages 不支持服务端 rewrite，`/demo/:slug` 等深链刷新由 `404.html` 回退加载同一 SPA（HTTP 404 但页面正确渲染）；`/?project=slug` 为 HTTP 200。`public/_redirects` 与 `vercel.json` 仍保留，供支持 rewrite 的平台使用。

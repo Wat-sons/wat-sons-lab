@@ -1162,6 +1162,10 @@
   -webkit-text-stroke: 1px var(--art-ink);
 }
 
+.type__column span::before {
+  content: attr(data-column-letter);
+}
+
 .type__word {
   position: relative;
   z-index: 2;

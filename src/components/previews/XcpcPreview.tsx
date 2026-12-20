@@ -1,5 +1,6 @@
 import { useId, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { usePersistentState } from '../../hooks/usePersistentState';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { usePreviewCopy } from '../../i18n/previewCopy';
 import { ResetIcon } from '../Icons';
 
@@ -46,6 +47,9 @@ export function XcpcPreview({ running }: PreviewProps) {
     sanitizeSolved,
   );
   const [activeIndex, setActiveIndex] = useState(0);
+  const compact = useMediaQuery('(max-width: 640px)');
+  const cols = compact ? 4 : COLS;
+  const colLabels = COL_LABELS.slice(0, cols);
   const solvedSet = new Set(solved);
   const solvedCount = solved.length;
   const isInitial =
@@ -61,8 +65,8 @@ export function XcpcPreview({ running }: PreviewProps) {
     let next = activeIndex;
     if (event.key === 'ArrowRight') next = (activeIndex + 1) % TOTAL;
     else if (event.key === 'ArrowLeft') next = (activeIndex - 1 + TOTAL) % TOTAL;
-    else if (event.key === 'ArrowDown') next = (activeIndex + COLS) % TOTAL;
-    else if (event.key === 'ArrowUp') next = (activeIndex - COLS + TOTAL) % TOTAL;
+    else if (event.key === 'ArrowDown') next = (activeIndex + cols) % TOTAL;
+    else if (event.key === 'ArrowUp') next = (activeIndex - cols + TOTAL) % TOTAL;
     else if (event.key === 'Home') next = 0;
     else if (event.key === 'End') next = TOTAL - 1;
     else return;
@@ -86,14 +90,18 @@ export function XcpcPreview({ running }: PreviewProps) {
 
       <div className="xcpc__body">
         <div className="xcpc__matrix-wrap">
-          <div className="xcpc__col-labels" aria-hidden="true">
-            {COL_LABELS.map((label) => (
+          <div
+            className="xcpc__col-labels"
+            aria-hidden="true"
+            style={{ '--cols': cols } as CSSProperties}
+          >
+            {colLabels.map((label) => (
               <span key={label}>{label}</span>
             ))}
           </div>
           <div
             className="xcpc__matrix xcpc__matrix--interactive"
-            style={{ '--cols': COLS } as CSSProperties}
+            style={{ '--cols': cols } as CSSProperties}
             role="group"
             aria-label={c.xcpc.gridAria}
             onKeyDown={onGridKeyDown}
