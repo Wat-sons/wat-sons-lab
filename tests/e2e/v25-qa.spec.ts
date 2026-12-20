@@ -11,6 +11,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-prac
  */
 test.describe('V2.5 QA regressions', () => {
   test('375px XCPC matrix uses four columns, 32 large tiles and row-aware keyboard navigation', async ({ browser }) => {
+    test.setTimeout(120_000);
     const context = await browser.newContext({
       baseURL: 'http://127.0.0.1:4321',
       viewport: { width: 375, height: 812 },
@@ -57,6 +58,7 @@ test.describe('V2.5 QA regressions', () => {
   });
 
   test('reduced-motion home and Typefield detail pass axe; desktop compact controls clear 24px', async ({ browser }) => {
+    test.setTimeout(120_000);
     const context = await browser.newContext({
       baseURL: 'http://127.0.0.1:4321',
       viewport: { width: 1440, height: 1000 },

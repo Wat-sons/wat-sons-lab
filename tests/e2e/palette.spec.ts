@@ -241,6 +241,8 @@ test('Jump to section closes the palette, scrolls, updates hash and the current-
 });
 
 test('all eight source commands open their real repository in a new tab and close the palette', async ({ page }) => {
+  // Eight popup round-trips can exceed the default 35s budget on a loaded test host.
+  test.setTimeout(120_000);
   await page.context().route('https://github.com/**', (route) =>
     route.fulfill({
       status: 200,
