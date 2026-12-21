@@ -129,6 +129,15 @@ npm run capture:previews -- --list                    # 只打印选中的项目
 - `.detail__live-note`、`notes` interface 段落等旧“interpretive preview / plate”文案已更新为真实截图 + 实验展板两套规则；Flightly facts 随最终截图快照更新为 **5 航线 / 155 观测 / TYN→FOC 97（22:01 CST）**。
 - 拼写注意：canonical 项目 id / `?project=` / `data-project` = `flightly`（8 字母）；素材目录 / 仓库 / 旧 demo 路由 = `flighty`（7 字母，旧 `/demo/flighty` 重定向到 `/demo/flightly`）。
 
+### 7.2 线上复核（commit `5e82166`，Actions run `50733236968` success）
+
+- 线上资源：`index-CK_dyiXR.js` / `index-D22tHaxz.css`（`/wat-sons-lab/assets/`）。
+- 首页：4 张正式封面 `data-preview-kind="real-capture"`，真实图片 `naturalWidth×naturalHeight = 1440×1000`，`REAL CAPTURE` 标签，无旧 `.art` / `.preview-toggle`；3 张实验卡仍为 `data-preview-kind="lab-interactive"` 且 `.art` + `.preview-toggle` 存在。
+- 桌面：Flightly 切换到 analytics 成功（`/wat-sons-lab/previews/flighty/analytics.webp`）；详情画廊 4 缩略图、`data-detail-figure="real-capture"`、无 `[data-detail-study-link]`；facts 显示 **5 / 155 / 97**；lightbox 打开 → ArrowRight 到 `CAPTURE 02 / 04 · ROUTE STUDIO` → ESC 只关 lightbox、详情保留、焦点回到 `[data-gallery-open]`。
+- 其余画廊：Study 5 / XCPC 5 / Deal 6 张缩略图；首图均为对应 `/previews/<dir>/desktop.webp` 且加载成功；无旧页内研究链接。
+- 390px 移动：4 张正式封面均为 `is-compact`，加载 `/previews/<dir>/mobile.webp`（原图 390×844，实际显示 352×762），无页面横向溢出；打开 Study 练习截图 lightbox 正常（`截图 02 / 05 · 练习`）。
+- **20 / 20** 个线上截图资源 HTTP 200 + `content-type: image/webp` + 非平凡字节；线上 HTML 引用新 JS/CSS。
+
 ## 8. 视觉证据（开发服务器 1440×1000 / 375×812，reduced motion）
 
 - [01 · Selected Works 真实封面与桌面 capture 切换](./evidence/real-previews/01-home-selected-works.png)
