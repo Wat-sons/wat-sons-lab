@@ -155,7 +155,8 @@ test.describe('中文界面（zh-CN 浏览器）', () => {
     await expect(page.locator('.detail__meta')).toContainText('领域');
     await expect(page.locator('.detail__links')).toContainText('打开真实演示');
     await expect(page.locator('.detail__links')).toContainText('GitHub 仓库');
-    await expect(page.locator('.detail__links')).toContainText('先试页内研究');
+    await expect(page.locator('.detail__links')).not.toContainText('先试页内研究');
+    await expect(dialog.locator('[data-project-gallery]')).toBeVisible();
     await expect(page.locator('.detail__links [data-source-link]')).toHaveAttribute(
       'href',
       'https://github.com/Wat-sons/flightly',
@@ -295,10 +296,10 @@ test.describe('中文界面（zh-CN 浏览器）', () => {
       '05工作手记',
     ]);
     await expect(page.locator('.notes__meta-title')).toHaveText(['版本记录', '早期痕迹']);
-    await expect(page.locator('.release-log__version')).toHaveText(['V2.5', 'V2.1', 'V2.0']);
-    await expect(page.locator('.release-log__item.is-current')).toContainText('项目架构升级');
+    await expect(page.locator('.release-log__version')).toHaveText(['V2.6', 'V2.5', 'V2.1', 'V2.0']);
+    await expect(page.locator('.release-log__item.is-current')).toContainText('真实项目截图');
     await expect(page.locator('.release-log__item.is-current')).toContainText(
-      '四件已上线作品、三项实验室实验、一份档案',
+      '线上 Flightly',
     );
     await expect(page.locator('.earlier-traces__label')).toHaveText([
       'Data-Driven Homepage',

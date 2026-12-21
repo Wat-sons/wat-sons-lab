@@ -10,6 +10,7 @@ import { useMediaQuery } from '../hooks/useMediaQuery';
 import { usePageActivity } from '../hooks/usePageActivity';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { ArrowUpRight, ExternalIcon, PauseIcon, PlayIcon } from './Icons';
+import { RealProjectPreview } from './previews/RealProjectPreview';
 import { ProjectArt } from './previews/ProjectArt';
 
 export type WorkCardVariant = 'lead' | 'reverse' | 'split' | 'band' | 'experiment';
@@ -37,12 +38,14 @@ export function ProjectCard({ project, href, onOpen, variant = 'split' }: Projec
   const category = getCategoryById(project.category, locale);
   const isExperiment = project.type === 'experiment';
   const isArchive = project.type === 'archive';
+  const isFormal = project.type === 'product' || project.type === 'tool';
 
   useEffect(() => {
     if (!inView && !hovered && !focused) setManual(null);
   }, [inView, hovered, focused]);
 
   const running =
+    !isFormal &&
     pageActive &&
     !reduced &&
     inView &&
@@ -85,6 +88,7 @@ export function ProjectCard({ project, href, onOpen, variant = 'split' }: Projec
       data-project={project.id}
       data-type={project.type}
       data-variant={variant}
+      data-preview-kind={project.previewKind}
       data-cursor="project"
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
@@ -187,33 +191,39 @@ export function ProjectCard({ project, href, onOpen, variant = 'split' }: Projec
       </div>
 
       <div className="work-card__visual">
-        <div className="work-card__art" role="group" aria-label={project.previewLabel}>
-          <ProjectArt slug={project.id} running={running} />
-        </div>
-        <div className="work-card__visual-bar">
-          <span className="work-card__plate-label mono">
-            <i aria-hidden="true" />
-            {c.card.interactivePlate}
-          </span>
-          <button
-            type="button"
-            className="preview-toggle"
-            onClick={onTogglePreview}
-            disabled={reduced}
-            aria-label={
-              reduced
-                ? c.card.reducedAria(project.name)
-                : running
-                  ? c.card.pauseAria(project.name)
-                  : c.card.playAria(project.name)
-            }
-            data-cursor="link"
-          >
-            {running ? <PauseIcon size={11} /> : <PlayIcon size={11} />}
-            <span>{toggleLabel}</span>
-          </button>
-        </div>
-        <p className="sr-only">{project.artAlt}</p>
+        {isFormal ? (
+          <RealProjectPreview project={project} href={href} onOpenClick={onOpenClick} />
+        ) : (
+          <>
+            <div className="work-card__art" role="group" aria-label={project.previewLabel}>
+              <ProjectArt slug={project.id} running={running} />
+            </div>
+            <div className="work-card__visual-bar">
+              <span className="work-card__plate-label mono">
+                <i aria-hidden="true" />
+                {c.card.labInteractivePlate}
+              </span>
+              <button
+                type="button"
+                className="preview-toggle"
+                onClick={onTogglePreview}
+                disabled={reduced}
+                aria-label={
+                  reduced
+                    ? c.card.reducedAria(project.name)
+                    : running
+                      ? c.card.pauseAria(project.name)
+                      : c.card.playAria(project.name)
+                }
+                data-cursor="link"
+              >
+                {running ? <PauseIcon size={11} /> : <PlayIcon size={11} />}
+                <span>{toggleLabel}</span>
+              </button>
+            </div>
+            <p className="sr-only">{project.artAlt}</p>
+          </>
+        )}
       </div>
     </article>
   );

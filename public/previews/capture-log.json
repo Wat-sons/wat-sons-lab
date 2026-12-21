@@ -1,0 +1,1125 @@
+{
+  "schemaVersion": 1,
+  "runs": [
+    {
+      "runAt": "2026-12-20T13:24:38.484Z",
+      "requested": [
+        "flightly",
+        "study-archive",
+        "xcpc-vp-tracker",
+        "food-price-radar"
+      ],
+      "results": [
+        {
+          "projectId": "flighty",
+          "name": "Flightly",
+          "status": "failed",
+          "capturedAt": "2026-12-20T13:24:38.484Z",
+          "sourceVersion": null,
+          "durationMs": 1285,
+          "retainedPrevious": true,
+          "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"undefined#/overview\", waiting until \"domcontentloaded\"\u001b[22m\n",
+          "captures": []
+        },
+        {
+          "projectId": "study-archive",
+          "name": "Study Archive",
+          "status": "captured",
+          "capturedAt": "2026-12-20T13:24:38.484Z",
+          "sourceVersion": "main@c082860987",
+          "durationMs": 25649,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/study-archive/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 81266
+            },
+            {
+              "id": "practice",
+              "role": "detail",
+              "imagePath": "previews/study-archive/practice.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 71502
+            },
+            {
+              "id": "exam",
+              "role": "detail",
+              "imagePath": "previews/study-archive/exam.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 59808
+            },
+            {
+              "id": "wrongbook",
+              "role": "detail",
+              "imagePath": "previews/study-archive/wrongbook.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 50124
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/study-archive/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 33906
+            }
+          ]
+        },
+        {
+          "projectId": "xcpc-vp-tracker",
+          "name": "XCPC-VP-Tracker",
+          "status": "failed",
+          "capturedAt": "2026-12-20T13:24:38.484Z",
+          "sourceVersion": "main@4179e388d7",
+          "durationMs": 7388,
+          "retainedPrevious": true,
+          "error": "XCPC-VP-Tracker hero did not render",
+          "captures": []
+        },
+        {
+          "projectId": "food-price-radar",
+          "name": "Deal Radar",
+          "status": "failed",
+          "capturedAt": "2026-12-20T13:24:38.484Z",
+          "sourceVersion": "gh-pages@23c19b10d6",
+          "durationMs": 9773,
+          "retainedPrevious": true,
+          "error": "Deal Radar hero did not render",
+          "captures": []
+        }
+      ]
+    },
+    {
+      "runAt": "2026-12-20T13:27:11.768Z",
+      "requested": [
+        "flightly",
+        "study-archive",
+        "xcpc-vp-tracker",
+        "food-price-radar"
+      ],
+      "results": [
+        {
+          "projectId": "flightly",
+          "name": "Flightly",
+          "status": "captured",
+          "capturedAt": "2026-12-20T13:27:11.768Z",
+          "sourceVersion": null,
+          "durationMs": 30423,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/flighty/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 40690
+            },
+            {
+              "id": "routes",
+              "role": "detail",
+              "imagePath": "previews/flighty/routes.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/routes",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 65364
+            },
+            {
+              "id": "analytics",
+              "role": "detail",
+              "imagePath": "previews/flighty/analytics.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/analytics",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 40218
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/flighty/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 20426
+            }
+          ]
+        },
+        {
+          "projectId": "study-archive",
+          "name": "Study Archive",
+          "status": "captured",
+          "capturedAt": "2026-12-20T13:27:11.768Z",
+          "sourceVersion": "main@c082860987",
+          "durationMs": 26269,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/study-archive/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 81266
+            },
+            {
+              "id": "practice",
+              "role": "detail",
+              "imagePath": "previews/study-archive/practice.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 71502
+            },
+            {
+              "id": "exam",
+              "role": "detail",
+              "imagePath": "previews/study-archive/exam.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 59808
+            },
+            {
+              "id": "wrongbook",
+              "role": "detail",
+              "imagePath": "previews/study-archive/wrongbook.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 50124
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/study-archive/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 33906
+            }
+          ]
+        },
+        {
+          "projectId": "xcpc-vp-tracker",
+          "name": "XCPC-VP-Tracker",
+          "status": "captured",
+          "capturedAt": "2026-12-20T13:27:11.768Z",
+          "sourceVersion": "main@4179e388d7",
+          "durationMs": 37957,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/xcpc-vp-tracker/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 90206
+            },
+            {
+              "id": "dashboard",
+              "role": "detail",
+              "imagePath": "previews/xcpc-vp-tracker/dashboard.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 91524
+            },
+            {
+              "id": "archive",
+              "role": "detail",
+              "imagePath": "previews/xcpc-vp-tracker/archive.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/#archive",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 85278
+            },
+            {
+              "id": "matrix",
+              "role": "detail",
+              "imagePath": "previews/xcpc-vp-tracker/matrix.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 91806
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/xcpc-vp-tracker/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 36982
+            }
+          ]
+        },
+        {
+          "projectId": "food-price-radar",
+          "name": "Deal Radar",
+          "status": "captured",
+          "capturedAt": "2026-12-20T13:27:11.768Z",
+          "sourceVersion": "gh-pages@23c19b10d6",
+          "durationMs": 47710,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/deal-radar/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 143928
+            },
+            {
+              "id": "deals",
+              "role": "detail",
+              "imagePath": "previews/deal-radar/deals.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/#deals",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 98948
+            },
+            {
+              "id": "brands",
+              "role": "detail",
+              "imagePath": "previews/deal-radar/brands.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/#brands",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 111424
+            },
+            {
+              "id": "archive",
+              "role": "detail",
+              "imagePath": "previews/deal-radar/archive.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/#archive",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 80158
+            },
+            {
+              "id": "rules",
+              "role": "detail",
+              "imagePath": "previews/deal-radar/rules.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/#rules",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 59908
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/deal-radar/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 53780
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runAt": "2026-12-20T13:29:54.424Z",
+      "requested": [
+        "flightly",
+        "study-archive",
+        "xcpc-vp-tracker",
+        "food-price-radar"
+      ],
+      "results": [
+        {
+          "projectId": "flightly",
+          "name": "Flightly",
+          "status": "captured",
+          "capturedAt": "2026-12-20T13:29:54.424Z",
+          "sourceVersion": null,
+          "durationMs": 27554,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/flighty/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 40690
+            },
+            {
+              "id": "routes",
+              "role": "detail",
+              "imagePath": "previews/flighty/routes.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/routes",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 65364
+            },
+            {
+              "id": "analytics",
+              "role": "detail",
+              "imagePath": "previews/flighty/analytics.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/analytics",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 40218
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/flighty/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 20426
+            }
+          ]
+        },
+        {
+          "projectId": "study-archive",
+          "name": "Study Archive",
+          "status": "captured",
+          "capturedAt": "2026-12-20T13:29:54.424Z",
+          "sourceVersion": "main@c082860987",
+          "durationMs": 26463,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/study-archive/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 81266
+            },
+            {
+              "id": "practice",
+              "role": "detail",
+              "imagePath": "previews/study-archive/practice.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 71502
+            },
+            {
+              "id": "exam",
+              "role": "detail",
+              "imagePath": "previews/study-archive/exam.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 59808
+            },
+            {
+              "id": "wrongbook",
+              "role": "detail",
+              "imagePath": "previews/study-archive/wrongbook.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 50124
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/study-archive/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 33906
+            }
+          ]
+        },
+        {
+          "projectId": "xcpc-vp-tracker",
+          "name": "XCPC-VP-Tracker",
+          "status": "captured",
+          "capturedAt": "2026-12-20T13:29:54.424Z",
+          "sourceVersion": "main@4179e388d7",
+          "durationMs": 37960,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/xcpc-vp-tracker/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 90068
+            },
+            {
+              "id": "dashboard",
+              "role": "detail",
+              "imagePath": "previews/xcpc-vp-tracker/dashboard.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 91418
+            },
+            {
+              "id": "archive",
+              "role": "detail",
+              "imagePath": "previews/xcpc-vp-tracker/archive.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/#archive",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 85278
+            },
+            {
+              "id": "matrix",
+              "role": "detail",
+              "imagePath": "previews/xcpc-vp-tracker/matrix.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 91806
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/xcpc-vp-tracker/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 37116
+            }
+          ]
+        },
+        {
+          "projectId": "food-price-radar",
+          "name": "Deal Radar",
+          "status": "captured",
+          "capturedAt": "2026-12-20T13:29:54.424Z",
+          "sourceVersion": "gh-pages@23c19b10d6",
+          "durationMs": 48262,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/deal-radar/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 143928
+            },
+            {
+              "id": "deals",
+              "role": "detail",
+              "imagePath": "previews/deal-radar/deals.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/#deals",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 98948
+            },
+            {
+              "id": "brands",
+              "role": "detail",
+              "imagePath": "previews/deal-radar/brands.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/#brands",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 112468
+            },
+            {
+              "id": "archive",
+              "role": "detail",
+              "imagePath": "previews/deal-radar/archive.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/#archive",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 87170
+            },
+            {
+              "id": "rules",
+              "role": "detail",
+              "imagePath": "previews/deal-radar/rules.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/#rules",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 69778
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/deal-radar/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 53780
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runAt": "2026-12-20T13:35:46.324Z",
+      "requested": [
+        "flightly"
+      ],
+      "results": [
+        {
+          "projectId": "flightly",
+          "name": "Flightly",
+          "status": "captured",
+          "capturedAt": "2026-12-20T13:35:46.324Z",
+          "sourceVersion": null,
+          "durationMs": 28411,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/flighty/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 40690
+            },
+            {
+              "id": "routes",
+              "role": "detail",
+              "imagePath": "previews/flighty/routes.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/routes",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 65364
+            },
+            {
+              "id": "analytics",
+              "role": "detail",
+              "imagePath": "previews/flighty/analytics.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/analytics",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 40218
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/flighty/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 20426
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runAt": "2026-12-20T13:36:54.296Z",
+      "requested": [
+        "flightly"
+      ],
+      "results": [
+        {
+          "projectId": "flightly",
+          "name": "Flightly",
+          "status": "captured",
+          "capturedAt": "2026-12-20T13:36:54.296Z",
+          "sourceVersion": "main@5a09ca01a7",
+          "durationMs": 30303,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/flighty/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 40690
+            },
+            {
+              "id": "routes",
+              "role": "detail",
+              "imagePath": "previews/flighty/routes.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/routes",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 65364
+            },
+            {
+              "id": "analytics",
+              "role": "detail",
+              "imagePath": "previews/flighty/analytics.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/analytics",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 40218
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/flighty/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 20426
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runAt": "2026-12-20T14:54:19.750Z",
+      "requested": [
+        "flightly",
+        "study-archive",
+        "xcpc-vp-tracker",
+        "food-price-radar"
+      ],
+      "results": [
+        {
+          "projectId": "flightly",
+          "name": "Flightly",
+          "status": "captured",
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@ce16ea834d",
+          "durationMs": 22787,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/flighty/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 40508
+            },
+            {
+              "id": "routes",
+              "role": "detail",
+              "imagePath": "previews/flighty/routes.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/routes",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 65656
+            },
+            {
+              "id": "analytics",
+              "role": "detail",
+              "imagePath": "previews/flighty/analytics.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/analytics",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 40364
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/flighty/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 20364
+            }
+          ]
+        },
+        {
+          "projectId": "study-archive",
+          "name": "Study Archive",
+          "status": "captured",
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@c082860987",
+          "durationMs": 22230,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/study-archive/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 81266
+            },
+            {
+              "id": "practice",
+              "role": "detail",
+              "imagePath": "previews/study-archive/practice.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 71502
+            },
+            {
+              "id": "exam",
+              "role": "detail",
+              "imagePath": "previews/study-archive/exam.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 59808
+            },
+            {
+              "id": "wrongbook",
+              "role": "detail",
+              "imagePath": "previews/study-archive/wrongbook.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 50124
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/study-archive/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/quiz/",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 33906
+            }
+          ]
+        },
+        {
+          "projectId": "xcpc-vp-tracker",
+          "name": "XCPC-VP-Tracker",
+          "status": "captured",
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@4179e388d7",
+          "durationMs": 39708,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/xcpc-vp-tracker/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 90008
+            },
+            {
+              "id": "dashboard",
+              "role": "detail",
+              "imagePath": "previews/xcpc-vp-tracker/dashboard.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 91524
+            },
+            {
+              "id": "archive",
+              "role": "detail",
+              "imagePath": "previews/xcpc-vp-tracker/archive.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/#archive",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 85278
+            },
+            {
+              "id": "matrix",
+              "role": "detail",
+              "imagePath": "previews/xcpc-vp-tracker/matrix.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 91806
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/xcpc-vp-tracker/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 37116
+            }
+          ]
+        },
+        {
+          "projectId": "food-price-radar",
+          "name": "Deal Radar",
+          "status": "captured",
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "gh-pages@23c19b10d6",
+          "durationMs": 50886,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/deal-radar/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 143928
+            },
+            {
+              "id": "deals",
+              "role": "detail",
+              "imagePath": "previews/deal-radar/deals.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/#deals",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 98948
+            },
+            {
+              "id": "brands",
+              "role": "detail",
+              "imagePath": "previews/deal-radar/brands.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/#brands",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 111416
+            },
+            {
+              "id": "archive",
+              "role": "detail",
+              "imagePath": "previews/deal-radar/archive.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/#archive",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 92584
+            },
+            {
+              "id": "rules",
+              "role": "detail",
+              "imagePath": "previews/deal-radar/rules.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/#rules",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 57650
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/deal-radar/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/deal-radar/",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 53780
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "lastRunAt": "2026-12-20T14:54:19.750Z"
+}

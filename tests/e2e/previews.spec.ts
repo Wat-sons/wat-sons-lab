@@ -1,12 +1,38 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import { gotoHome } from './helpers';
 
-const PREVIEWS = [
-  { slug: 'flightly', selector: '.flighty__price-line', animation: 'flighty-draw' },
-  { slug: 'xcpc-vp-tracker', selector: '.xcpc__cell', animation: 'xcpc-cell' },
+/**
+ * The home page now has two very different preview surfaces:
+ *  - three lab plates (#experiments .lab-bench) that stay interactive, animated and operable;
+ *  - four shipped covers (#work .work-card) that are static, real screenshots captured from
+ *    the live deployment, with a switcher for the other captured screens.
+ */
+const LAB_PLATES = [
   { slug: 'attention-atlas', selector: '.attn__wire', animation: 'art-dash-flow' },
   { slug: 'ledgerline', selector: '.ledger__bar', animation: 'ledger-bar' },
   { slug: 'typefield', selector: '.type__word span', animation: 'type-letter' },
+] as const;
+
+const REAL_CAPTURES = [
+  { slug: 'flightly', count: 4, desktop: '/previews/flighty/desktop.webp', mobile: '/previews/flighty/mobile.webp' },
+  {
+    slug: 'study-archive',
+    count: 5,
+    desktop: '/previews/study-archive/desktop.webp',
+    mobile: '/previews/study-archive/mobile.webp',
+  },
+  {
+    slug: 'xcpc-vp-tracker',
+    count: 5,
+    desktop: '/previews/xcpc-vp-tracker/desktop.webp',
+    mobile: '/previews/xcpc-vp-tracker/mobile.webp',
+  },
+  {
+    slug: 'food-price-radar',
+    count: 6,
+    desktop: '/previews/deal-radar/desktop.webp',
+    mobile: '/previews/deal-radar/mobile.webp',
+  },
 ] as const;
 
 async function bringCardIntoView(page: Page, slug: string) {
@@ -16,13 +42,26 @@ async function bringCardIntoView(page: Page, slug: string) {
   return card;
 }
 
+/** A real screenshot is genuinely loaded, not just an <img> stub with an empty box. */
+async function expectLoadedImage(image: Locator) {
+  await expect
+    .poll(() =>
+      image.evaluate((node) => {
+        const img = node as HTMLImageElement;
+        return img.complete && img.naturalWidth > 0 && img.naturalHeight > 0;
+      }),
+    )
+    .toBe(true);
+}
+
 test.beforeEach(async ({ page }) => {
   await gotoHome(page);
 });
 
-test('every project plate wakes on hover with its own animation and stops on leave', async ({ page }) => {
-  for (const preview of PREVIEWS) {
+test('every lab plate wakes on hover with its own animation and stops on leave', async ({ page }) => {
+  for (const preview of LAB_PLATES) {
     const card = await bringCardIntoView(page, preview.slug);
+    await expect(card).toHaveAttribute('data-preview-kind', 'lab-interactive');
     await expect(card).toHaveAttribute('data-running', 'false');
     const toggle = card.locator('.preview-toggle');
     await expect(toggle).toHaveAttribute('aria-label', /Play preview/);
@@ -39,36 +78,43 @@ test('every project plate wakes on hover with its own animation and stops on lea
 });
 
 test('focus wakes a plate, the toggle pins play/pause, and leaving the viewport stops it', async ({ page }) => {
-  const flighty = await bringCardIntoView(page, 'flightly');
-  await flighty.locator('.work-card__title a').focus();
-  await expect(flighty).toHaveAttribute('data-running', 'true');
+  const plate = await bringCardIntoView(page, 'attention-atlas');
+  await plate.locator('.work-card__title a').focus();
+  await expect(plate).toHaveAttribute('data-running', 'true');
 
-  const toggle = flighty.locator('.preview-toggle');
+  const toggle = plate.locator('.preview-toggle');
   await toggle.focus();
   await page.keyboard.press('Space');
-  await expect(flighty).toHaveAttribute('data-running', 'false');
+  await expect(plate).toHaveAttribute('data-running', 'false');
   await expect(toggle).toContainText('Play preview');
   await page.keyboard.press('Space');
-  await expect(flighty).toHaveAttribute('data-running', 'true');
+  await expect(plate).toHaveAttribute('data-running', 'true');
   await expect(toggle).toContainText('Pause preview');
+  await expect(plate.locator('.attn__wire').first()).toHaveCSS('animation-name', /art-dash-flow/);
 
   // Blur inside the viewport; a manually pinned plate keeps playing.
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-  await expect(flighty).toHaveAttribute('data-running', 'true');
+  await expect(plate).toHaveAttribute('data-running', 'true');
 
   // Scrolling it offscreen resets playback and the manual pin.
   await page.locator('#index').scrollIntoViewIfNeeded();
-  await expect(flighty).toHaveAttribute('data-running', 'false');
+  await expect(plate).toHaveAttribute('data-running', 'false');
   await expect(toggle).toHaveAttribute('aria-label', /Play preview/);
 });
 
-test('all five plates carry a visible Preview / Demo data label and alt text', async ({ page }) => {
-  for (const preview of PREVIEWS) {
+test('all three lab plates carry a visible Lab interactive demo label and alt text', async ({ page }) => {
+  for (const preview of LAB_PLATES) {
     const card = await bringCardIntoView(page, preview.slug);
+    await expect(card).toHaveAttribute('data-preview-kind', 'lab-interactive');
+    await expect(card.locator('.work-card__plate-label')).toBeVisible();
+    await expect(card.locator('.work-card__plate-label')).toContainText('Lab interactive demo');
     const dataLabel = card.locator('.art__data');
     await expect(dataLabel).toBeVisible();
     await expect(dataLabel).toContainText(/Demo data|no uploads|Placeholder|Illustrative/i);
     await expect(card.locator('.sr-only')).toContainText(/Demo|Illustrat|Rule|Interpretive|Placeholder/i);
+    await expect(card.locator('.art')).toHaveCount(1);
+    await expect(card.locator('.preview-toggle')).toBeVisible();
+    await expect(card.locator('.real-preview')).toHaveCount(0);
     const art = card.locator('.art');
     const box = await art.boundingBox();
     expect(box?.height).toBeGreaterThan(250);
@@ -77,13 +123,133 @@ test('all five plates carry a visible Preview / Demo data label and alt text', a
   }
 });
 
+test('the four shipped covers are real captures: static screenshots, REAL CAPTURE labels and no fake controls', async ({
+  page,
+}) => {
+  await expect(page.locator('#work .work-card')).toHaveCount(4);
+  await expect(page.locator('#experiments .lab-bench .work-card')).toHaveCount(3);
+
+  for (const capture of REAL_CAPTURES) {
+    const card = await bringCardIntoView(page, capture.slug);
+    await expect(card).toHaveAttribute('data-preview-kind', 'real-capture');
+
+    const preview = card.locator('.real-preview[data-preview="real-capture"]');
+    await expect(preview).toBeVisible();
+    await expect(preview).toHaveAttribute('data-preview-state', 'ready');
+    await expect(preview).toHaveAttribute('data-capture', 'desktop');
+    await expect(preview).toHaveAttribute('data-capture-count', String(capture.count));
+    await expect(card.locator('.real-preview__tag')).toHaveText('REAL CAPTURE');
+    await expect(card.locator('.real-preview__meta')).toContainText(/CAPTURED \d{2}\.\d{2}\.\d{4} · REAL CAPTURE/);
+    await expect(card.locator('.real-preview__corner')).toHaveText(`CAPTURE 01 / 0${capture.count}`);
+
+    // The cover opens the case file and is the only control that opens it.
+    const coverLink = card.locator('.real-preview__link[data-preview-open]');
+    await expect(coverLink).toBeVisible();
+    await expect(coverLink).toHaveAttribute('href', `?project=${capture.slug}`);
+
+    // A real <img>, loaded from the captured screenshot files.
+    const image = coverLink.locator('img');
+    await expect(image).toHaveAttribute('src', capture.desktop);
+    await expectLoadedImage(image);
+    await expect(image).toHaveAttribute('alt', /\S/);
+    await expect(card.locator('.real-preview__desc')).not.toBeEmpty();
+
+    // The switcher lists the desktop captures; mobile is reserved for the compact cover.
+    const switches = card.locator('.real-preview__switcher [data-capture-switch]');
+    await expect(switches).toHaveCount(capture.count - 1);
+    await expect(card.locator('[data-capture-switch="desktop"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(card.locator('[data-capture-switch="desktop"]')).toContainText('Overview');
+
+    // No generated plate, no play/pause toggle and none of the deleted mock controls.
+    await expect(
+      card.locator(
+        '.art, .preview-toggle, [data-route-id], [data-tile], [data-preview-reset], [data-preview-control], [data-token-chip], [data-head-chip], [data-mode-chip], [data-adjust]',
+      ),
+    ).toHaveCount(0);
+
+    // Hovering a shipped cover must not start an autonomous animation or swap the capture.
+    await card.locator('.work-card__copy').hover();
+    await page.waitForTimeout(500);
+    await expect(card).toHaveAttribute('data-running', 'false');
+    await expect(preview).toHaveAttribute('data-capture', 'desktop');
+    await expect(image).toHaveAttribute('src', capture.desktop);
+    expect(await preview.evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
+    expect(await image.evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
+    await page.mouse.move(8, 8);
+  }
+});
+
+test('switching a real cover swaps the screenshot and description, not a simulated interaction', async ({ page }) => {
+  // Flightly: Overview → Route studio → Price analysis.
+  const flightly = await bringCardIntoView(page, 'flightly');
+  const flightlyPreview = flightly.locator('.real-preview');
+  const flightlyImage = flightly.locator('.real-preview__link img');
+  await expect(flightlyImage).toHaveAttribute('src', '/previews/flighty/desktop.webp');
+  await expect(flightly.locator('.real-preview__desc')).toContainText('Overview');
+
+  await flightly.locator('[data-capture-switch="routes"]').click();
+  await expect(flightlyPreview).toHaveAttribute('data-capture', 'routes');
+  await expect(flightlyPreview).toHaveAttribute('data-capture-role', 'detail');
+  await expect(flightlyImage).toHaveAttribute('src', '/previews/flighty/routes.webp');
+  await expectLoadedImage(flightlyImage);
+  await expect(flightly.locator('.real-preview__desc')).toContainText('Route studio');
+  await expect(flightly.locator('.real-preview__corner')).toHaveText('CAPTURE 02 / 04');
+  await expect(flightly.locator('[data-capture-switch="routes"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(flightly.locator('[data-capture-switch="desktop"]')).toHaveAttribute('aria-pressed', 'false');
+
+  await flightly.locator('[data-capture-switch="analytics"]').click();
+  await expect(flightlyPreview).toHaveAttribute('data-capture', 'analytics');
+  await expect(flightlyImage).toHaveAttribute('src', '/previews/flighty/analytics.webp');
+  await expectLoadedImage(flightlyImage);
+  await expect(flightly.locator('.real-preview__desc')).toContainText('Price analysis');
+  await expect(flightly.locator('.real-preview__corner')).toHaveText('CAPTURE 03 / 04');
+  await expect(flightly).toHaveAttribute('data-running', 'false');
+  await expect(flightly.locator('.preview-toggle')).toHaveCount(0);
+
+  // XCPC-VP-Tracker: Overview → Archive → Problem matrix.
+  const xcpc = await bringCardIntoView(page, 'xcpc-vp-tracker');
+  const xcpcPreview = xcpc.locator('.real-preview');
+  const xcpcImage = xcpc.locator('.real-preview__link img');
+  await expect(xcpcImage).toHaveAttribute('src', '/previews/xcpc-vp-tracker/desktop.webp');
+
+  await xcpc.locator('[data-capture-switch="archive"]').click();
+  await expect(xcpcPreview).toHaveAttribute('data-capture', 'archive');
+  await expect(xcpcImage).toHaveAttribute('src', '/previews/xcpc-vp-tracker/archive.webp');
+  await expectLoadedImage(xcpcImage);
+  await expect(xcpc.locator('.real-preview__desc')).toContainText('Contest archive');
+
+  await xcpc.locator('[data-capture-switch="matrix"]').click();
+  await expect(xcpcPreview).toHaveAttribute('data-capture', 'matrix');
+  await expect(xcpcImage).toHaveAttribute('src', '/previews/xcpc-vp-tracker/matrix.webp');
+  await expectLoadedImage(xcpcImage);
+  await expect(xcpc.locator('.real-preview__desc')).toContainText('Problem-state matrix');
+  await expect(xcpc.locator('.real-preview__corner')).toHaveText('CAPTURE 04 / 05');
+  await expect(xcpc.locator('[data-capture-switch="matrix"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(xcpc.locator('.preview-toggle')).toHaveCount(0);
+  await expect(xcpc).toHaveAttribute('data-running', 'false');
+});
+
+test('clicking a real cover opens the case file and Escape returns focus to the cover', async ({ page }) => {
+  const card = await bringCardIntoView(page, 'flightly');
+  const coverLink = card.locator('.real-preview__link[data-preview-open]');
+  await coverLink.click();
+  await expect(page.getByRole('dialog', { name: 'Flightly' })).toBeVisible();
+  await expect(page.locator('.detail')).toHaveAttribute('data-project', 'flightly');
+  await expect(page.locator('[data-detail-figure="real-capture"]')).toBeVisible();
+  await expect(page.locator('[data-project-gallery]')).toBeVisible();
+  await expect(page.locator('.detail__close')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.detail')).toHaveCount(0);
+  await expect(coverLink).toBeFocused();
+});
+
 test.describe('touch interaction', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
 
-  test('plates auto-play in view and can be paused and resumed by touch', async ({ page }) => {
+  test('lab plates auto-play in view and can be paused and resumed by touch', async ({ page }) => {
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
-    const card = page.locator('#work-flightly');
+    const card = page.locator('#work-attention-atlas');
     await card.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.waitForTimeout(650);
     await expect(card).toHaveAttribute('data-running', 'true');
@@ -100,6 +266,65 @@ test.describe('touch interaction', () => {
     await page.locator('#index').scrollIntoViewIfNeeded();
     await page.waitForTimeout(450);
     await expect(card).toHaveAttribute('data-running', 'false');
+  });
+
+  test('mobile covers use the real 390×844 capture and their gallery and lightbox work by touch', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(350);
+
+    for (const capture of REAL_CAPTURES) {
+      const card = page.locator(`#work-${capture.slug}`);
+      await card.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(200);
+      await expect(card).toHaveAttribute('data-preview-kind', 'real-capture');
+      const preview = card.locator('.real-preview');
+      await expect(preview).toHaveClass(/is-compact/);
+      await expect(card.locator('.real-preview__tag')).toHaveText('REAL CAPTURE');
+      await expect(card.locator('.real-preview__corner')).toHaveText('MOBILE CAPTURE');
+      // Compact covers reserve mobile for the cover itself; no desktop switcher is offered.
+      await expect(card.locator('[data-capture-switch]')).toHaveCount(0);
+      const image = card.locator('.real-preview__link img');
+      await expect(image).toHaveAttribute('src', capture.mobile);
+      await expectLoadedImage(image);
+      const dimensions = await image.evaluate((node) => {
+        const img = node as HTMLImageElement;
+        return { width: img.naturalWidth, height: img.naturalHeight };
+      });
+      expect(dimensions).toEqual({ width: 390, height: 844 });
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+
+    // Open Flightly from the mobile capture, show the mobile thumbnail, enlarge it to the lightbox.
+    const cover = page.locator('#work-flightly .real-preview__link');
+    await cover.scrollIntoViewIfNeeded();
+    await cover.tap();
+    await expect(page.getByRole('dialog', { name: 'Flightly' })).toBeVisible();
+    const gallery = page.locator('[data-project-gallery]');
+    await expect(gallery).toBeVisible();
+    await expect(gallery.locator('[data-gallery-open] img')).toHaveAttribute('src', '/previews/flighty/desktop.webp');
+
+    await gallery.locator('[data-gallery-thumb="mobile"]').tap();
+    await expect(gallery.locator('[data-gallery-open]')).toHaveAttribute('data-gallery-active', 'mobile');
+    await expect(gallery.locator('[data-gallery-open] img')).toHaveAttribute('src', '/previews/flighty/mobile.webp');
+    await expectLoadedImage(gallery.locator('[data-gallery-open] img'));
+
+    await gallery.locator('[data-gallery-open]').tap();
+    const lightbox = page.locator('[data-preview-lightbox]');
+    await expect(lightbox).toBeVisible();
+    await expect(lightbox.locator('[data-lightbox-image]')).toHaveAttribute('src', '/previews/flighty/mobile.webp');
+    await expectLoadedImage(lightbox.locator('[data-lightbox-image]'));
+    await expect(lightbox.locator('.preview-lightbox__counter')).toHaveText('CAPTURE 04 / 04 · Mobile');
+    await expect(page.locator('.detail')).toHaveAttribute('inert', '');
+
+    await lightbox.locator('[data-lightbox-next]').tap();
+    await expect(lightbox.locator('[data-lightbox-image]')).toHaveAttribute('src', '/previews/flighty/desktop.webp');
+    await expect(lightbox.locator('.preview-lightbox__counter')).toHaveText('CAPTURE 01 / 04 · Overview');
+
+    await lightbox.locator('[data-lightbox-close]').tap();
+    await expect(lightbox).toHaveCount(0);
+    await expect(page.locator('.detail')).toBeVisible();
+    await expect(gallery.locator('[data-gallery-open]')).toBeFocused();
   });
 });
 
@@ -185,27 +410,46 @@ test.describe('reduced motion', () => {
     await page.waitForTimeout(450);
     expect(await page.locator('.hero').evaluate((node) => (node as HTMLElement).style.getPropertyValue('--mx'))).toBe('0');
 
-    const card = page.locator('#work-flightly');
-    await card.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(450);
-    await card.locator('.work-card__copy').hover();
-    await expect(card).toHaveAttribute('data-running', 'false');
-    const toggle = card.locator('.preview-toggle');
-    await expect(toggle).toBeDisabled();
-    await expect(toggle).toContainText('Preview motion reduced');
-    const line = card.locator('.flighty__price-line');
-    expect(await line.evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
-    await expect(card.locator('.art__head')).toBeVisible();
-    await expect(card.locator('.art__foot')).toBeVisible();
+    // The three lab plates stay complete and readable, but their motion is off and the toggle is disabled.
+    for (const preview of LAB_PLATES) {
+      const card = await bringCardIntoView(page, preview.slug);
+      await card.locator('.work-card__copy').hover();
+      await expect(card).toHaveAttribute('data-running', 'false');
+      const toggle = card.locator('.preview-toggle');
+      await expect(toggle).toBeDisabled();
+      await expect(toggle).toContainText('Preview motion reduced');
+      expect(
+        await card.locator(preview.selector).first().evaluate((node) => getComputedStyle(node).animationName),
+      ).toBe('none');
+      await expect(card.locator('.art__head')).toBeVisible();
+      await expect(card.locator('.art__foot')).toBeVisible();
+      await expect(card.locator('.art__data')).toBeVisible();
+    }
+
+    // Real captures stay visible as still images: no autonomous animation, loaded pixels, still operable.
+    const flightly = await bringCardIntoView(page, 'flightly');
+    const preview = flightly.locator('.real-preview');
+    await expect(preview).toBeVisible();
+    await expect(preview).toHaveAttribute('data-capture', 'desktop');
+    await expect(flightly).toHaveAttribute('data-running', 'false');
+    await expect(flightly.locator('.real-preview__tag')).toHaveText('REAL CAPTURE');
+    const image = flightly.locator('.real-preview__link img');
+    await expectLoadedImage(image);
+    expect(await preview.evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
+    expect(await image.evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
+    await flightly.locator('[data-capture-switch="routes"]').click();
+    await expect(image).toHaveAttribute('src', '/previews/flighty/routes.webp');
+    await expectLoadedImage(image);
+    await expect(flightly.locator('.real-preview__desc')).toContainText('Route studio');
 
     // Non-motion features remain fully usable.
     await page.keyboard.press('Control+K');
     await expect(page.locator('#palette-input')).toBeFocused();
     await page.keyboard.press('Escape');
-    const trigger = page.locator('#work-title-flightly a');
-    await trigger.scrollIntoViewIfNeeded();
-    await trigger.click();
+    await flightly.locator('.real-preview__link').click();
     await expect(page.getByRole('dialog', { name: 'Flightly' })).toBeVisible();
+    await expect(page.locator('[data-project-gallery]')).toBeVisible();
     await page.keyboard.press('Escape');
+    await expect(page.locator('.detail')).toHaveCount(0);
   });
 });

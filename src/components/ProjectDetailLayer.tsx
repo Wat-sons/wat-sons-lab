@@ -19,7 +19,9 @@ import {
   ExternalIcon,
 } from './Icons';
 import { ProjectArt } from './previews/ProjectArt';
+import { ProjectGallery, PreviewLightbox } from './previews/ProjectGallery';
 import { GitHubSignals } from './GitHubSignals';
+import { getProjectPreview } from '../data/preview-manifest';
 
 interface ProjectDetailLayerProps {
   project: Project | undefined;
@@ -57,8 +59,10 @@ export function ProjectDetailLayer({
   const [displayedProject, setDisplayedProject] = useState<Project | null>(null);
   const [isClosing, setIsClosing] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const lightboxTriggerRef = useRef<HTMLElement | null>(null);
   const savedFocusRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
   const lastSlugRef = useRef<string | null>(null);
@@ -71,14 +75,27 @@ export function ProjectDetailLayer({
   const projects = getProjects(locale);
   const { paletteOpen } = useSite();
   const active = Boolean(project) && Boolean(displayedProject) && !isClosing && !paletteOpen;
+  const galleryCaptures =
+    displayedProject && (displayedProject.type === 'product' || displayedProject.type === 'tool')
+      ? getProjectPreview(displayedProject.id)?.captures ?? []
+      : [];
+  const lightboxOpen = lightboxIndex !== null && galleryCaptures.length > 0;
   const { ref: artRef, inView: artInView } = useInView<HTMLDivElement>({
     threshold: 0.2,
     rootMargin: '0px',
   });
 
   const close = useCallback(() => onClose(), [onClose]);
-  useFocusTrap(panelRef, active, close);
+  useFocusTrap(panelRef, active && !lightboxOpen, close);
   useScrollLock(Boolean(project) && Boolean(displayedProject));
+
+  useEffect(() => {
+    setLightboxIndex(null);
+  }, [displayedProject?.id]);
+
+  useEffect(() => {
+    if (!project) setLightboxIndex(null);
+  }, [project]);
 
   useEffect(() => {
     if (project) {
@@ -183,10 +200,21 @@ export function ProjectDetailLayer({
     Boolean(project) && !isClosing && !reduced && !paletteOpen && artInView;
   const isExperiment = displayedProject.type === 'experiment';
   const isArchive = displayedProject.type === 'archive';
+  const isFormal = displayedProject.type === 'product' || displayedProject.type === 'tool';
   const statusLabel = projectStatusLabel(displayedProject.status, locale);
   const demoUrl = displayedProject.demoUrl;
   const sourceRepo = displayedProject.githubRepo ?? displayedProject.github?.repo ?? displayedProject.name;
   const displayUrl = (url: string | undefined) => (url ?? '').replace(/^https?:\/\//, '');
+  const openLightbox = (index: number, trigger: HTMLElement) => {
+    lightboxTriggerRef.current = trigger;
+    setLightboxIndex(index);
+  };
+  const closeLightbox = () => {
+    const trigger = lightboxTriggerRef.current;
+    lightboxTriggerRef.current = null;
+    setLightboxIndex(null);
+    requestAnimationFrame(() => trigger?.focus({ preventScroll: true }));
+  };
 
   return (
     <div
@@ -208,6 +236,7 @@ export function ProjectDetailLayer({
         data-state={isClosing ? 'closing' : 'open'}
         data-project={displayedProject.id}
         data-type={displayedProject.type}
+        inert={lightboxOpen ? true : undefined}
       >
         <div className="detail__bar">
           <div className="detail__bar-left">
@@ -317,18 +346,24 @@ export function ProjectDetailLayer({
             <p className="detail__meta-note mono">{c.detail.metaNote}</p>
           </header>
 
-          <figure className="detail__figure" ref={artRef}>
-            <div className="detail__art" role="group" aria-label={displayedProject.previewLabel}>
-              <ProjectArt slug={displayedProject.id} running={artRunning} />
-            </div>
-            <figcaption className="detail__figcaption">
-              <div className="detail__figcaption-main">
-                <span className="mono">{c.detail.figLabel(displayedProject.number)}</span>
-                <span>{displayedProject.artAlt}</span>
+          {isFormal ? (
+            <figure className="detail__figure detail__figure--gallery" ref={artRef} data-detail-figure="real-capture">
+              <ProjectGallery project={displayedProject} onOpenLightbox={openLightbox} />
+            </figure>
+          ) : (
+            <figure className="detail__figure" ref={artRef}>
+              <div className="detail__art" role="group" aria-label={displayedProject.previewLabel}>
+                <ProjectArt slug={displayedProject.id} running={artRunning} />
               </div>
-              <span className="mono detail__figcaption-note">{c.detail.figCaptionNote}</span>
-            </figcaption>
-          </figure>
+              <figcaption className="detail__figcaption">
+                <div className="detail__figcaption-main">
+                  <span className="mono">{c.detail.figLabel(displayedProject.number)}</span>
+                  <span>{displayedProject.artAlt}</span>
+                </div>
+                <span className="mono detail__figcaption-note">{c.detail.figCaptionNote}</span>
+              </figcaption>
+            </figure>
+          )}
 
           <div className="detail__body">
             <section className="detail__copy" aria-labelledby="detail-brief-heading">
@@ -545,6 +580,15 @@ export function ProjectDetailLayer({
           </footer>
         </div>
       </div>
+      {lightboxOpen && lightboxIndex !== null ? (
+        <PreviewLightbox
+          project={displayedProject}
+          captures={galleryCaptures}
+          index={lightboxIndex}
+          onIndexChange={(nextIndex) => setLightboxIndex(nextIndex)}
+          onClose={closeLightbox}
+        />
+      ) : null}
     </div>
   );
 }

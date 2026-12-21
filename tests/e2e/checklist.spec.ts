@@ -193,6 +193,19 @@ test('scroll-linked hero exit stays monotonic and does not shift layout or flick
 test('background motion pauses when the window loses focus or the tab is hidden, then resumes', async ({ page }) => {
   await page.mouse.move(360, 430);
   await page.waitForTimeout(500);
+  // Let the pointer easing settle before taking the paused baseline; otherwise
+  // a residual rAF from the pre-blur move can land one last smoothing frame.
+  await expect
+    .poll(
+      async () => {
+        const before = await page.locator('.hero').evaluate((node) => (node as HTMLElement).style.getPropertyValue('--mx'));
+        await page.waitForTimeout(90);
+        const after = await page.locator('.hero').evaluate((node) => (node as HTMLElement).style.getPropertyValue('--mx'));
+        return before === after;
+      },
+      { timeout: 4_000 },
+    )
+    .toBe(true);
   const mxBefore = await page.locator('.hero').evaluate((node) => (node as HTMLElement).style.getPropertyValue('--mx'));
 
   await page.evaluate(() => window.dispatchEvent(new Event('blur')));
@@ -211,23 +224,25 @@ test('background motion pauses when the window loses focus or the tab is hidden,
   const mxAfterFocus = await page.locator('.hero').evaluate((node) => (node as HTMLElement).style.getPropertyValue('--mx'));
   expect(mxAfterFocus).not.toBe(mxBefore);
 
-  const card = page.locator('#work-flightly');
+  // Shipped covers are real screenshots now; background-motion pausing is
+  // verified on a still-interactive lab plate.
+  const card = page.locator('#work-attention-atlas');
   await card.scrollIntoViewIfNeeded();
   await page.waitForTimeout(450);
   await card.locator('.work-card__copy').hover();
   await expect(card).toHaveAttribute('data-running', 'true');
-  const priceLine = card.locator('.flighty__price-line');
-  expect(await priceLine.evaluate((node) => getComputedStyle(node).animationName)).toBe('flighty-draw');
+  const wire = card.locator('.attn__wire').first();
+  expect(await wire.evaluate((node) => getComputedStyle(node).animationName)).toContain('art-dash-flow');
 
   // Window blur pauses preview animations and CSS-side fallback for inactive pages.
   await page.evaluate(() => window.dispatchEvent(new Event('blur')));
   await expect(page.locator('html')).toHaveAttribute('data-page-active', 'false');
   await expect(card).toHaveAttribute('data-running', 'false');
-  expect(await priceLine.evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
+  expect(await wire.evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
 
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
   await expect(card).toHaveAttribute('data-running', 'true');
-  await expect.poll(() => priceLine.evaluate((node) => getComputedStyle(node).animationName)).toBe('flighty-draw');
+  await expect.poll(() => wire.evaluate((node) => getComputedStyle(node).animationName)).toContain('art-dash-flow');
 
   // Tab switch: hidden visibility pauses; becoming visible again resumes.
   await page.evaluate(() => {

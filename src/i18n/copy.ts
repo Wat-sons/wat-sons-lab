@@ -81,11 +81,11 @@ const en = {
     titleEm: 'touched.',
     titleTail: '',
     intro:
-      'Four shipped things, each with its own pulse: a fare atlas, a study archive, a contest tracker and a group-buy price radar. Every plate is an operable miniature or a clearly marked demo; the copy opens the full case file and the live button leaves the register.',
-    hintDesktop: 'Operate the plate · hover wakes the motion · click the title to open the file',
-    hintTouch: 'Use the plate controls directly · tap the copy to open the file',
+      'Four shipped things, each with its own pulse: a fare atlas, a study archive, a contest tracker and a group-buy price radar. Every cover is a real capture from its live deployment; switch the captured screens, open the full case file, or leave for the real product. The lab experiments below keep their operable plates.',
+    hintDesktop: 'Switch the real captures · click a screenshot or title to open the file · lab plates stay operable below',
+    hintTouch: 'Tap a screenshot to open the file · real captures above, interactive lab plates below',
     groupLabel: 'Shipped',
-    groupHint: 'Four real builds — two products, two working tools. Each preview is its own instrument; the experiments sit below in the lab.',
+    groupHint: 'Four real builds — two products, two working tools. Each cover is a real screenshot of the live product, not a reconstruction; the experiments stay interactive in the lab below.',
     groupMeta: '04 shipped / 03 lab / 01 archive',
     outroLabel: 'End of selected works / 04',
     outroBefore: 'Want the whole shelf? ',
@@ -101,6 +101,7 @@ const en = {
     runStudy: 'Run in-page study',
     verifiedAria: (title: string, level: string) => `${title} — ${level} verification`,
     interactivePlate: 'Operable plate',
+    labInteractivePlate: 'Lab interactive demo',
     play: 'Play preview',
     pause: 'Pause preview',
     motionReduced: 'Preview motion reduced',
@@ -162,7 +163,7 @@ const en = {
         title: 'Interaction is the interface.',
         paragraphs: [
           'A project does not become usable when the layout is finished. It becomes usable when its states are decided: what wakes on hover, what survives touch, what happens after Escape, and where focus goes when a drawer closes. I design those moves before I draw the box around them.',
-          'That is why the plates in this register are not preview images. They are small interfaces with a resting state, a playing state, an off switch and a reduced-motion answer. If you can read the page with the animation switched off, the animation was designed for you rather than for itself.',
+          'That is why shipped projects here show real captures from the live thing, while the lab plates stay small operable interfaces with a resting state, a playing state, an off switch and a reduced-motion answer. A screenshot is honest about what the product looks like; an operable lab study is honest about what it is testing. If you can read the page with the animation switched off, the animation was designed for you rather than for itself.',
         ],
       },
       {
@@ -172,7 +173,7 @@ const en = {
         title: 'A snapshot is still a promise.',
         paragraphs: [
           'A demonstration is a claim about behaviour. If a curve looks like a price, say whether it is demo data or a stored observation; if a page is a snapshot, put the time on it. The fastest way to lose trust is to make mock data feel live. The second fastest is to hide the real action behind a decorative button.',
-          'So V2.5 separates four things: live builds, snapshots, samples and illustrative studies. Flightly and XCPC keep their real links while their plates stay clearly simulated; Study Archive shows original sample questions beside real bank totals; Food Price Radar uses DEMO DATA in its plate and links the static snapshot report; GitHub signals only appear where a real repository can be named. Honesty is part of the interaction.',
+          'So V2.6 keeps two rules: shipped projects show screenshots captured from their live deployments and link to the real thing; lab experiments stay operable, clearly labelled, illustrative studies. Every capture records its source URL, viewport, capture date and — when confirmable — source version. If a real capture is unavailable, the register says so and links the real project; it never draws a substitute and calls it the product.',
         ],
       },
       {
@@ -192,11 +193,18 @@ const en = {
       current: 'CURRENT BUILD',
       items: [
         {
+          version: 'V2.6',
+          date: '2026.12.20',
+          title: 'Real project captures',
+          note: 'Shipped projects now show real screenshots captured from the live Flightly, Study Archive, XCPC-VP-Tracker and Deal Radar pages. Screenshot gallery + keyboard/touch lightbox in each case file; npm run capture:previews for updates. Lab experiments stay interactive.',
+          current: true,
+        },
+        {
           version: 'V2.5',
           date: '2026.12.20',
           title: 'Project architecture',
           note: 'Four shipped works, three lab experiments, one archive. Study Archive and Food Price Radar join the register; the Index gets types and disciplines; new previews and honest data labels.',
-          current: true,
+          current: false,
         },
         {
           version: 'V2.1',
@@ -264,7 +272,7 @@ const en = {
       'Flightly, XCPC-VP-Tracker, Study Archive and Food Price Radar open real public builds and source. Lab studies link to their source inside this site’s repository; the archive points at the previous home. No handle, inbox or social account is invented here.',
     siteRepo: 'This site’s repository',
     githubAria: 'Open this site’s GitHub repository in a new tab',
-    dataNote: 'Live, snapshot, sample and illustrative data are labelled where they appear. Preview plates use generated or demo data unless the plate says otherwise; no stars, usage counts or prices are invented.',
+    dataNote: 'Shipped projects show real captures from their live deployments; lab plates are illustrative. Captures, snapshots, samples and demo data are labelled where they appear, and no stars, usage counts or prices are invented.',
     backToTop: 'Back to top',
     openPalette: 'Open command menu',
     baseEdition: 'Set in Archivo, Instrument Serif & JetBrains Mono',
@@ -293,7 +301,7 @@ const en = {
     verification: 'Verification',
     verifiedOn: 'Checked',
     openChecks: 'Open checks',
-    dataNote: 'In-page data note',
+    dataNote: 'Capture / data note',
     asideAria: 'Project facts, links and stack',
     stack: 'Stack',
     takeItFurther: 'Real project & source',
@@ -313,9 +321,9 @@ const en = {
     repoHintLab: 'No standalone repo — source in this register',
     repoHintParent: (repo: string, path: string) => `${repo} · ${path} (subdirectory, not a standalone repo)`,
     inPageHint: 'A compact study on this page',
-    liveStrongProject: 'A shipped project, plus an interpretive preview.',
+    liveStrongProject: 'A shipped project, shown through real captures.',
     liveTextProject:
-      ' The demo button opens the deployed project in a new tab. The plate and any in-page study are separate from the live product’s own data; read the plate’s label.',
+      ' Screenshots are captured from the deployed project and filed with their source URL and capture date. The demo button opens the real app in a new tab; the live product remains the source of truth.',
     liveStrongLab: 'A lab experiment, kept in this register.',
     liveTextLab:
       ' No standalone repository or production deployment is claimed. The study runs entirely in this page; the source link opens its component in the site repository.',
@@ -485,11 +493,11 @@ const zh: typeof en = {
     titleEm: '触碰',
     titleTail: '而造。',
     intro:
-      '四件已上线的东西，各有各的脉搏：机票图集、刷题小站、竞赛打卡台与团购价格雷达。每块展板都是可操作的缩影或清楚标注的演示；点击文字打开案卷，点在线按钮离开登记表。',
-    hintDesktop: '直接操作展板 · 悬停唤醒动效 · 点击标题打开案卷',
-    hintTouch: '直接使用展板控件 · 点按文字打开案卷',
+      '四件已上线的东西，各有各的脉搏：机票图集、刷题小站、竞赛打卡台与团购价格雷达。每张封面都是来自线上部署的真实截图；切换真实页面、打开完整案卷，或直接去真实产品。下方工作台里的实验展板仍可操作。',
+    hintDesktop: '切换真实截图 · 点击截图或标题打开案卷 · 下方实验展板仍可操作',
+    hintTouch: '点按截图打开案卷 · 上方真实截图，下方可交互实验展板',
     groupLabel: '已上线',
-    groupHint: '四件真实构建——两个产品、两个工具。每份预览都是自己的仪器；实验在下方工作台。',
+    groupHint: '四件真实构建——两个产品、两个工具。每张封面都是线上产品的真实截图，不是重新绘制的界面；实验仍在下方工作台保持交互。',
     groupMeta: '04 已上线 / 03 实验 / 01 档案',
     outroLabel: '精选作品到此 / 04',
     outroBefore: '想要整排书架？',
@@ -505,6 +513,7 @@ const zh: typeof en = {
     runStudy: '运行页内研究',
     verifiedAria: (title, level) => `${title} —— ${level}核实`,
     interactivePlate: '可操作展板',
+    labInteractivePlate: '实验交互演示',
     play: '播放预览',
     pause: '暂停预览',
     motionReduced: '已减少预览动效',
@@ -563,7 +572,7 @@ const zh: typeof en = {
         title: '交互就是界面。',
         paragraphs: [
           '一个项目不会因为版式画完就变得可用。它真正可用，是在各种状态被决定之后：悬停时什么醒来，触屏上什么得以保留，按下 Esc 之后会发生什么，抽屉关闭时焦点回到哪里。我先设计这些动作，再给它们画上边框。',
-          '这也是为什么这本登记表里的展板不是预览图。它们是小型界面：有静止态、播放态、关闭开关，也有减少动效时的答案。如果你能在关掉动画时依然读懂页面，那说明动画是为你而设计，而不是为它自己。',
+          '这也是为什么已上线项目在这里展示真实截图，而实验展板仍是可操作的小型界面：有静止态、播放态、关闭开关，也有减少动效时的答案。截图诚实地展示产品长什么样，可操作的实验展板诚实地说明它在验证什么。如果你能在关掉动画时依然读懂页面，那说明动画是为你而设计，而不是为它自己。',
         ],
       },
       {
@@ -573,7 +582,7 @@ const zh: typeof en = {
         title: '快照也是一种承诺。',
         paragraphs: [
           '一次演示，是对行为的声明。如果一条曲线看起来像票价，就说明它是演示数据还是已存观测；如果一个页面是快照，就把时间标在上面。失去信任最快的方式，是让假数据看起来像真的。第二快的方式，是把真实动作藏在一个装饰按钮后面。',
-          '所以 V2.5 把四件事分开：真实构建、快照、样本与解释性研究。Flightly 与 XCPC 保留真实链接，展板仍明确标为模拟；Study Archive 在真实题库总数旁放原创示例题；Food Price Radar 的展板只使用 DEMO DATA，并链接静态快照报告；只有能写出仓库名的地方才会出现 GitHub 数据。诚实也是交互的一部分。',
+          '所以 V2.6 保持两条规则：已上线项目展示从线上部署截取的真实截图，并链接到真实入口；实验项目保留可操作、明确标注的说明性研究。每张截图都记录来源 URL、视口、截取日期，以及可确认时的源码版本。拿不到真实截图时，登记表会直说并给出真实项目链接，不会画一张替代图冒充产品。',
         ],
       },
       {
@@ -593,11 +602,18 @@ const zh: typeof en = {
       current: '当前版本',
       items: [
         {
+          version: 'V2.6',
+          date: '2026.12.20',
+          title: '真实项目截图',
+          note: '已上线项目改为展示从线上 Flightly、Study Archive、XCPC-VP-Tracker 与 Deal Radar 截取的真实页面。每个案卷加入截图画廊与键盘/触控灯箱；npm run capture:previews 负责更新。实验项目保留交互展板。',
+          current: true,
+        },
+        {
           version: 'V2.5',
           date: '2026.12.20',
           title: '项目架构升级',
           note: '四件已上线作品、三项实验室实验、一份档案。Study Archive 与 Food Price Radar 加入登记表；索引获得类型与领域；新展板与诚实的数据标注。',
-          current: true,
+          current: false,
         },
         {
           version: 'V2.1',
@@ -663,7 +679,7 @@ const zh: typeof en = {
     elsewhereCopy: 'Flightly、XCPC-VP-Tracker、Study Archive 与 Food Price Radar 打开真实的公开构建和源码；实验室实验链接到本站仓库里的源码；档案指向旧主页。本页没有编造任何账号、邮箱或社交资料。',
     siteRepo: '本站源码仓库',
     githubAria: '在新标签页打开本站的 GitHub 仓库',
-    dataNote: '真实构建、快照、样本与解释性演示在出现处均有标注。除展板特别说明外，预览数据均为生成或演示数据；本站不编造 Stars、使用量或价格。',
+    dataNote: '已上线项目展示线上部署的真实截图；实验展板为说明性演示。截图、快照、样本与演示数据在出现处均有标注；本站不编造 Stars、使用量或价格。',
     backToTop: '回到顶部',
     openPalette: '打开命令面板',
     baseEdition: '使用 Archivo、Instrument Serif 与 JetBrains Mono 排印',
@@ -691,7 +707,7 @@ const zh: typeof en = {
     verification: '核实状态',
     verifiedOn: '核对日期',
     openChecks: '未核实项',
-    dataNote: '页内数据说明',
+    dataNote: '截图与数据说明',
     asideAria: '项目事实、链接与技术栈',
     stack: '技术栈',
     takeItFurther: '真实项目与源码',
@@ -710,8 +726,8 @@ const zh: typeof en = {
     repoHintLab: '无独立仓库——源码位于本站仓库',
     repoHintParent: (repo, path) => `${repo} · ${path}（子目录，不是独立仓库）`,
     inPageHint: '本页内的精简研究',
-    liveStrongProject: '一个已上线项目，加上一份解释性预览。',
-    liveTextProject: '演示按钮会在新标签页打开已部署的真实项目。本页图版与任何页内研究都独立于真实产品自身的数据；请读展板上的标注。',
+    liveStrongProject: '一个已上线项目，以真实截图呈现。',
+    liveTextProject: '截图从已部署项目真实截取，并记录来源 URL 与截取时间；演示按钮会在新标签页打开真实应用。线上产品始终是最终依据。',
     liveStrongLab: '一项留在登记表里的实验室实验。',
     liveTextLab: '本项目不声称拥有独立仓库或生产部署。研究完全在本页运行；源码链接会打开本站仓库里的对应组件。',
     liveStrongArchive: '一条保留来路的档案。',

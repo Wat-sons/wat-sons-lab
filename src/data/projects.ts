@@ -3,7 +3,9 @@ import type { ProjectCategoryId } from './categories';
 export type ProjectType = 'product' | 'tool' | 'experiment' | 'archive';
 export type ProjectStatus = 'live' | 'live-snapshot' | 'lab' | 'archive';
 export type VerificationLevel = 'verified' | 'partial' | 'pending';
-export type PreviewMode = 'snapshot' | 'sample' | 'illustrative';
+export type PreviewMode = 'capture' | 'snapshot' | 'sample' | 'illustrative';
+/** V2.6 display rule: shipped projects are real captures; labs stay interactive. */
+export type PreviewKind = 'real-capture' | 'lab-interactive' | 'archive';
 
 export type PreviewType =
   | 'route-field'
@@ -13,7 +15,8 @@ export type PreviewType =
   | 'attention-matrix'
   | 'ledger-bars'
   | 'type-specimen'
-  | 'homepage-archive';
+  | 'homepage-archive'
+  | 'real-capture';
 
 export type ProjectSlug =
   | 'flightly'
@@ -48,8 +51,8 @@ export interface ProjectFact {
 }
 
 export interface ProjectCover {
-  kind: 'generated-plate';
-  art: PreviewType;
+  kind: 'generated-plate' | 'real-capture';
+  art?: PreviewType;
 }
 
 /** Canonical V2.5 project record. Add a project by adding a seed below + localized copy. */
@@ -88,6 +91,7 @@ export interface Project {
   cover: ProjectCover;
   previewType: PreviewType;
   previewMode: PreviewMode;
+  previewKind: PreviewKind;
   previewNote: string;
   lastUpdated: string;
   lastCodeUpdate?: string;
@@ -151,14 +155,14 @@ const SEEDS: ProjectSeed[] = [
     ],
     interaction: [
       'In the real Flightly app, click a route or fare label to open its route file; map highlight, charts and the all-routes comparison move together. Target prices are edited in a local draft and exported as routes.json for the next scheduled collection. Settings switch English / 中文 and show data health. The browser never holds a GitHub token.',
-      'The plate on this register is a separate interpretive simulation: pick a generated route through airport nodes and click the curve to read a synthetic day. Those fares are drawn for this plate and are not Flightly’s recorded observations; the real app opens from the live button.',
+      'The register now shows real captures from the live app — Overview, Route Studio and Price Analysis — captured 20 Dec 2026. Switch between the real screens on the cover or open the full screenshot gallery in the case file. The screenshots are still, not live widgets; the real app opens from the live-project button.',
     ],
     category: 'monitoring',
     type: 'product',
     status: 'live',
     statusDetail: 'Public app · GitHub Pages',
     statusNote:
-      'A live app with periodic collection. The plate on this page is an interpretive simulation, not the stored fare data.',
+      'A live app with periodic collection. The register shows real captures of the live interface; the live app opens externally.',
     featured: true,
     featuredRank: 1,
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts', 'SVG', 'Python', 'FlyAI'],
@@ -168,34 +172,35 @@ const SEEDS: ProjectSeed[] = [
     sourcePath: '',
     githubRepo: 'Wat-sons/flightly',
     githubSignals: 'repo',
-    cover: { kind: 'generated-plate', art: 'route-field' },
-    previewType: 'route-field',
-    previewMode: 'illustrative',
+    cover: { kind: 'real-capture' },
+    previewType: 'real-capture',
+    previewMode: 'capture',
+    previewKind: 'real-capture',
     previewNote:
-      'Interpretive simulation (3 generated routes and fares) — not Flightly’s recorded observations.',
+      'Real captures of the live Flightly app (Overview, Route Studio, Price Analysis), captured 20 Dec 2026. Screenshots are static; the live app opens externally.',
     lastUpdated: '2026-12-20',
     lastCodeUpdate: '2026-12-18',
-    snapshotAt: '2026-12-20T05:01:52Z',
+    snapshotAt: '2026-12-20T14:01:00Z',
     updated: '20 Dec 2026',
     updatedISO: '2026-12-20',
     updatedSource: REGISTER_SOURCE,
     verified: 'verified',
     verifiedAt: '2026-12-20',
     verificationNotes:
-      'Verified: live app, 5 configured routes, 132 stored observations at the 20 Dec snapshot, FlyAI source, 51 collector tests passing. Gaps: collection attempts are unreliable (99 successes in the last 200 runs), target-price alerts have not fired online, the front end has no automated E2E suite, and the README/repo About still carry stale copy.',
+      'Verified: live app, 5 configured routes, 155 route observations at the 20 Dec 22:01 snapshot (97 on TYN → FOC), FlyAI source, 51 collector tests passing. Gaps: collection attempts are unreliable (99 successes in the last 200 runs), target-price alerts have not fired online, the front end has no automated E2E suite, and the README/repo About still carry stale copy.',
     fields: ['travel', 'prices', 'monitoring', 'maps'],
     facts: [
-      { label: { en: 'Monitored routes', zh: '监测航线' }, value: '5', source: 'repo', asOf: '2026-12-20T05:01Z' },
-      { label: { en: 'Stored observations', zh: '已存观测' }, value: '132', source: 'repo', asOf: '2026-12-20T05:01Z' },
-      { label: { en: 'Last successful collection', zh: '最近成功采集' }, value: '20 Dec 2026 05:01 UTC', source: 'repo', asOf: '2026-12-20T05:01Z' },
+      { label: { en: 'Monitored routes', zh: '监测航线' }, value: '5', source: 'snapshot', asOf: '2026-12-20T14:01Z' },
+      { label: { en: 'Recorded observations', zh: '已记录观测' }, value: '155', source: 'snapshot', asOf: '2026-12-20T14:01Z' },
+      { label: { en: 'TYN → FOC observations', zh: 'TYN → FOC 观测' }, value: '97', source: 'snapshot', asOf: '2026-12-20T14:01Z' },
     ],
     artAlt:
-      'A paper-coloured fare plate with airport nodes, a dashed route and a price curve dipping to a marked low. Interpretive simulation, not recorded fares.',
+      'Real capture of the Flightly overview: the AERIAL route atlas, five monitored routes and recorded fare observations.',
     demoTitle: 'In-page fare field',
     demoBlurb:
       'A compact simulated fare board. Switch routes at the airport nodes, click a day to read a generated fare, and compare the curve. The real project uses stored observations.',
     demoDataNote: 'In-page simulation · demo data — not Flightly’s recorded fares',
-    previewLabel: 'Fare field · airport nodes · simulated curve',
+    previewLabel: 'Real capture · Overview · Route Studio · Price Analysis',
     paletteKeywords: [
       'flightly', 'flighty', 'aerial', 'flight', 'flights', 'travel', 'fares', 'prices', 'airports', 'routes',
       'observation', 'monitor', '航班', '机票', '票价', '航空', '旅行', '观测', '航线',
@@ -208,7 +213,7 @@ const SEEDS: ProjectSeed[] = [
       pushedAt: '2026-12-20T05:16:16Z',
     },
     githubNote: PROJECT_GITHUB_NOTE,
-    inPageStudy: true,
+    inPageStudy: false,
   },
   {
     id: 'study-archive',
@@ -231,14 +236,14 @@ const SEEDS: ProjectSeed[] = [
     ],
     interaction: [
       'In the real app, choose a bank, filter by module, answer in practice mode or switch to exam-style self-test mode and submit for a score breakdown. A wrong-answer notebook records mistakes and supports a retry pass. DOCX/XLSX templates can be imported locally; the PWA opens offline after a first online visit. The full app is one click away.',
-      'The plate on this register is an original three-question demo, not copied from the live banks: choose single, multiple or true–false, answer, read the explanation and watch a sample progress / wrong-notebook count. Real bank totals are shown, but the questions are written for this plate.',
+      'The register now shows real captures from the live Study Archive — the bank index, a Blockchain practice question after answering (with explanation and source), exam mode and the wrong-book view — captured 20 Dec 2026. Switch between the real screens on the cover or browse the full screenshot gallery in the case file; the live app opens from the live-project button.',
     ],
     category: 'learning',
     type: 'product',
     status: 'live',
     statusDetail: 'Static PWA · GitHub Pages',
     statusNote:
-      'Live static app; progress and imports stay in each browser. No account, no server, no official exam claims.',
+      'Live static app; progress and imports stay in each browser. The register shows real captures; the live app opens externally. No account, no server, no official exam claims.',
     featured: true,
     featuredRank: 2,
     stack: ['Vanilla JS', 'PWA / Service Worker', 'localStorage', 'SheetJS', 'Mammoth', 'Static HTML/CSS'],
@@ -248,11 +253,12 @@ const SEEDS: ProjectSeed[] = [
     sourcePath: 'quiz/',
     githubRepo: 'Wat-sons/Wat-sons.github.io',
     githubSignals: 'parent',
-    cover: { kind: 'generated-plate', art: 'quiz-index' },
-    previewType: 'quiz-index',
-    previewMode: 'sample',
+    cover: { kind: 'real-capture' },
+    previewType: 'real-capture',
+    previewMode: 'capture',
+    previewKind: 'real-capture',
     previewNote:
-      'Original sample questions, not copied from the live banks; bank totals are real (2 banks, 446 questions). Progress is local to this preview.',
+      'Real captures of the live Study Archive (bank index, practice after answering, exam mode, wrong-book view), captured 20 Dec 2026. Questions shown are real bank content; the app itself opens externally.',
     lastUpdated: '2026-12-17',
     lastCodeUpdate: '2026-12-17',
     snapshotAt: '2026-12-17T04:00:12Z',
@@ -270,12 +276,12 @@ const SEEDS: ProjectSeed[] = [
       { label: { en: 'Offline', zh: '离线' }, value: 'PWA', source: 'audit', asOf: '2026-12-20' },
     ],
     artAlt:
-      'A paper archive with two question-bank cards, one sample question and a wrong-answer stamp. Sample questions, not the live banks.',
-    demoTitle: 'Sample study desk',
+      'Real capture of the Study Archive bank index: two question banks, Blockchain 100 questions and Xisi Thought 346 questions, with local study progress.',
+    demoTitle: 'Study Archive captures',
     demoBlurb:
-      'An original three-question sample: single, multiple and true–false. Answer, read the explanation and watch the wrong-book count. The live app has the real banks.',
-    demoDataNote: 'Sample questions · original demo content — not the live banks',
-    previewLabel: 'Question-bank cards · sample question · wrong-book stamp',
+      'Real captures from the live Study Archive: the bank index, answered practice, exam mode and the wrong-book view. The live app has the full banks.',
+    demoDataNote: 'Real captures · 20 Dec 2026 — the live app opens externally',
+    previewLabel: 'Real capture · bank index · practice · exam · wrong book',
     paletteKeywords: [
       'study', 'archive', 'quiz', 'practice', 'exam', 'questions', 'wrong book', 'learning', 'pwa', 'offline',
       '刷题', '题库', '考试', '错题本', '学习', '自测', '导入', '离线',
@@ -311,14 +317,14 @@ const SEEDS: ProjectSeed[] = [
     ],
     interaction: [
       'In the real tracker, click a contest card to expand it, click a problem tile to cycle 未做 → 已过 → 待复习, filter by contest family, year or status, and export or import local progress as JSON. Codeforces sync runs through scripts in the repository; the page is not connected to an online judge.',
-      'The plate here is a 32-tile placeholder matrix with local preview state; the full in-page practice study has ten placeholder problems. Neither is the tracker’s real dataset. Manual tick, progress count and reset are real interactions in the preview, and the real snapshot is linked below.',
+      'The register now shows real captures of the live NEON ARENA page — the hero, player HUD and achievements, the 160-record contest archive, and an expanded contest card with its real solved matrix (#159, 9/9, CF auto-checked) — captured 20 Dec 2026. The data is still the 2026-10-01 snapshot and remains provisional; the live page opens from the live-project button.',
     ],
     category: 'learning',
     type: 'tool',
     status: 'live-snapshot',
     statusDetail: 'Snapshot page · GitHub Pages',
     statusNote:
-      'The page is live, but its data is a 2026-10-01 snapshot and is pending cleanup. It is not a live judge or CF sync.',
+      'The page is live, but its data is a 2026-10-01 snapshot and is pending cleanup. The register shows real captures of that snapshot page; it is not a live judge or CF sync.',
     featured: true,
     featuredRank: 3,
     stack: ['JavaScript', 'HTML/CSS', 'Python', 'Codeforces API', 'localStorage', 'GitHub Pages'],
@@ -328,11 +334,12 @@ const SEEDS: ProjectSeed[] = [
     sourcePath: '',
     githubRepo: 'Wat-sons/XCPC-VP-Tracker',
     githubSignals: 'repo',
-    cover: { kind: 'generated-plate', art: 'contest-matrix' },
-    previewType: 'contest-matrix',
-    previewMode: 'illustrative',
+    cover: { kind: 'real-capture' },
+    previewType: 'real-capture',
+    previewMode: 'capture',
+    previewKind: 'real-capture',
     previewNote:
-      '32 placeholder tiles with local preview state — not the tracker’s real 160-card dataset.',
+      'Real captures of the live NEON ARENA page (hero, player HUD, contest archive, expanded 9/9 solved matrix), captured 20 Dec 2026. Data remains the 2026-10-01 snapshot and provisional.',
     lastUpdated: '2026-10-01',
     lastCodeUpdate: '2026-10-01',
     snapshotAt: '2026-10-01T02:55:38Z',
@@ -351,12 +358,12 @@ const SEEDS: ProjectSeed[] = [
       { label: { en: 'Tracked slots', zh: '跟踪题位' }, value: '1,344 · provisional', source: 'snapshot', asOf: '2026-10-01T02:55:38Z', provisional: true },
     ],
     artAlt:
-      'A dense paper problem matrix with lettered tiles, highlighted solved cells and a solved count. Placeholder preview data, not the real tracker dataset.',
+      'Real capture of the XCPC-VP-Tracker NEON ARENA dashboard: player HUD, 160 contests, 40 VP and 585 solved from the real snapshot.',
     demoTitle: 'In-page practice sample',
     demoBlurb:
       'A reduced problem set for the progress model: tick tiles, filter states, reset, and keep progress in this browser. Placeholder data — not the real tracker.',
     demoDataNote: 'In-page study · 10 placeholder problems — no judge connection',
-    previewLabel: 'Problem matrix · progress count · placeholder set',
+    previewLabel: 'Real capture · NEON ARENA · HUD · contest archive · matrix',
     paletteKeywords: [
       'xcpc', 'vp', 'virtual participation', 'competitive programming', 'codeforces', 'icpc', 'ccpc', 'problems',
       'contest', 'practice', 'tracker', '算法竞赛', '虚拟赛', '刷题', '题目', '赛站', '练习', '训练', '打卡',
@@ -369,7 +376,7 @@ const SEEDS: ProjectSeed[] = [
       pushedAt: '2026-10-01T02:55:38Z',
     },
     githubNote: PROJECT_GITHUB_NOTE,
-    inPageStudy: true,
+    inPageStudy: false,
   },
   {
     id: 'food-price-radar',
@@ -384,7 +391,7 @@ const SEEDS: ProjectSeed[] = [
       'A personal group-buy price radar for McDonald’s, KFC and Tastin — SMZDM deal posts, a SQLite price store and a static GitHub Pages report, refreshed by GitHub Actions.',
     background: [
       'Food Price Radar is a personal data tool for one specific question: are any McDonald’s, KFC or Tastin group-buy deals below the price I am willing to pay? It searches a keyword matrix through the SMZDM deal API, identifies brands from titles, and applies personal floors, focus-item ceilings, discount thresholds and a same-item low check.',
-      'The project runs as a GitHub Actions workflow: it scans, stores prices in SQLite, renders a self-contained HTML report and publishes it to GitHub Pages. On the audit snapshot (20 Dec 2026 08:54 CST) the report showed 866 shortlisted deals, 1,097 in the library and 335 / 275 / 256 items for McDonald’s / Tastin / KFC. It is a static snapshot, not a real-time dashboard.',
+      'The project runs as a GitHub Actions workflow: it scans, stores prices in SQLite, renders a self-contained HTML report and publishes it to GitHub Pages. At the 20 Dec 2026 21:16 CST snapshot the report showed 5 alerts in the last 24 hours, 866 comparable deals in the library and 335 / 275 / 256 items for McDonald’s / Tastin / KFC. It is a static snapshot, not a real-time dashboard.',
     ],
     problem: [
       'The official apps are not open to personal scraping: Meituan and Douyin gates, login walls and anti-bot checks block direct menu collection. The project therefore uses SMZDM’s public deal feed, which aggregates group-buy tips across Meituan, Douyin, Taobao and JD. Prices are the tipster’s price at post time and may expire or vary by city and account.',
@@ -392,14 +399,14 @@ const SEEDS: ProjectSeed[] = [
     ],
     interaction: [
       'In the real tool, the online page is a static snapshot report: top hits, focus items, recent alerts and recent deals; each card links to the original SMZDM post. Locally, python serve.py exposes a settings page for thresholds and can commit the config back to GitHub. Notifications (webhook, mail, Windows toast) exist in code but were not triggered in the audit and the online report does not claim delivery.',
-      'The plate on this register is an illustrative demo, not the live report: switch brands and example products, compare a demo price with its notional original price and price floor, and change a demo 7D/30D trend. It uses DEMO DATA only and never writes to the project. Real snapshot facts are shown separately and linked through the live report button.',
+      'The register now shows real captures of the live report — the hero, today’s deals, the three-brand zone, the group-buy archive and the price-rules section — captured 20 Dec 2026. The report is a static snapshot with no trend chart, store filter or cross-brand price comparison; the live report opens from the live-project button.',
     ],
     category: 'monitoring',
     type: 'tool',
     status: 'live-snapshot',
     statusDetail: 'Static snapshot report · GitHub Pages',
     statusNote:
-      'The live page is a static report snapshot, not a real-time watchdog. The plate on this page uses DEMO DATA.',
+      'The live page is a static report snapshot, not a real-time watchdog. The register shows real captures of that snapshot report.',
     featured: true,
     featuredRank: 4,
     stack: ['Python 3.12', 'SQLite', 'GitHub Actions', 'gh-pages', 'SMZDM search feed'],
@@ -409,35 +416,35 @@ const SEEDS: ProjectSeed[] = [
     sourcePath: '',
     githubRepo: 'Wat-sons/deal-radar',
     githubSignals: 'repo',
-    cover: { kind: 'generated-plate', art: 'price-radar' },
-    previewType: 'price-radar',
-    previewMode: 'illustrative',
+    cover: { kind: 'real-capture' },
+    previewType: 'real-capture',
+    previewMode: 'capture',
+    previewKind: 'real-capture',
     previewNote:
-      'DEMO DATA only — illustrative brand, product and price examples. The live project is a static snapshot report without trend charts or store filters.',
+      'Real captures of the live Deal Radar static report (hero, deals, brands, archive, rules), captured 20 Dec 2026. The report has no trend chart, store filter or cross-brand price comparison.',
     lastUpdated: '2026-12-20',
     lastCodeUpdate: '2026-12-07',
-    snapshotAt: '2026-12-20T00:54:31Z',
+    snapshotAt: '2026-12-20T13:16:00Z',
     updated: '20 Dec 2026',
     updatedISO: '2026-12-20',
     updatedSource: REGISTER_SOURCE,
     verified: 'verified',
     verifiedAt: '2026-12-20',
     verificationNotes:
-      'Verified: live static report, real SMZDM group-buy data, three brands, 866 shortlisted / 1,097 in library at the 20 Dec 08:54 CST report, actual GitHub Actions runs. Gaps: not official menus; no city/store, trend chart or normalised cross-brand compare; 30 scheduled runs average a 9.8 h gap rather than hourly; no tests; README threshold defaults and “hourly” copy need correction; notification delivery was not tested; history depends on Actions cache.',
+      'Verified: live static report, real SMZDM group-buy data, three brands, 5 alerts in 24h / 866 comparable deals in library at the 20 Dec 21:16 CST snapshot, actual GitHub Actions runs. Gaps: not official menus; no city/store, trend chart or normalised cross-brand compare; 30 scheduled runs average a 9.8 h gap rather than hourly; no tests; README threshold defaults and “hourly” copy need correction; notification delivery was not tested; history depends on Actions cache.',
     fields: ['food', 'prices', 'monitoring', 'automation', 'smzdm'],
     facts: [
-      { label: { en: 'Hit this round', zh: '本轮命中' }, value: '3', source: 'report', asOf: '2026-12-20T00:54:31Z' },
-      { label: { en: 'Shortlisted deals', zh: '套餐收录' }, value: '866', source: 'report', asOf: '2026-12-20T00:54:31Z' },
-      { label: { en: 'Items in library', zh: '库内全部' }, value: '1,097', source: 'report', asOf: '2026-12-20T00:54:31Z' },
-      { label: { en: 'Brand mix (M / T / K)', zh: '品牌数（麦 / 塔 / 肯）' }, value: '335 / 275 / 256', source: 'report', asOf: '2026-12-20T00:54:31Z' },
+      { label: { en: '24h alerts', zh: '24 小时提醒' }, value: '5', source: 'report', asOf: '2026-12-20T13:16Z' },
+      { label: { en: 'Comparable deals in library', zh: '在库可比较' }, value: '866', source: 'report', asOf: '2026-12-20T13:16Z' },
+      { label: { en: 'Brand mix (M / T / K)', zh: '品牌数（麦 / 塔 / 肯）' }, value: '335 / 275 / 256', source: 'report', asOf: '2026-12-20T13:16Z' },
     ],
     artAlt:
-      'A paper price band for McDonald’s, KFC and Tastin with demo price tags, a self-set floor and a small demo trend line. DEMO DATA.',
-    demoTitle: 'Demo price band',
+      'Real capture of the Deal Radar report: today’s best group-buy deal, the three-brand navigation and real SMZDM-sourced prices.',
+    demoTitle: 'Deal Radar captures',
     demoBlurb:
-      'Switch brands and example products, compare a demo price with a sample floor and change the demo trend window. DEMO DATA only — not the live report.',
-    demoDataNote: 'DEMO DATA · illustrative prices and history — not the live report',
-    previewLabel: 'Three-brand price band · demo trend · price floor',
+      'Real captures from the live static report: today’s deals, the brand zone, the group-buy archive and the price rules. The live report opens externally.',
+    demoDataNote: 'Real captures · 20 Dec 2026 — a static snapshot report, not a live feed',
+    previewLabel: 'Real capture · hero · deals · brands · archive · rules',
     paletteKeywords: [
       'food', 'deal', 'radar', 'mcdonalds', 'mcdonald', 'kfc', 'tastin', 'tastien', 'price', 'monitor', 'group buy',
       '团购', '快餐', '麦当劳', '肯德基', '塔斯汀', '白菜价', '价格', '优惠', '监测',
@@ -492,6 +499,7 @@ const SEEDS: ProjectSeed[] = [
     cover: { kind: 'generated-plate', art: 'attention-matrix' },
     previewType: 'attention-matrix',
     previewMode: 'illustrative',
+    previewKind: 'lab-interactive',
     previewNote: 'Illustrative weights — not a trained model output.',
     lastUpdated: '2026-12-19',
     updated: '20 Dec 2026',
@@ -559,6 +567,7 @@ const SEEDS: ProjectSeed[] = [
     cover: { kind: 'generated-plate', art: 'ledger-bars' },
     previewType: 'ledger-bars',
     previewMode: 'illustrative',
+    previewKind: 'lab-interactive',
     previewNote: 'Sample week · demo data · CNY — not connected to a bank.',
     lastUpdated: '2026-12-19',
     updated: '20 Dec 2026',
@@ -626,6 +635,7 @@ const SEEDS: ProjectSeed[] = [
     cover: { kind: 'generated-plate', art: 'type-specimen' },
     previewType: 'type-specimen',
     previewMode: 'illustrative',
+    previewKind: 'lab-interactive',
     previewNote: 'Rule-based demo — fonts, type and no uploads.',
     lastUpdated: '2026-12-19',
     updated: '20 Dec 2026',
@@ -694,6 +704,7 @@ const SEEDS: ProjectSeed[] = [
     cover: { kind: 'generated-plate', art: 'homepage-archive' },
     previewType: 'homepage-archive',
     previewMode: 'sample',
+    previewKind: 'archive',
     previewNote: 'Archive card — static facts from the old homepage check; no live plate.',
     lastUpdated: '2026-12-17',
     lastCodeUpdate: '2026-12-17',

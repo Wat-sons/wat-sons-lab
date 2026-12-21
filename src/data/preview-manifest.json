@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "projects": {
+    "study-archive": {
+      "projectId": "study-archive",
+      "name": "Study Archive",
+      "directory": "study-archive",
+      "capturedAt": "2026-12-20T14:54:19.750Z",
+      "sourceVersion": "main@c082860987",
+      "captures": [
+        {
+          "id": "desktop",
+          "projectId": "study-archive",
+          "role": "cover-desktop",
+          "imagePath": "previews/study-archive/desktop.webp",
+          "sourceUrl": "https://wat-sons.github.io/quiz/",
+          "pageDescription": {
+            "en": "Question bank index — the real two-bank catalogue (100 + 346 questions) and local progress.",
+            "zh": "题库目录 —— 真实双题库索引（100 + 346 题）与本地学习进度。"
+          },
+          "alt": {
+            "en": "Screenshot of the Study Archive homepage with its two real question banks.",
+            "zh": "Study Archive 题库首页真实截图：两个真实题库。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@c082860987"
+        },
+        {
+          "id": "practice",
+          "projectId": "study-archive",
+          "role": "detail",
+          "imagePath": "previews/study-archive/practice.webp",
+          "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+          "pageDescription": {
+            "en": "Real practice — Blockchain final revision, question 01 after answering, with explanation and source.",
+            "zh": "真实练习 —— 区块链期末刷题第 01 题作答后：解析与来源。"
+          },
+          "alt": {
+            "en": "Screenshot of real Study Archive practice after answering a Blockchain question, showing the explanation.",
+            "zh": "Study Archive 真实练习截图：区块链题目作答后的解析与来源。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@c082860987"
+        },
+        {
+          "id": "exam",
+          "projectId": "study-archive",
+          "role": "detail",
+          "imagePath": "previews/study-archive/exam.webp",
+          "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+          "pageDescription": {
+            "en": "Exam mode — answers are held for one submit, with the real “提交试卷” control (no timer).",
+            "zh": "考试模式 —— 提交后统一评分，真实「提交试卷」按钮（无计时）。"
+          },
+          "alt": {
+            "en": "Screenshot of the Study Archive exam mode with the submit-paper flow.",
+            "zh": "Study Archive 考试模式真实截图：提交后统一评分。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@c082860987"
+        },
+        {
+          "id": "wrongbook",
+          "projectId": "study-archive",
+          "role": "detail",
+          "imagePath": "previews/study-archive/wrongbook.webp",
+          "sourceUrl": "https://wat-sons.github.io/quiz/blockchain/",
+          "pageDescription": {
+            "en": "Wrong-answer notebook — a real answered question enters the notebook and the notebook view is active.",
+            "zh": "错题本 —— 真实答错后自动收录，并进入错题本视图。"
+          },
+          "alt": {
+            "en": "Screenshot of Study Archive wrong-answer notebook after one real mistake.",
+            "zh": "Study Archive 错题本真实截图：答错一题后收录。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@c082860987"
+        },
+        {
+          "id": "mobile",
+          "projectId": "study-archive",
+          "role": "cover-mobile",
+          "imagePath": "previews/study-archive/mobile.webp",
+          "sourceUrl": "https://wat-sons.github.io/quiz/",
+          "pageDescription": {
+            "en": "Mobile question-bank index — captured from the real responsive layout at 390×844.",
+            "zh": "移动端题库目录 —— 由 390×844 真实响应式布局截取。"
+          },
+          "alt": {
+            "en": "Screenshot of the Study Archive question-bank index on mobile.",
+            "zh": "Study Archive 移动端题库目录真实截图。"
+          },
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@c082860987"
+        }
+      ]
+    },
+    "flightly": {
+      "projectId": "flightly",
+      "name": "Flightly",
+      "directory": "flighty",
+      "capturedAt": "2026-12-20T14:54:19.750Z",
+      "sourceVersion": "main@ce16ea834d",
+      "captures": [
+        {
+          "id": "desktop",
+          "projectId": "flightly",
+          "role": "cover-desktop",
+          "imagePath": "previews/flighty/desktop.webp",
+          "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+          "pageDescription": {
+            "en": "Overview — the AERIAL route atlas, five monitored routes and the latest observation summary.",
+            "zh": "总览 —— AERIAL 航线图集、五条关注航线与最新观测摘要。"
+          },
+          "alt": {
+            "en": "Screenshot of Flightly overview: route atlas, monitored routes and real recorded fares.",
+            "zh": "Flightly 总览真实截图：航线图集、关注航线与真实观测票价。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@ce16ea834d"
+        },
+        {
+          "id": "routes",
+          "projectId": "flightly",
+          "role": "detail",
+          "imagePath": "previews/flighty/routes.webp",
+          "sourceUrl": "https://wat-sons.github.io/flightly/#/routes",
+          "pageDescription": {
+            "en": "Route studio — the five route drafts, their target prices and the live monitoring list.",
+            "zh": "航线工作室 —— 五条航线草稿、目标价格与监测列表。"
+          },
+          "alt": {
+            "en": "Screenshot of Flightly route studio showing real monitored routes and their latest records.",
+            "zh": "Flightly 航线工作室真实截图：真实监测航线与最近记录。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@ce16ea834d"
+        },
+        {
+          "id": "analytics",
+          "projectId": "flightly",
+          "role": "detail",
+          "imagePath": "previews/flighty/analytics.webp",
+          "sourceUrl": "https://wat-sons.github.io/flightly/#/analytics",
+          "pageDescription": {
+            "en": "Price analysis — the 30-day recorded fare curve, comparison and observation log (stored observations only).",
+            "zh": "价格分析 —— 30 天已存票价曲线、航线对比与观测日志（仅使用已存观测）。"
+          },
+          "alt": {
+            "en": "Screenshot of Flightly price analysis with real recorded fare curve and route comparison.",
+            "zh": "Flightly 价格分析真实截图：真实已存票价曲线与航线对比。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@ce16ea834d"
+        },
+        {
+          "id": "mobile",
+          "projectId": "flightly",
+          "role": "cover-mobile",
+          "imagePath": "previews/flighty/mobile.webp",
+          "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+          "pageDescription": {
+            "en": "Mobile overview — captured from the real responsive layout at 390×844.",
+            "zh": "移动端总览 —— 由 390×844 真实响应式布局截取。"
+          },
+          "alt": {
+            "en": "Screenshot of Flightly overview in its mobile responsive layout.",
+            "zh": "Flightly 总览的真实移动端响应式截图。"
+          },
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@ce16ea834d"
+        }
+      ]
+    },
+    "xcpc-vp-tracker": {
+      "projectId": "xcpc-vp-tracker",
+      "name": "XCPC-VP-Tracker",
+      "directory": "xcpc-vp-tracker",
+      "capturedAt": "2026-12-20T14:54:19.750Z",
+      "sourceVersion": "main@4179e388d7",
+      "captures": [
+        {
+          "id": "desktop",
+          "projectId": "xcpc-vp-tracker",
+          "role": "cover-desktop",
+          "imagePath": "previews/xcpc-vp-tracker/desktop.webp",
+          "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+          "pageDescription": {
+            "en": "NEON ARENA — the real XCPC training-system hero and player dashboard.",
+            "zh": "NEON ARENA —— 真实的 XCPC 训练系统首页与玩家面板。"
+          },
+          "alt": {
+            "en": "Screenshot of the real XCPC-VP-Tracker NEON ARENA dashboard with player progress.",
+            "zh": "XCPC-VP-Tracker 真实 NEON ARENA 首页截图：玩家进度。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@4179e388d7"
+        },
+        {
+          "id": "dashboard",
+          "projectId": "xcpc-vp-tracker",
+          "role": "detail",
+          "imagePath": "previews/xcpc-vp-tracker/dashboard.webp",
+          "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+          "pageDescription": {
+            "en": "Player HUD & achievements — LV.06, 160 contests, 40 VP, 1,344 tracked problems, 585 solved.",
+            "zh": "玩家面板与成就 —— LV.06、160 场、40 场已 VP、1,344 个跟踪题位、585 已过。"
+          },
+          "alt": {
+            "en": "Screenshot of the XCPC player HUD and achievement panel with real snapshot counts.",
+            "zh": "XCPC 玩家面板与成就真实截图：真实快照计数。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@4179e388d7"
+        },
+        {
+          "id": "archive",
+          "projectId": "xcpc-vp-tracker",
+          "role": "detail",
+          "imagePath": "previews/xcpc-vp-tracker/archive.webp",
+          "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/#archive",
+          "pageDescription": {
+            "en": "Contest archive — 160 real contest records with year groups, filters and solved/VPs.",
+            "zh": "比赛档案 —— 160 条真实比赛记录，含年份分组、筛选与已过/已 VP。"
+          },
+          "alt": {
+            "en": "Screenshot of the XCPC contest archive with real contest cards, filters and progress.",
+            "zh": "XCPC 比赛档案真实截图：真实赛站卡片、筛选与进度。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@4179e388d7"
+        },
+        {
+          "id": "matrix",
+          "projectId": "xcpc-vp-tracker",
+          "role": "detail",
+          "imagePath": "previews/xcpc-vp-tracker/matrix.webp",
+          "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+          "pageDescription": {
+            "en": "Problem-state matrix — real contest card expanded: 9/9 solved, 100% VP, CF auto-checked tiles.",
+            "zh": "题目状态矩阵 —— 真实赛站卡片展开：9/9 已过、100% VP、CF 自动勾选。"
+          },
+          "alt": {
+            "en": "Screenshot of an expanded XCPC contest card with a real solved problem matrix.",
+            "zh": "XCPC 赛站卡片展开真实截图：真实已过题目矩阵。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@4179e388d7"
+        },
+        {
+          "id": "mobile",
+          "projectId": "xcpc-vp-tracker",
+          "role": "cover-mobile",
+          "imagePath": "previews/xcpc-vp-tracker/mobile.webp",
+          "sourceUrl": "https://wat-sons.github.io/XCPC-VP-Tracker/",
+          "pageDescription": {
+            "en": "Mobile NEON ARENA hero — captured from the real responsive layout at 390×844.",
+            "zh": "移动端 NEON ARENA 首页 —— 由 390×844 真实响应式布局截取。"
+          },
+          "alt": {
+            "en": "Screenshot of the real XCPC-VP-Tracker page on mobile.",
+            "zh": "XCPC-VP-Tracker 移动端真实截图。"
+          },
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "main@4179e388d7"
+        }
+      ]
+    },
+    "food-price-radar": {
+      "projectId": "food-price-radar",
+      "name": "Deal Radar",
+      "directory": "deal-radar",
+      "capturedAt": "2026-12-20T14:54:19.750Z",
+      "sourceVersion": "gh-pages@23c19b10d6",
+      "captures": [
+        {
+          "id": "desktop",
+          "projectId": "food-price-radar",
+          "role": "cover-desktop",
+          "imagePath": "previews/deal-radar/desktop.webp",
+          "sourceUrl": "https://wat-sons.github.io/deal-radar/",
+          "pageDescription": {
+            "en": "Deal Radar — the real report hero: today’s best three-brand group-buy deal and 24h ledger.",
+            "zh": "团购雷达 —— 真实报告首屏：今日三品牌团购好价与 24h 数据。"
+          },
+          "alt": {
+            "en": "Screenshot of the real Deal Radar report hero and today’s best group-buy deal.",
+            "zh": "Deal Radar 真实报告首屏截图：今日白菜价。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "gh-pages@23c19b10d6"
+        },
+        {
+          "id": "deals",
+          "projectId": "food-price-radar",
+          "role": "detail",
+          "imagePath": "previews/deal-radar/deals.webp",
+          "sourceUrl": "https://wat-sons.github.io/deal-radar/#deals",
+          "pageDescription": {
+            "en": "Today’s best deals — real 24h alerts, SMZDM source prices and original deal links.",
+            "zh": "今日白菜价 —— 真实 24h 提醒、SMZDM 来源爆料价与原帖链接。"
+          },
+          "alt": {
+            "en": "Screenshot of Deal Radar’s real today-deals section with source prices and links.",
+            "zh": "Deal Radar 今日白菜价真实截图：来源爆料价与链接。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "gh-pages@23c19b10d6"
+        },
+        {
+          "id": "brands",
+          "projectId": "food-price-radar",
+          "role": "detail",
+          "imagePath": "previews/deal-radar/brands.webp",
+          "sourceUrl": "https://wat-sons.github.io/deal-radar/#brands",
+          "pageDescription": {
+            "en": "Brand zone — McDonald’s, KFC and Tastin cards with real in-library counts and price floors.",
+            "zh": "品牌专区 —— 麦当劳 / 肯德基 / 塔斯汀贴纸：真实在库数量与白菜线。"
+          },
+          "alt": {
+            "en": "Screenshot of Deal Radar’s three-brand zone with real counts and brand-switching controls.",
+            "zh": "Deal Radar 品牌专区真实截图：三品牌与真实在库数量。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "gh-pages@23c19b10d6"
+        },
+        {
+          "id": "archive",
+          "projectId": "food-price-radar",
+          "role": "detail",
+          "imagePath": "previews/deal-radar/archive.webp",
+          "sourceUrl": "https://wat-sons.github.io/deal-radar/#archive",
+          "pageDescription": {
+            "en": "Group-buy archive — the real SMZDM-sourced deal records with title, price, platform and date.",
+            "zh": "团购档案 —— 真实 SMZDM 来源团购记录：标题、价格、平台与日期。"
+          },
+          "alt": {
+            "en": "Screenshot of Deal Radar’s real group-buy archive list sourced from SMZDM posts.",
+            "zh": "Deal Radar 团购档案真实截图：来源 SMZDM 的团购记录。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "gh-pages@23c19b10d6"
+        },
+        {
+          "id": "rules",
+          "projectId": "food-price-radar",
+          "role": "detail",
+          "imagePath": "previews/deal-radar/rules.webp",
+          "sourceUrl": "https://wat-sons.github.io/deal-radar/#rules",
+          "pageDescription": {
+            "en": "Price rules — the real detection rules, threshold list and data-honesty statement.",
+            "zh": "价格规则 —— 真实判断规则、门槛清单与数据诚实说明。"
+          },
+          "alt": {
+            "en": "Screenshot of Deal Radar’s price rule section and threshold list.",
+            "zh": "Deal Radar 价格规则真实截图：判断规则与门槛清单。"
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "gh-pages@23c19b10d6"
+        },
+        {
+          "id": "mobile",
+          "projectId": "food-price-radar",
+          "role": "cover-mobile",
+          "imagePath": "previews/deal-radar/mobile.webp",
+          "sourceUrl": "https://wat-sons.github.io/deal-radar/",
+          "pageDescription": {
+            "en": "Mobile report hero — captured from the real responsive layout at 390×844.",
+            "zh": "移动端报告首屏 —— 由 390×844 真实响应式布局截取。"
+          },
+          "alt": {
+            "en": "Screenshot of the real Deal Radar report on mobile.",
+            "zh": "Deal Radar 移动端真实报告截图。"
+          },
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "dpr": 1
+          },
+          "capturedAt": "2026-12-20T14:54:19.750Z",
+          "sourceVersion": "gh-pages@23c19b10d6"
+        }
+      ]
+    }
+  },
+  "generatedAt": "2026-12-20T14:56:35.859Z"
+}

@@ -38,8 +38,10 @@ describe('localized register data — V2.5', () => {
     expect(flightly?.githubUrl).toBe('https://github.com/Wat-sons/flightly');
     expect(flightly?.demoUrl).toBe('https://wat-sons.github.io/flightly/');
     expect(flightly?.type).toBe('product');
-    expect(flightly?.inPageStudy).toBe(true);
-    expect(flightly?.previewMode).toBe('illustrative');
+    expect(flightly?.inPageStudy).toBe(false);
+    expect(flightly?.previewKind).toBe('real-capture');
+    expect(flightly?.previewMode).toBe('capture');
+    expect(flightly?.cover.kind).toBe('real-capture');
 
     const study = getProjectBySlug('study-archive');
     expect(study?.demoUrl).toBe('https://wat-sons.github.io/quiz/');
@@ -47,13 +49,15 @@ describe('localized register data — V2.5', () => {
     expect(study?.sourcePath).toBe('quiz/');
     expect(study?.githubSignals).toBe('parent');
     expect(study?.github?.repo).toBe('Wat-sons/Wat-sons.github.io');
-    expect(study?.previewMode).toBe('sample');
+    expect(study?.previewKind).toBe('real-capture');
+    expect(study?.previewMode).toBe('capture');
     expect(study?.inPageStudy).toBe(false);
 
     const food = getProjectBySlug('food-price-radar');
     expect(food?.demoUrl).toBe('https://wat-sons.github.io/deal-radar/');
     expect(food?.githubUrl).toBe('https://github.com/Wat-sons/deal-radar');
-    expect(food?.previewNote).toContain('DEMO DATA');
+    expect(food?.previewNote).toContain('Real captures of the live Deal Radar');
+    expect(food?.previewKind).toBe('real-capture');
     expect(food?.type).toBe('tool');
 
     const archive = getProjectBySlug('data-driven-homepage');
@@ -61,6 +65,7 @@ describe('localized register data — V2.5', () => {
     expect(archive?.githubUrl).toBe('https://github.com/Wat-sons/Wat-sons.github.io');
     expect(archive?.type).toBe('archive');
     expect(archive?.featured).toBe(false);
+    expect(archive?.previewKind).toBe('archive');
 
     for (const slug of ['attention-atlas', 'ledgerline', 'typefield']) {
       const project = getProjectBySlug(slug);
@@ -70,6 +75,8 @@ describe('localized register data — V2.5', () => {
       expect(project?.github).toBeUndefined();
       expect(project?.githubSignals).toBe('none');
       expect(project?.githubUrl).toContain('github.com/Wat-sons/wat-sons-lab/blob/main/');
+      expect(project?.previewKind).toBe('lab-interactive');
+      expect(project?.previewMode).toBe('illustrative');
     }
     expect(getProjectBySlug('xcpc-vp-tracker')?.github?.language).toBe('JavaScript');
   });

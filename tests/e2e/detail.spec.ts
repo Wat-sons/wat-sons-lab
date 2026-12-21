@@ -1,5 +1,17 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Locator } from '@playwright/test';
 import { gotoHome, openProjectFromWork, stubGitHub, waitForDetailClosed } from './helpers';
+
+/** A real capture must be a loaded image, not just an <img> with the right src. */
+async function expectLoadedImage(image: Locator) {
+  await expect
+    .poll(() =>
+      image.evaluate((node) => {
+        const img = node as HTMLImageElement;
+        return img.complete && img.naturalWidth > 0 && img.naturalHeight > 0;
+      }),
+    )
+    .toBe(true);
+}
 
 test.beforeEach(async ({ page }) => {
   await stubGitHub(page);
@@ -7,6 +19,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('case file shows sourced metadata, cover, background/problem, stack and the real doors', async ({ page }) => {
+  // Cover -> gallery -> verification -> GitHub -> reading progress is a long single journey; give it headroom.
+  test.setTimeout(60_000);
   await openProjectFromWork(page, 'flightly');
   await expect(page).toHaveURL(/project=flightly/);
   const dialog = page.getByRole('dialog', { name: 'Flightly' });
@@ -27,7 +41,7 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   await expect(meta).toContainText('Last activity');
   await expect(meta).toContainText('2026-12-20 · code 2026-12-18');
   await expect(meta).toContainText('Data snapshot');
-  await expect(meta).toContainText('2026-12-20 05:01:52 UTC');
+    await expect(meta).toContainText('2026-12-20 14:01:00 UTC');
   await expect(meta).toContainText('Verified · Checked 2026-12-20');
   await expect(meta).toContainText('Register verified');
   await expect(meta).toContainText('20 Dec 2026');
@@ -35,29 +49,80 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   const verification = dialog.locator('[data-detail-verification]');
   await expect(verification.locator('.detail__fact-value')).toHaveText([
     '5',
-    '132',
-    '20 Dec 2026 05:01 UTC',
+      '155',
+    '97',
   ]);
   await expect(verification.locator('.detail__fact-label')).toHaveText([
     'Monitored routes',
-    'Stored observations',
-    'Last successful collection',
+    'Recorded observations',
+    'TYN → FOC observations',
   ]);
   await expect(verification.locator('.detail__verification-notes')).toContainText(
-    'Verified: live app, 5 configured routes, 132 stored observations at the 20 Dec snapshot',
+      'Verified: live app, 5 configured routes, 155 route observations at the 20 Dec 22:01 snapshot (97 on TYN → FOC)',
   );
   await expect(verification.locator('.detail__verification-notes')).toContainText(
-    'Gaps: collection attempts are unreliable',
+    'Gaps: collection attempts are unreliable (99 successes in the last 200 runs)',
   );
   await expect(dialog.locator('.detail__stack li')).toHaveCount(8);
-  await expect(dialog.locator('.art--flighty')).toBeVisible();
-  await expect(dialog.locator('.detail__figcaption')).toContainText('Interpretive cover');
-  await expect(dialog.locator('.detail__figcaption')).toContainText('not a screenshot');
-  await expect(dialog.locator('.detail__data-label')).toContainText(
-    'Interpretive simulation (3 generated routes and fares)',
+
+  // The formal cover is a real-capture gallery, not a generated flighty plate.
+  const figure = dialog.locator('figure[data-detail-figure="real-capture"]');
+  await expect(figure).toBeVisible();
+  await expect(dialog.locator('.detail__art')).toHaveCount(0);
+  await expect(dialog.locator('.art--flighty, .art--study, .art--xcpc, .art--food')).toHaveCount(0);
+  await expect(dialog.locator('.detail__figcaption')).toHaveCount(0);
+  await expect(dialog.locator('.detail__art .flighty__chart[role="slider"]')).toHaveCount(0);
+  const gallery = figure.locator('[data-project-gallery]');
+  await expect(gallery).toBeVisible();
+  await expect(gallery).toHaveAttribute('data-gallery-state', 'ready');
+  await expect(gallery.locator('.detail-gallery__count')).toHaveText('CAPTURE 01 / 04');
+  const stage = gallery.locator('[data-gallery-open]');
+  await expect(stage).toHaveAttribute('data-gallery-active', 'desktop');
+  await expect(stage).toHaveAttribute('aria-label', 'Click to enlarge — Overview, CAPTURE 01 / 04');
+  const stageImage = stage.locator('img');
+  await expect(stageImage).toHaveAttribute('src', '/previews/flighty/desktop.webp');
+  await expect(stageImage).toHaveAttribute('alt', /Screenshot of Flightly overview/);
+  await expectLoadedImage(stageImage);
+  await expect(gallery.locator('[data-gallery-thumb]')).toHaveCount(4);
+  for (const capture of ['desktop', 'routes', 'analytics', 'mobile']) {
+    await expect(gallery.locator(`[data-gallery-thumb="${capture}"]`)).toHaveAttribute(
+      'aria-pressed',
+      capture === 'desktop' ? 'true' : 'false',
+    );
+  }
+  // Desktop captures plus the real 390×844 mobile capture are all in the gallery.
+  await expect(gallery.locator('[data-gallery-thumb="routes"] img')).toHaveAttribute(
+    'src',
+    '/previews/flighty/routes.webp',
   );
-  await expect(dialog.locator('.detail__data-label')).toContainText('not Flightly’s recorded observations');
-  await expect(dialog.locator('.detail__art .flighty__chart[role="slider"]')).toBeVisible();
+  await expect(gallery.locator('[data-gallery-thumb="analytics"] img')).toHaveAttribute(
+    'src',
+    '/previews/flighty/analytics.webp',
+  );
+  await expect(gallery.locator('[data-gallery-thumb="mobile"] img')).toHaveAttribute(
+    'src',
+    '/previews/flighty/mobile.webp',
+  );
+  await expect(gallery.locator('.detail-gallery__fineprint')).toContainText('Viewport: 1440×1000');
+  await expect(gallery.locator('.detail-gallery__fineprint')).toContainText(
+    'Source page: https://wat-sons.github.io/flightly/#/overview',
+  );
+  await expect(gallery.locator('.detail-gallery__hint')).toContainText(
+    'Captured with Playwright from the live site.',
+  );
+  await expect(gallery.locator('[data-gallery-source]')).toHaveAttribute(
+    'href',
+    'https://wat-sons.github.io/flightly/#/overview',
+  );
+
+  // The data label is now a capture note, not an "interpretive simulation" claim.
+  await expect(dialog.locator('.detail__data-label')).toContainText('Capture / data note');
+  await expect(dialog.locator('.detail__data-label')).toContainText(
+    'Real captures of the live Flightly app (Overview, Route Studio, Price Analysis), captured 20 Dec 2026.',
+  );
+  await expect(dialog.locator('.detail__data-label')).toContainText(
+    'Screenshots are static; the live app opens externally.',
+  );
 
   // Demo door: the real deployed project, external and safe.
   const demo = dialog.locator('[data-external-demo]');
@@ -75,10 +140,10 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   await expect(repo).toHaveAttribute('rel', /noreferrer/);
   await expect(repo).toContainText('GitHub repository');
 
-  // In-page study door: the official in-register simulation, clearly secondary.
-  const study = dialog.locator('[data-detail-study-link]');
-  await expect(study).toHaveAttribute('href', '/demo/flightly');
-  await expect(study).toContainText('Try the in-page study');
+  // Shipped case files no longer route to the old in-page simulations: the gallery is the preview.
+  await expect(dialog.locator('[data-detail-study-link]')).toHaveCount(0);
+  await expect(dialog.locator('.detail__in-page')).toHaveCount(0);
+  await expect(dialog.locator('.detail__links')).not.toContainText('Try the in-page study');
 
   // GitHub signals: live API stub, no token in the request.
   await expect(dialog.locator('[data-github-panel]')).toHaveAttribute('data-github-source', 'live');
@@ -88,7 +153,10 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   await expect(dialog.locator('[data-github-language]')).toHaveText('TypeScript');
   await expect(dialog.locator('[data-github-push]')).toHaveText('18 Dec 2026');
   await expect(dialog.locator('.detail__live-note')).toContainText(
-    'A shipped project, plus an interpretive preview.',
+    'A shipped project, shown through real captures.',
+  );
+  await expect(dialog.locator('.detail__live-note')).toContainText(
+    'Screenshots are captured from the deployed project and filed with their source URL and capture date.',
   );
 
   // The drawer carries its own lightweight reading progress.
@@ -100,6 +168,122 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
       dialog.locator('.detail__reading span').evaluate((node) => Number(getComputedStyle(node).getPropertyValue('--reading'))),
     )
     .toBeGreaterThan(0.25);
+});
+
+test('the real capture gallery opens a full lightbox: thumbnails, arrows, ESC, focus and backdrop', async ({ page }) => {
+  // Lightbox + keyboard + backdrop + focus-return is a long interaction chain; give it headroom.
+  test.setTimeout(60_000);
+  await openProjectFromWork(page, 'flightly');
+  // While the lightbox is open there are two dialogs (the detail goes inert), so anchor on .detail here.
+  const dialog = page.locator('.detail');
+  const gallery = dialog.locator('[data-project-gallery]');
+  const stage = gallery.locator('[data-gallery-open]');
+  const lightbox = page.locator('[data-preview-lightbox]');
+  const counter = page.locator('.preview-lightbox__counter');
+  await expect(gallery).toBeVisible();
+  await expect(stage.locator('img')).toHaveAttribute('src', '/previews/flighty/desktop.webp');
+  await expectLoadedImage(stage.locator('img'));
+
+  // Thumbnails switch the stage between the real captures without opening the viewer.
+  await gallery.locator('[data-gallery-thumb="routes"]').click();
+  await expect(stage).toHaveAttribute('data-gallery-active', 'routes');
+  await expect(stage.locator('img')).toHaveAttribute('src', '/previews/flighty/routes.webp');
+  await expectLoadedImage(stage.locator('img'));
+  await expect(gallery.locator('.detail-gallery__count')).toHaveText('CAPTURE 02 / 04');
+  await expect(gallery.locator('.detail-gallery__caption')).toContainText('Route studio');
+  await expect(gallery.locator('[data-gallery-thumb="routes"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(gallery.locator('[data-gallery-thumb="desktop"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(lightbox).toHaveCount(0);
+
+  // Clicking the stage opens the lightbox at the same capture; the detail underneath goes inert.
+  await stage.click();
+  await expect(lightbox).toBeVisible();
+  await expect(lightbox).toHaveAttribute('role', 'dialog');
+  await expect(lightbox).toHaveAttribute('aria-modal', 'true');
+  await expect(lightbox).toHaveAttribute('aria-label', 'Flightly — real project screenshots');
+  await expect(counter).toHaveText('CAPTURE 02 / 04 · Route studio');
+  await expect(lightbox.locator('[data-lightbox-image]')).toHaveAttribute('src', '/previews/flighty/routes.webp');
+  await expectLoadedImage(lightbox.locator('[data-lightbox-image]'));
+  await expect(lightbox.locator('[data-lightbox-thumb]')).toHaveCount(4);
+  await expect(lightbox.locator('[data-lightbox-thumb="routes"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(dialog).toHaveAttribute('inert', '');
+  await expect(lightbox.locator('[data-lightbox-close]')).toBeFocused();
+  await expect(lightbox.locator('[data-lightbox-close]')).toHaveAttribute('aria-label', 'Close screenshot viewer');
+  await expect(lightbox.locator('[data-lightbox-prev]')).toHaveAttribute('aria-label', 'Previous screenshot');
+  await expect(lightbox.locator('[data-lightbox-next]')).toHaveAttribute('aria-label', 'Next screenshot');
+  await expect(lightbox.locator('.preview-lightbox__caption')).toContainText(
+    'Route studio — the five route drafts, their target prices and the live monitoring list.',
+  );
+  await expect(lightbox.locator('.preview-lightbox__caption')).toContainText('20.12.2026 · 1440×1000');
+
+  // Keyboard arrows move through the real captures; focus stays inside the viewer.
+  await page.keyboard.press('ArrowRight');
+  await expect(counter).toHaveText('CAPTURE 03 / 04 · Price analysis');
+  await expect(lightbox.locator('[data-lightbox-image]')).toHaveAttribute('src', '/previews/flighty/analytics.webp');
+  await expect(lightbox.locator('[data-lightbox-thumb="analytics"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('ArrowLeft');
+  await expect(counter).toHaveText('CAPTURE 02 / 04 · Route studio');
+  await page.keyboard.press('End');
+  await expect(counter).toHaveText('CAPTURE 04 / 04 · Mobile');
+  await expect(lightbox.locator('[data-lightbox-image]')).toHaveAttribute('src', '/previews/flighty/mobile.webp');
+  await expectLoadedImage(lightbox.locator('[data-lightbox-image]'));
+  const mobileDimensions = await lightbox.locator('[data-lightbox-image]').evaluate((node) => {
+    const img = node as HTMLImageElement;
+    return { width: img.naturalWidth, height: img.naturalHeight };
+  });
+  expect(mobileDimensions).toEqual({ width: 390, height: 844 });
+  await page.keyboard.press('Home');
+  await expect(counter).toHaveText('CAPTURE 01 / 04 · Overview');
+  await expect(lightbox.locator('[data-lightbox-image]')).toHaveAttribute('src', '/previews/flighty/desktop.webp');
+
+  // Buttons and lightbox thumbnails work like the keyboard, including wrapping at the ends.
+  await lightbox.locator('[data-lightbox-prev]').click();
+  await expect(counter).toHaveText('CAPTURE 04 / 04 · Mobile');
+  await lightbox.locator('[data-lightbox-next]').click();
+  await expect(counter).toHaveText('CAPTURE 01 / 04 · Overview');
+  await lightbox.locator('[data-lightbox-thumb="analytics"]').click();
+  await expect(counter).toHaveText('CAPTURE 03 / 04 · Price analysis');
+  await expectLoadedImage(lightbox.locator('[data-lightbox-image]'));
+
+  for (let i = 0; i < 12; i += 1) {
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => Boolean(document.activeElement?.closest('[data-preview-lightbox]')))).toBe(true);
+  }
+
+  // ESC closes only the lightbox first: the detail stays open, un-inert, and focus returns to the stage.
+  await page.keyboard.press('Escape');
+  await expect(lightbox).toHaveCount(0);
+  await expect(dialog).toBeVisible();
+  await expect(dialog).not.toHaveAttribute('inert', '');
+  await expect(page).toHaveURL(/project=flightly/);
+  await expect(stage).toBeFocused();
+  await expect(stage).toHaveAttribute('data-gallery-active', 'routes');
+  await expect(gallery.locator('.detail-gallery__count')).toHaveText('CAPTURE 02 / 04');
+
+  // Reopen and close with the close button; focus once again lands on the stage.
+  await page.keyboard.press('Enter');
+  await expect(lightbox).toBeVisible();
+  await expect(lightbox.locator('[data-lightbox-close]')).toBeFocused();
+  await lightbox.locator('[data-lightbox-close]').click();
+  await expect(lightbox).toHaveCount(0);
+  await expect(dialog).toBeVisible();
+  await expect(stage).toBeFocused();
+
+  // Reopen and close on the backdrop (the dark veil around the panel); the detail remains open.
+  await page.keyboard.press('Enter');
+  await expect(lightbox).toBeVisible();
+  await page.waitForTimeout(250);
+  const box = await lightbox.boundingBox();
+  if (!box) throw new Error('Lightbox missing');
+  await page.mouse.click(box.x + 6, box.y + 6);
+  await expect(lightbox).toHaveCount(0);
+  await expect(dialog).toBeVisible();
+  await expect(dialog).not.toHaveAttribute('inert', '');
+  await expect(stage).toBeFocused();
+
+  // With the lightbox gone, ESC closes the case file itself.
+  await page.keyboard.press('Escape');
+  await waitForDetailClosed(page);
 });
 
 test('Escape, close button and backdrop all close and restore focus', async ({ page }) => {
@@ -275,6 +459,7 @@ test('pager follows the eight-file register in order and wraps from the archive 
 test('Study Archive, Food Price Radar and the archive entry keep their real doors and labelled limits', async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   const cases = [
     {
       slug: 'study-archive',
@@ -345,33 +530,77 @@ test('Study Archive, Food Price Radar and the archive entry keep their real door
     // None of these three claims an in-page study.
     await expect(detail.locator('[data-detail-study-link]')).toHaveCount(0);
     await expect(detail.locator('[data-github-panel]')).toHaveCount(1);
+
+    if (entry.type === 'archive') {
+      // The archive keeps its interpretive plate; it is not a shipped project, so it has no capture gallery.
+      await expect(detail.locator('[data-detail-figure="real-capture"]')).toHaveCount(0);
+      await expect(detail.locator('[data-project-gallery]')).toHaveCount(0);
+      await expect(detail.locator('.detail__art .art--archive')).toBeVisible();
+    } else {
+      // Study Archive and Food Price Radar ship a real-capture gallery with a real mobile capture.
+      const figure = detail.locator('figure[data-detail-figure="real-capture"]');
+      await expect(figure).toBeVisible();
+      await expect(detail.locator('.detail__art')).toHaveCount(0);
+      await expect(detail.locator('[data-project-gallery]')).toBeVisible();
+      const stageImage = detail.locator('[data-gallery-open] img');
+      await expect(stageImage).toHaveAttribute('src', /\/desktop\.webp$/);
+      await expectLoadedImage(stageImage);
+      await expect(detail.locator('[data-gallery-thumb="mobile"] img')).toHaveAttribute('src', /\/mobile\.webp$/);
+      if (entry.slug === 'study-archive') {
+        await expect(detail.locator('.detail-gallery__count')).toHaveText('CAPTURE 01 / 05');
+        await expect(detail.locator('[data-gallery-thumb]')).toHaveCount(5);
+        await expect(detail.locator('[data-gallery-thumb="mobile"] img')).toHaveAttribute(
+          'src',
+          '/previews/study-archive/mobile.webp',
+        );
+        await expect(detail.locator('.detail__data-label')).toContainText(
+          'Real captures of the live Study Archive (bank index, practice after answering, exam mode, wrong-book view), captured 20 Dec 2026.',
+        );
+      }
+    }
   }
 
-  // Food Price Radar labels its plate as DEMO DATA and keeps the real snapshot facts separate.
+  // Food Price Radar shows real captures from the live report and keeps the real snapshot facts separate.
   await gotoHome(page, '/?project=food-price-radar');
   const food = page.getByRole('dialog', { name: 'Food Price Radar' });
-  await expect(food.locator('.detail__data-label')).toContainText('DEMO DATA only');
+  await expect(food.locator('.detail__data-label')).toContainText('Capture / data note');
+  await expect(food.locator('.detail__data-label')).toContainText(
+    'Real captures of the live Deal Radar static report (hero, deals, brands, archive, rules), captured 20 Dec 2026.',
+  );
+  await expect(food.locator('.detail__data-label')).toContainText(
+    'The report has no trend chart, store filter or cross-brand price comparison.',
+  );
+  await expect(food.locator('figure[data-detail-figure="real-capture"]')).toBeVisible();
+  await expect(food.locator('[data-project-gallery] .detail-gallery__count')).toHaveText('CAPTURE 01 / 06');
+  await expect(food.locator('[data-gallery-thumb]')).toHaveCount(6);
+  await expect(food.locator('[data-gallery-thumb="mobile"] img')).toHaveAttribute('src', '/previews/deal-radar/mobile.webp');
+  await expectLoadedImage(food.locator('[data-gallery-open] img'));
   await expect(food.locator('[data-detail-verification] .detail__fact-value')).toHaveText([
-    '3',
+    '5',
     '866',
-    '1,097',
     '335 / 275 / 256',
   ]);
   await expect(food.locator('[data-detail-verification] .detail__fact-label')).toHaveText([
-    'Hit this round',
-    'Shortlisted deals',
-    'Items in library',
+    '24h alerts',
+    'Comparable deals in library',
     'Brand mix (M / T / K)',
   ]);
   await expect(food.locator('.detail__verification-notes')).toContainText(
-    'Verified: live static report, real SMZDM group-buy data',
+    'Verified: live static report, real SMZDM group-buy data, three brands, 5 alerts in 24h / 866 comparable deals in library',
   );
 
-  // The archive points at the previous home and keeps its provenance note.
+  // The archive points at the previous home, keeps its interpretive plate and provenance note.
   await gotoHome(page, '/?project=data-driven-homepage');
   const archive = page.getByRole('dialog', { name: 'Data-Driven Homepage' });
   await expect(archive.locator('.detail__live-note')).toContainText('An archive entry, kept for provenance.');
   await expect(archive.locator('.detail__link-hint').first()).toContainText('wat-sons.github.io/');
+  await expect(archive.locator('.detail__data-label')).toContainText(
+    'Archive card — static facts from the old homepage check; no live plate.',
+  );
+  await expect(archive.locator('[data-detail-figure="real-capture"]')).toHaveCount(0);
+  await expect(archive.locator('[data-project-gallery]')).toHaveCount(0);
+  await expect(archive.locator('.detail__art .art--archive')).toBeVisible();
+  await expect(archive.locator('.detail__figcaption')).toContainText('Interpretive cover');
 });
 
 test('lab experiments use in-page demos and in-register sources, with no invented GitHub repo', async ({ page }) => {
@@ -393,6 +622,10 @@ test('lab experiments use in-page demos and in-register sources, with no invente
   await expect(dialog.locator('[data-github-panel]')).toHaveCount(0);
   await expect(dialog.locator('.detail__live-note')).toContainText('A lab experiment, kept in this register.');
   await expect(dialog.locator('.detail__github-note')).toContainText('No standalone repository is claimed');
+  // Lab case files keep their operable interpretive plate; they never show a screenshot gallery.
+  await expect(dialog.locator('.detail__art .art--ledger')).toBeVisible();
+  await expect(dialog.locator('[data-project-gallery]')).toHaveCount(0);
+  await expect(dialog.locator('[data-detail-figure="real-capture"]')).toHaveCount(0);
 
   await demo.click();
   await expect(page).toHaveURL(/\/demo\/ledgerline$/);
@@ -420,23 +653,60 @@ test('lab experiments use in-page demos and in-register sources, with no invente
   await page.locator('.detail__close').click();
   await waitForDetailClosed(page);
   await expect(page).toHaveURL(/\/$/);
+
+  // Attention Atlas and Typefield keep their own detail plates and in-page demo doors.
+  for (const [slug, name, art] of [
+    ['attention-atlas', 'Attention Atlas', '.art--attn'],
+    ['typefield', 'Typefield', '.art--type'],
+  ] as const) {
+    await gotoHome(page, `/?project=${slug}`);
+    const lab = page.getByRole('dialog', { name });
+    await expect(lab.locator('.detail__art')).toBeVisible();
+    await expect(lab.locator(`.detail__art ${art}`)).toBeVisible();
+    await expect(lab.locator('[data-project-gallery]')).toHaveCount(0);
+    await expect(lab.locator('[data-detail-demo-link]')).toHaveAttribute('href', `/demo/${slug}`);
+    await expect(lab.locator('[data-external-demo]')).toHaveCount(0);
+    await expect(lab.locator('[data-github-panel]')).toHaveCount(0);
+  }
 });
 
-test('in-page study links from the two real projects open the simulated studies', async ({ page }) => {
-  const studies = [
+test('real case files no longer link to the old in-page studies; the legacy /demo routes still open directly', async ({
+  page,
+}) => {
+  const shipped = [
     { slug: 'flightly', type: 'product', demoUrl: 'https://wat-sons.github.io/flightly/' },
     { slug: 'xcpc-vp-tracker', type: 'tool', demoUrl: 'https://wat-sons.github.io/XCPC-VP-Tracker/' },
   ] as const;
-  for (const { slug, type, demoUrl } of studies) {
-    await openProjectFromWork(page, slug);
+
+  // The shipped case files use the real-capture gallery; the in-page simulation door is gone.
+  for (const { slug, type, demoUrl } of shipped) {
+    await gotoHome(page, `/?project=${slug}`);
     const dialog = page.getByRole('dialog');
-    const study = dialog.locator('[data-detail-study-link]');
-    await expect(study).toHaveAttribute('href', `/demo/${slug}`);
-    await study.click();
+    const detail = page.locator('.detail');
+    await expect(detail).toHaveAttribute('data-project', slug);
+    await expect(detail).toHaveAttribute('data-type', type);
+    await expect(dialog.locator('[data-detail-study-link]')).toHaveCount(0);
+    await expect(dialog.locator('.detail__in-page')).toHaveCount(0);
+    await expect(dialog.locator('.detail__links')).not.toContainText('Try the in-page study');
+    // The real-capture gallery and real doors remain.
+    await expect(dialog.locator('figure[data-detail-figure="real-capture"]')).toBeVisible();
+    await expect(dialog.locator('[data-project-gallery]')).toBeVisible();
+    await expectLoadedImage(dialog.locator('[data-gallery-open] img'));
+    await expect(dialog.locator('[data-external-demo]')).toHaveAttribute('href', demoUrl);
+    await expect(dialog.locator('[data-external-demo]')).toContainText('Open real demo');
+    await expect(dialog.locator('[data-source-link]')).toHaveAttribute('target', '_blank');
+    await expect(dialog.locator('[data-source-link]')).toContainText('GitHub repository');
+  }
+
+  // The old simulation URLs are still directly reachable as standalone studies (covered by demos.spec.ts).
+  for (const { slug, type, demoUrl } of shipped) {
+    await page.goto(`/demo/${slug}`, { waitUntil: 'networkidle' });
     await expect(page).toHaveURL(new RegExp(`/demo/${slug}$`));
+    await expect(page.locator('h1')).toHaveText(slug === 'flightly' ? 'Flightly' : 'XCPC-VP-Tracker');
     const context = page.locator('.demo-context');
     await expect(context).toHaveAttribute('data-type', type);
     await expect(context).toContainText('compact, simulated study');
+    await expect(page.locator('.demo-data-badge')).toBeVisible();
     // The shipped project keeps a real external demo door beside its source link.
     const realDemo = context.locator('[data-real-demo-link]');
     await expect(realDemo).toHaveCount(1);
@@ -447,7 +717,6 @@ test('in-page study links from the two real projects open the simulated studies'
     const source = context.locator('[data-source-link]');
     await expect(source).toHaveAttribute('target', '_blank');
     await expect(source).toContainText('GitHub repository');
-    await page.goto('/', { waitUntil: 'networkidle' });
   }
 });
 

@@ -50,12 +50,14 @@ test.describe('route lifecycle: scroll, focus and theme', () => {
     await page.locator('.site-header .theme-toggle').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
-    await page.locator('#work-title-flightly a').scrollIntoViewIfNeeded();
-    await page.locator('#work-title-flightly a').click();
+    // Formal case files no longer link to legacy in-page studies; use a lab
+    // experiment's real in-register study for the detail → demo lifecycle.
+    await page.locator('#work-title-attention-atlas a').scrollIntoViewIfNeeded();
+    await page.locator('#work-title-attention-atlas a').click();
     await expect(page.locator('.detail__close')).toBeFocused();
-    await page.locator('[data-detail-study-link]').click();
-    await expect(page).toHaveURL(/\/demo\/flightly$/);
-    await expect(page.locator('h1')).toHaveText('Flightly');
+    await page.locator('.detail__links [data-detail-demo-link]').click();
+    await expect(page).toHaveURL(/\/demo\/attention-atlas$/);
+    await expect(page.locator('h1')).toHaveText('Attention Atlas');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('main');
