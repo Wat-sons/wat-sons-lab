@@ -82,7 +82,7 @@ const CAPTURE_CASES: CaptureCase[] = [
       desktop: /Overview — the AERIAL JOURNAL hero/,
       routes: /Route studio — the five-route journal/,
       analytics: /Price analysis — AERO reading the fare notes/,
-      mobile: /Mobile overview — AERO in the sunset window/,
+      mobile: /Mobile overview — AERO in the airport window/,
     },
     demo: FLIGHTLY_DEMO,
     source: FLIGHTLY_SOURCE,

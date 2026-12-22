@@ -196,7 +196,7 @@ const en = {
           version: 'V2.7',
           date: '2026.12.22',
           title: 'Flightly — Aerial Journal',
-          note: 'Flightly reopens as AERIAL JOURNAL: original navigator AERO, a sunset-window hero with a real boarding pass, a route ledger and AERO reading notes. Fresh real captures of the live app replace the previous set; no simulated anime UI is drawn in the register.',
+          note: 'Flightly reopens as AERIAL JOURNAL Vol. 02: an adult original navigator AERO at an airport window, a huge FLIGHTLY masthead, a real-data route strip (not a fake search bar), route ledger and AERO reading notes. Fresh real captures of the live app replace the previous set; no simulated anime UI is drawn in the register.',
           current: true,
         },
         {
@@ -612,7 +612,7 @@ const zh: typeof en = {
           version: 'V2.7',
           date: '2026.12.22',
           title: 'Flightly — Aerial Journal',
-          note: 'Flightly 以 AERIAL JOURNAL / 空中旅行手札回归：原创领航员 AERO、带真实登机牌的日落舷窗首屏、航线手账与 AERO 读价。主站替换为线上应用的最新真实截图，没有另画一套模拟动漫界面。',
+          note: 'Flightly 以 AERIAL JOURNAL / 空中旅行手札 Vol. 02 回归：成年领航员 AERO 的机场舷窗首屏、超大 FLIGHTLY 字标、真实航线信息条（不是假搜索框）、手账与 AERO 读价。主站替换为线上应用的最新真实截图，没有另画一套模拟动漫界面。',
           current: true,
         },
         {

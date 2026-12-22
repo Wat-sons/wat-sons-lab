@@ -124,8 +124,8 @@
       "projectId": "flightly",
       "name": "Flightly",
       "directory": "flighty",
-      "capturedAt": "2026-12-22T04:12:03.916Z",
-      "sourceVersion": "main@7dcca4d89d",
+      "capturedAt": "2026-12-22T05:28:40.940Z",
+      "sourceVersion": "main@a2364766ee",
       "captures": [
         {
           "id": "desktop",
@@ -134,20 +134,20 @@
           "imagePath": "previews/flighty/desktop.webp",
           "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
           "pageDescription": {
-            "en": "Overview — the AERIAL JOURNAL hero with AERO by the sunset window, a real boarding pass and the live route atlas below.",
-            "zh": "总览 —— AERIAL JOURNAL 首屏：AERO 舷窗日落、真实登机牌与下方实时航线图集。"
+            "en": "Overview — the AERIAL JOURNAL hero with AERO by the airport window, the bold FLIGHTLY wordmark, a real route strip and the live atlas below.",
+            "zh": "总览 —— AERIAL JOURNAL 首屏：AERO 机场舷窗、超大 FLIGHTLY 字标、真实航线信息条与下方实时航线图集。"
           },
           "alt": {
-            "en": "Screenshot of FLIGHTLY — AERIAL JOURNAL overview: AERO in the airplane window, a real boarding pass and the route atlas.",
-            "zh": "FLIGHTLY — AERIAL JOURNAL 总览真实截图：AERO 舷窗插画、真实登机牌与航线图集。"
+            "en": "Screenshot of FLIGHTLY — AERIAL JOURNAL overview: AERO in the airport window with the big FLIGHTLY wordmark, a real route strip and the route atlas.",
+            "zh": "FLIGHTLY — AERIAL JOURNAL 总览真实截图：AERO 机场舷窗主视觉、超大 FLIGHTLY 字标、真实航线信息条与航线图集。"
           },
           "viewport": {
             "width": 1440,
             "height": 1000,
             "dpr": 1
           },
-          "capturedAt": "2026-12-22T04:12:03.916Z",
-          "sourceVersion": "main@7dcca4d89d"
+          "capturedAt": "2026-12-22T05:28:40.940Z",
+          "sourceVersion": "main@a2364766ee"
         },
         {
           "id": "routes",
@@ -168,8 +168,8 @@
             "height": 1000,
             "dpr": 1
           },
-          "capturedAt": "2026-12-22T04:12:03.916Z",
-          "sourceVersion": "main@7dcca4d89d"
+          "capturedAt": "2026-12-22T05:28:40.940Z",
+          "sourceVersion": "main@a2364766ee"
         },
         {
           "id": "analytics",
@@ -190,8 +190,8 @@
             "height": 1000,
             "dpr": 1
           },
-          "capturedAt": "2026-12-22T04:12:03.916Z",
-          "sourceVersion": "main@7dcca4d89d"
+          "capturedAt": "2026-12-22T05:28:40.940Z",
+          "sourceVersion": "main@a2364766ee"
         },
         {
           "id": "mobile",
@@ -200,8 +200,8 @@
           "imagePath": "previews/flighty/mobile.webp",
           "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
           "pageDescription": {
-            "en": "Mobile overview — AERO in the sunset window and the journal hero, captured from the real responsive layout at 390×844.",
-            "zh": "移动端总览 —— 390×844 真实响应式布局下的 AERO 舷窗与手札首屏。"
+            "en": "Mobile overview — AERO in the airport window and the journal hero, captured from the real responsive layout at 390×844.",
+            "zh": "移动端总览 —— 390×844 真实响应式布局下的 AERO 机场舷窗与手札首屏。"
           },
           "alt": {
             "en": "Screenshot of FLIGHTLY — AERIAL JOURNAL mobile overview with AERO in the airplane window.",
@@ -212,8 +212,8 @@
             "height": 844,
             "dpr": 1
           },
-          "capturedAt": "2026-12-22T04:12:03.916Z",
-          "sourceVersion": "main@7dcca4d89d"
+          "capturedAt": "2026-12-22T05:28:40.940Z",
+          "sourceVersion": "main@a2364766ee"
         }
       ]
     },
@@ -478,5 +478,5 @@
       ]
     }
   },
-  "generatedAt": "2026-12-22T04:12:43.430Z"
+  "generatedAt": "2026-12-22T05:29:20.100Z"
 }

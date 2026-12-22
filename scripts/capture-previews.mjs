@@ -148,12 +148,12 @@ const PROJECTS = {
           if (!body.includes('航线图集') || !body.includes('TYN')) throw new Error('Flightly overview did not render');
         },
         description: text(
-          'Overview — the AERIAL JOURNAL hero with AERO by the sunset window, a real boarding pass and the live route atlas below.',
-          '总览 —— AERIAL JOURNAL 首屏：AERO 舷窗日落、真实登机牌与下方实时航线图集。',
+          'Overview — the AERIAL JOURNAL hero with AERO by the airport window, the bold FLIGHTLY wordmark, a real route strip and the live atlas below.',
+          '总览 —— AERIAL JOURNAL 首屏：AERO 机场舷窗、超大 FLIGHTLY 字标、真实航线信息条与下方实时航线图集。',
         ),
         alt: text(
-          'Screenshot of FLIGHTLY — AERIAL JOURNAL overview: AERO in the airplane window, a real boarding pass and the route atlas.',
-          'FLIGHTLY — AERIAL JOURNAL 总览真实截图：AERO 舷窗插画、真实登机牌与航线图集。',
+          'Screenshot of FLIGHTLY — AERIAL JOURNAL overview: AERO in the airport window with the big FLIGHTLY wordmark, a real route strip and the route atlas.',
+          'FLIGHTLY — AERIAL JOURNAL 总览真实截图：AERO 机场舷窗主视觉、超大 FLIGHTLY 字标、真实航线信息条与航线图集。',
         ),
       },
       {
@@ -224,7 +224,7 @@ const PROJECTS = {
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
           if (overflow > 1) throw new Error(`Flightly mobile has horizontal overflow: ${overflow}px`);
         },
-        description: text('Mobile overview — AERO in the sunset window and the journal hero, captured from the real responsive layout at 390×844.', '移动端总览 —— 390×844 真实响应式布局下的 AERO 舷窗与手札首屏。'),
+        description: text('Mobile overview — AERO in the airport window and the journal hero, captured from the real responsive layout at 390×844.', '移动端总览 —— 390×844 真实响应式布局下的 AERO 机场舷窗与手札首屏。'),
         alt: text('Screenshot of FLIGHTLY — AERIAL JOURNAL mobile overview with AERO in the airplane window.', 'FLIGHTLY — AERIAL JOURNAL 移动端总览真实截图：AERO 舷窗与手札首屏。'),
       },
     ],

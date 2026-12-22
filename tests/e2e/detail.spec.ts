@@ -41,9 +41,9 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   await expect(dialog.getByRole('heading', { name: 'How it is verified' })).toBeVisible();
   const meta = dialog.locator('.detail__meta');
   await expect(meta).toContainText('Last activity');
-  await expect(meta).toContainText('2026-12-22 · code 2026-12-21');
+  await expect(meta).toContainText('2026-12-22');
   await expect(meta).toContainText('Data snapshot');
-    await expect(meta).toContainText('2026-12-22 04:01:00 UTC');
+    await expect(meta).toContainText('2026-12-22 05:15:00 UTC');
   await expect(meta).toContainText('Verified · Checked 2026-12-22');
   await expect(meta).toContainText('Register verified');
   await expect(meta).toContainText('22 Dec 2026');
@@ -51,8 +51,8 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   const verification = dialog.locator('[data-detail-verification]');
   await expect(verification.locator('.detail__fact-value')).toHaveText([
     '5',
-      '220',
-    '135',
+      '224',
+    '139',
   ]);
   await expect(verification.locator('.detail__fact-label')).toHaveText([
     'Monitored routes',
@@ -60,10 +60,10 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
     'TYN → FOC observations',
   ]);
   await expect(verification.locator('.detail__verification-notes')).toContainText(
-      'Verified: live app, 5 configured routes, 220 recorded route observations at the 22 Dec 12:01 snapshot (135 on TYN → FOC)',
+      'Verified: live app, 5 configured routes, 224 recorded route observations at the 22 Dec 13:15 snapshot (139 on TYN → FOC)',
   );
   await expect(verification.locator('.detail__verification-notes')).toContainText(
-    'Gaps: collection attempts remain uneven (94 successful runs in the last 200)',
+    'Gaps: collection attempts remain uneven (93 successful runs in the last 200)',
   );
   await expect(dialog.locator('.detail__stack li')).toHaveCount(8);
 
@@ -120,7 +120,7 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   // The data label is now a capture note, not an "interpretive simulation" claim.
   await expect(dialog.locator('.detail__data-label')).toContainText('Capture / data note');
   await expect(dialog.locator('.detail__data-label')).toContainText(
-    'Fresh real captures of the live FLIGHTLY — AERIAL JOURNAL (journal hero, Route Studio, Price Analysis), captured 22 Dec 2026.',
+    'Fresh real captures of the live FLIGHTLY — AERIAL JOURNAL Vol. 02 (airport-window hero with AERO and a real route strip, Route Studio, Price Analysis), captured 22 Dec 2026.',
   );
   await expect(dialog.locator('.detail__data-label')).toContainText(
     'Screenshots are static; the live app opens externally.',
