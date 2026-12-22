@@ -302,7 +302,7 @@ test('the register exposes all eight files with type, discipline, status and ver
     'Archive / Verified 20.12.26',
   ]);
   await expect(index.locator('.index-card__name-zh')).toHaveText([
-    'Flightly 航线图集',
+    'Flightly 空中旅行手札',
     '刷题小站',
     'XCPC VP 打卡台',
     '团购雷达',
@@ -573,7 +573,7 @@ test.describe('Chinese interface', () => {
     await expect(page.locator('#index-results-count')).toHaveText('显示 08 / 08 个文件');
     await expect(index.locator('.index-card__title')).toHaveText(REGISTER_FILES);
     await expect(index.locator('.index-card__name-zh')).toHaveText([
-      'Flightly 航线图集',
+      'Flightly 空中旅行手札',
       '刷题小站',
       'XCPC VP 打卡台',
       '团购雷达',

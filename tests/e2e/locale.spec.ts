@@ -144,7 +144,7 @@ test.describe('中文界面（zh-CN 浏览器）', () => {
     await expect(dialog).toHaveAttribute('data-type', 'product');
     await expect(page.locator('.detail__bar-title')).toHaveText('案卷');
     await expect(dialog.locator('#detail-title')).toHaveText('Flightly');
-    await expect(dialog.locator('.detail__name-zh')).toHaveText('Flightly 航线图集');
+  await expect(dialog.locator('.detail__name-zh')).toHaveText('Flightly 空中旅行手札');
     await expect(dialog.getByRole('heading', { name: '项目背景' })).toBeVisible();
     await expect(dialog.getByRole('heading', { name: '解决的问题' })).toBeVisible();
     await expect(dialog.getByRole('heading', { name: '实际用途' })).toBeVisible();
@@ -296,10 +296,10 @@ test.describe('中文界面（zh-CN 浏览器）', () => {
       '05工作手记',
     ]);
     await expect(page.locator('.notes__meta-title')).toHaveText(['版本记录', '早期痕迹']);
-    await expect(page.locator('.release-log__version')).toHaveText(['V2.6', 'V2.5', 'V2.1', 'V2.0']);
-    await expect(page.locator('.release-log__item.is-current')).toContainText('真实项目截图');
+    await expect(page.locator('.release-log__version')).toHaveText(['V2.7', 'V2.6', 'V2.5', 'V2.1', 'V2.0']);
+    await expect(page.locator('.release-log__item.is-current')).toContainText('Flightly — Aerial Journal');
     await expect(page.locator('.release-log__item.is-current')).toContainText(
-      '线上 Flightly',
+      'AERIAL JOURNAL',
     );
     await expect(page.locator('.earlier-traces__label')).toHaveText([
       'Data-Driven Homepage',

@@ -2,9 +2,11 @@
 
 一个可探索、可操作的个人数字项目集合：**产品展厅 + 项目索引 + 数据工具集 + 技术实验室 + 个人数字档案**。视觉延续 **Swiss Editorial Design + Digital Brutalism + Experimental Interface**：暖灰纸、墨黑、信号橙、鼠尾草绿，Archivo / Instrument Serif / JetBrains Mono，`IDEAS INTO SYSTEMS.` Hero 与自绘 SVG 展板。
 
+**V2.7 已上线（2026-12-22）**：**Flightly → AERIAL JOURNAL / 空中旅行手札**。Flightly 完成 Anime Aviation 视觉改版：原创领航员 AERO、日落舷窗 Hero、真实登机牌、手札式航线列表与 AERO 读价。主站重新采集了线上 FLIGHTLY — AERIAL JOURNAL 的 **4 张真实截图**（`main@7dcca4d89d`，2026-12-22 04:12 UTC）并替换旧封面/画廊；facts 更新为 **5 航线 / 220 条观测 / TYN→FOC 135 条**（2026-12-22 12:01 CST 快照）。登记表没有另画动漫版模拟 UI：所有封面与预览仍来自线上真实页面。
+
 **V2.6 已上线（2026-12-20）**：**正式项目封面 = 真实项目截图**。Flightly、Study Archive、XCPC-VP-Tracker、Food Price Radar 的首页封面与详情主视觉改为从线上真实页面截取的 **20 张 WebP**（桌面 1440×1000 + 移动 390×844 + 详情页）；新增真实截图编辑器式 frame、桌面 capture 切换、移动端真实移动封面、详情截图画廊 + 全屏 lightbox（键盘 ←/→、Home/End、Esc、缩略图、触屏滑动）、`preview-manifest` 与 `npm run capture:previews` 离线采集管线（失败保留旧有效截图并记日志）。三个实验室实验**保留交互展板**，并明确区分 `REAL CAPTURE` 与 `LAB INTERACTIVE DEMO`。V2.5 的 8 条登记、4 种版式节奏、索引、命令面板、双语与可访问性全部保留。
 
-> 当前版本：**V2.6 / Vol. 02**（2026-12-20）
+> 当前版本：**V2.7 / Vol. 02**（2026-12-22）
 >
 > 工作目录：`D:\Claude Code project\projects\项目主站`
 >
@@ -16,7 +18,7 @@
 - **公开站点：https://wat-sons.github.io/wat-sons-lab/**
 - **GitHub 仓库：https://github.com/Wat-sons/wat-sons-lab**
 - 四件已上线：
-  - **Flightly** — [真实 Demo](https://wat-sons.github.io/flightly/) · [GitHub](https://github.com/Wat-sons/flightly)
+  - **Flightly — AERIAL JOURNAL** — [真实 Demo](https://wat-sons.github.io/flightly/) · [GitHub](https://github.com/Wat-sons/flightly)
   - **Study Archive** — [真实刷题小站](https://wat-sons.github.io/quiz/) · [源码（父仓库 `quiz/`）](https://github.com/Wat-sons/Wat-sons.github.io/tree/main/quiz)
   - **XCPC-VP-Tracker** — [真实面板](https://wat-sons.github.io/XCPC-VP-Tracker/) · [GitHub](https://github.com/Wat-sons/XCPC-VP-Tracker)
   - **Food Price Radar** — [真实快照报告](https://wat-sons.github.io/deal-radar/) · [GitHub](https://github.com/Wat-sons/deal-radar)
@@ -53,7 +55,7 @@ npm run test:e2e       # Playwright：147 tests / 16 files（端到端 / a11y / 
 
 | # | 项目 | 形态 / 领域 | 状态 | 真实入口 | 源码 | 封面 / 预览素材 |
 |---|---|---|---|---|---|---|
-| P.01 | **Flightly** | product / monitoring | live · verified | https://wat-sons.github.io/flighty/ | https://github.com/Wat-sons/flightly | **REAL CAPTURE**：真实 Overview / Route Studio / Price Analysis + mobile；真实产品 5 航线 / 155 观测 |
+| P.01 | **Flightly — AERIAL JOURNAL** | product / monitoring | live · verified | https://wat-sons.github.io/flighty/ | https://github.com/Wat-sons/flightly | **REAL CAPTURE**：AERIAL JOURNAL Hero / Route Studio / Price Analysis + mobile；真实产品 5 航线 / 220 观测（TYN→FOC 135） |
 | P.02 | **Study Archive** | product / learning | live · verified | https://wat-sons.github.io/quiz/ | https://github.com/Wat-sons/Wat-sons.github.io/tree/main/quiz | **REAL CAPTURE**：真实题库目录 / 作答后练习 / 考试模式 / 错题本 + mobile；真实 2 题库 / 446 题 |
 | P.03 | **XCPC-VP-Tracker** | tool / learning | live-snapshot · partial | https://wat-sons.github.io/XCPC-VP-Tracker/ | https://github.com/Wat-sons/XCPC-VP-Tracker | **REAL CAPTURE**：NEON ARENA / 玩家 HUD / 160 场档案 / 展开 9-9 矩阵 + mobile；2026-10-01 快照，待清理 |
 | P.04 | **Food Price Radar** | tool / monitoring | live-snapshot · verified | https://wat-sons.github.io/deal-radar/ | https://github.com/Wat-sons/deal-radar | **REAL CAPTURE**：报告首屏 / 今日白菜价 / 品牌专区 / 团购档案 / 价格规则 + mobile；静态快照报告 |
@@ -64,7 +66,16 @@ npm run test:e2e       # Playwright：147 tests / 16 files（端到端 / a11y / 
 
 > 真实产品由外部仓库维护；本站不拥有、不嵌入、不代理它们。Study Archive 的源码是父仓库的 `quiz/` 子目录，不是独立仓库；GitHub 信号面板会注明「父仓库」。旧短拼写 `?project=flighty` / `/demo/flighty` 仍解析到 `flightly` 并规范化。Data-Driven Homepage 属于档案，不进入 Selected Works。
 
-## V2.6 结构
+## V2.7 变更（Flightly — AERIAL JOURNAL）
+
+- **Flightly 新视觉**：`FLIGHTLY — AERIAL JOURNAL / 空中旅行手札`，原创领航员 **AERO**（五状态）+ 日落舷窗 Hero + 真实登机牌 + 路线手账 + AERO 读价；详细设计在 Flightly 仓库的 `docs/AERIAL_JOURNAL_V2.md` 与 `docs/AERO_CHARACTER.md`。
+- **真实截图重采**：`npm run capture:previews -- --project=flighty` 从线上 `https://wat-sons.github.io/flightly/` 重新截取 `desktop`、`routes`、`analytics`、`mobile`（1440×1000 / 390×844）；`preview-manifest.json` 记录 `capturedAt: 2026-12-22T04:12:03.916Z`、`sourceVersion: main@7dcca4d89d`。其余三个项目的截图保留 V2.6 原样。
+- **事实更新**：5 条配置航线；220 条已记录观测（TYN→FOC 135 条）；最近 200 次采集 94 次成功（2026-12-22 12:01 CST 快照；source: Flightly `data/analytics.json` / `latest.json`）。
+- **文案与元数据**：`projects.ts` / `projectCopy.ts` 的 Flightly 名称副标、描述、背景、交互、facts、verification、previewNote、artAlt、keywords 与日期更新；中英文案同步；`REGISTER_SOURCE` 更新为 22 Dec 2026。项目 `name` 仍为 **Flightly**，canonical id 仍为 `flightly`，素材目录仍为 `previews/flighty/`。
+- **发布记录**：新增 V2.7 release-log 条目；旧 V2.6 真实截图系统保留。
+- **测试**：unit 67 项；受影响 E2E（detail / real-captures / previews / v25 / index / locale）更新日期、facts、alt/描述与逐项目捕获日期断言；不降低真实截图与可访问性检查。
+
+## 当前结构
 
 | 章节 | 内容 |
 |---|---|
@@ -82,7 +93,7 @@ npm run test:e2e       # Playwright：147 tests / 16 files（端到端 / a11y / 
 ## 数据诚实声明
 
 1. **正式项目封面与详情主视觉（4 个）**：全部是真实线上页面的截图，`preview-manifest.json` 记录来源 URL、视口、截取时间与源码版本；不使用 AI 生成图、不重绘不一致 UI、不用 iframe 代替；未采集成功时显示明确不可用状态，不补假图。截图是采集时刻的快照，数字会随线上变化。
-2. **Flightly**：真实截图来自 20 Dec 2026 22:01 CST 快照（5 航线 / 155 观测 / TYN→FOC 97）；真实产品采集约有一半尝试失败，最近一次采集包含失败状态，截图中保留；不是订票引擎。
+2. **Flightly — AERIAL JOURNAL**：真实截图来自 22 Dec 2026 12:12 CST 重新采集（`main@7dcca4d89d`；5 航线 / 220 观测 / TYN→FOC 135，12:01 CST 快照）；Hero、Route Studio 与 Price Analysis 全部截自线上 Anime Aviation 版本，主站不重绘 UI。真实产品采集仍不稳定（最近 200 次中 94 次成功）；不是订票引擎。
 3. **XCPC-VP-Tracker**：真实截图来自当前线上 NEON ARENA 页面；数据仍是 2026-10-01 快照，`verified: partial` —— 重复卡、示例目录污染、手动 VP 复位、QOJ 未接线、计数口径混合等问题仍写入详情，数据清理刷新后才可升回 P.02。截图是真实页面状态，不代表问题已修复。
 4. **Study Archive**：真实截图包含真实题库题目/解析/错题本状态（题库 2 / 446：区块链 100；习思想 346 = 198 单选 + 140 多选 + 8 判断）；代码不复制题库正文；不称官方真题/官方题库；考试无计时；进度只在当前浏览器。
 5. **Food Price Radar / Deal Radar**：真实截图来自静态快照报告（20 Dec 2026 21:16 CST：24h 提醒 5 / 在库可比较 866 / 品牌 335-275-256）；由 SMZDM 好价爆料驱动，不是官方菜单，无城市/门店、无趋势图、无跨品牌同价比较，实际定时运行平均约 9.8 小时间隔（并非每小时）。

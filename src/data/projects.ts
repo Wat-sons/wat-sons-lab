@@ -119,7 +119,7 @@ export interface Project {
 
 type ProjectSeed = Omit<Project, 'slug' | 'title' | 'categoryId'>;
 
-const REGISTER_SOURCE = 'WAT—SONS / LAB project register · verified 20 Dec 2026';
+const REGISTER_SOURCE = 'WAT—SONS / LAB project register · verified 22 Dec 2026';
 
 const PROJECT_GITHUB_NOTE =
   'Stars, forks, language and last push come from the public GitHub REST API when reachable, cached locally for six hours. If the request fails, the verified register snapshot is shown. No token is sent from this page.';
@@ -139,14 +139,14 @@ const SEEDS: ProjectSeed[] = [
     number: 'P.01',
     code: 'PROD—001',
     name: 'Flightly',
-    nameZh: 'Flightly 航线图集',
-    description: 'A personal flight-price atlas.',
+    nameZh: 'Flightly 空中旅行手札',
+    description: 'Aerial Journal — a personal flight-fare notebook with an original sky navigator.',
     useCase:
-      'Follow five domestic one-way routes, read stored fare observations and compare a small monitored set. It is a personal observation atlas, not a booking engine.',
+      'Follow five domestic one-way routes, read stored fare observations and keep a small monitored set inside an Aerial Journal. It is a personal observation notebook, not a booking engine.',
     summary:
-      'A one-person flight-price observation atlas: monitored routes, airport nodes, stored fares and a collection log on one map.',
+      'A one-person flight-fare journal: an original navigator AERO, a sunset airplane window, a live route atlas, boarding-pass observations and a collection log.',
     background: [
-      'Flightly — AERIAL — is a personal flight-price observation atlas. It began with a narrow question: can a tracker feel like a map you read rather than a dashboard you manage? Routes, airport nodes, observed fares and price history sit in one frame, built around a local SVG world map and one selected route.',
+      'Flightly — AERIAL JOURNAL — is a personal flight-fare observation notebook. It began with a narrow question: can a tracker feel like a travel journal you read rather than a dashboard you manage? The 2026 Aerial Journal edition pairs a sunset airplane window and original navigator AERO with a local SVG world map, observed fares and a recorded price history.',
       'A scheduled collector writes fare observations from FlyAI (Fliggy’s official MCP/CLI) into JSON and JSONL files in the repository; the front end reads only what has been stored. There is no server, database or login. It is an instrument for one person, not a booking engine.',
     ],
     problem: [
@@ -154,8 +154,8 @@ const SEEDS: ProjectSeed[] = [
       'When there is no observation yet, it shows an empty state instead of inventing a curve. FlyAI sometimes returns no direct fare; the collector then keeps the last real observation and marks the recent failure. In the latest recorded window about half of collection attempts succeeded, so “live” here means an actively running experiment, not a promise of constant uptime.',
     ],
     interaction: [
-      'In the real Flightly app, click a route or fare label to open its route file; map highlight, charts and the all-routes comparison move together. Target prices are edited in a local draft and exported as routes.json for the next scheduled collection. Settings switch English / 中文 and show data health. The browser never holds a GitHub token.',
-      'The register now shows real captures from the live app — Overview, Route Studio and Price Analysis — captured 20 Dec 2026. Switch between the real screens on the cover or open the full screenshot gallery in the case file. The screenshots are still, not live widgets; the real app opens from the live-project button.',
+      'In the real Flightly app, click a route, a fare label or the boarding pass to open its route file; map highlight, charts and the all-routes comparison move together. AERO reads the stored notes beside Route Studio and Price Analysis. Target prices are edited in a local draft and exported as routes.json for the next scheduled collection. Settings switch English / 中文 and show data health. The browser never holds a GitHub token.',
+      'The register now shows fresh real captures from the live Aerial Journal — the journal hero, Route Studio and Price Analysis — captured 22 Dec 2026. Switch between the real screens on the cover or open the full screenshot gallery in the case file. The screenshots are still, not live widgets; the real app opens from the live-project button.',
     ],
     category: 'monitoring',
     type: 'product',
@@ -177,33 +177,33 @@ const SEEDS: ProjectSeed[] = [
     previewMode: 'capture',
     previewKind: 'real-capture',
     previewNote:
-      'Real captures of the live Flightly app (Overview, Route Studio, Price Analysis), captured 20 Dec 2026. Screenshots are static; the live app opens externally.',
-    lastUpdated: '2026-12-20',
-    lastCodeUpdate: '2026-12-18',
-    snapshotAt: '2026-12-20T14:01:00Z',
-    updated: '20 Dec 2026',
-    updatedISO: '2026-12-20',
+      'Fresh real captures of the live FLIGHTLY — AERIAL JOURNAL (journal hero, Route Studio, Price Analysis), captured 22 Dec 2026. Screenshots are static; the live app opens externally.',
+    lastUpdated: '2026-12-22',
+    lastCodeUpdate: '2026-12-21',
+    snapshotAt: '2026-12-22T04:01:00Z',
+    updated: '22 Dec 2026',
+    updatedISO: '2026-12-22',
     updatedSource: REGISTER_SOURCE,
     verified: 'verified',
-    verifiedAt: '2026-12-20',
+    verifiedAt: '2026-12-22',
     verificationNotes:
-      'Verified: live app, 5 configured routes, 155 route observations at the 20 Dec 22:01 snapshot (97 on TYN → FOC), FlyAI source, 51 collector tests passing. Gaps: collection attempts are unreliable (99 successes in the last 200 runs), target-price alerts have not fired online, the front end has no automated E2E suite, and the README/repo About still carry stale copy.',
+      'Verified: live app, 5 configured routes, 220 recorded route observations at the 22 Dec 12:01 snapshot (135 on TYN → FOC), FlyAI source, 51 collector tests passing, and a fresh real-capture gallery from the live site. Gaps: collection attempts remain uneven (94 successful runs in the last 200), target-price alerts have not fired online, the front end has no automated E2E suite, and the legacy demo / repository About may lag the Aerial Journal edition.',
     fields: ['travel', 'prices', 'monitoring', 'maps'],
     facts: [
-      { label: { en: 'Monitored routes', zh: '监测航线' }, value: '5', source: 'snapshot', asOf: '2026-12-20T14:01Z' },
-      { label: { en: 'Recorded observations', zh: '已记录观测' }, value: '155', source: 'snapshot', asOf: '2026-12-20T14:01Z' },
-      { label: { en: 'TYN → FOC observations', zh: 'TYN → FOC 观测' }, value: '97', source: 'snapshot', asOf: '2026-12-20T14:01Z' },
+      { label: { en: 'Monitored routes', zh: '监测航线' }, value: '5', source: 'snapshot', asOf: '2026-12-22T04:01Z' },
+      { label: { en: 'Recorded observations', zh: '已记录观测' }, value: '220', source: 'snapshot', asOf: '2026-12-22T04:01Z' },
+      { label: { en: 'TYN → FOC observations', zh: 'TYN → FOC 观测' }, value: '135', source: 'snapshot', asOf: '2026-12-22T04:01Z' },
     ],
     artAlt:
-      'Real capture of the Flightly overview: the AERIAL route atlas, five monitored routes and recorded fare observations.',
+      'Real capture of the FLIGHTLY — AERIAL JOURNAL overview: AERO by the sunset airplane window, a real boarding pass and the live route atlas.',
     demoTitle: 'In-page fare field',
     demoBlurb:
       'A compact simulated fare board. Switch routes at the airport nodes, click a day to read a generated fare, and compare the curve. The real project uses stored observations.',
     demoDataNote: 'In-page simulation · demo data — not Flightly’s recorded fares',
-    previewLabel: 'Real capture · Overview · Route Studio · Price Analysis',
+    previewLabel: 'Real capture · AERIAL JOURNAL · Hero · Route Studio · Price Analysis',
     paletteKeywords: [
-      'flightly', 'flighty', 'aerial', 'flight', 'flights', 'travel', 'fares', 'prices', 'airports', 'routes',
-      'observation', 'monitor', '航班', '机票', '票价', '航空', '旅行', '观测', '航线',
+      'flightly', 'flighty', 'aerial', 'aerial journal', 'anime', 'aero', 'illustration', 'journal', 'flight', 'flights', 'travel', 'fares', 'prices', 'airports', 'routes',
+      'observation', 'monitor', '航班', '机票', '票价', '航空', '旅行', '观测', '航线', '二次元', '插画', '手札', '领航员', '空中旅行手札',
     ],
     github: {
       repo: 'Wat-sons/flightly',

@@ -12,8 +12,10 @@ describe('localized register data — V2.5', () => {
     const zh = getProjects('zh');
     expect(en).toBe(PROJECTS);
     expect(zh).toHaveLength(8);
-    expect(en[0].description).toBe('A personal flight-price atlas.');
-    expect(zh[0].description).toBe('只给一个人使用的机票价格图集。');
+    expect(en[0].description).toBe(
+      'Aerial Journal — a personal flight-fare notebook with an original sky navigator.',
+    );
+    expect(zh[0].description).toBe('空中旅行手札 —— 带原创领航员 AERO 的个人机票价格观测手记。');
     expect(zh[0].background).toHaveLength(2);
     expect(zh[0].problem).toHaveLength(2);
     expect(zh.every((project) => /[\u4e00-\u9fff]/.test(project.summary))).toBe(true);

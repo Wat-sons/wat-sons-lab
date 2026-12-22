@@ -35,7 +35,7 @@ describe('REAL PROJECT PREVIEW manifest', () => {
       expect(roles.filter((role) => role === 'cover-desktop')).toHaveLength(1);
       expect(roles.filter((role) => role === 'cover-mobile')).toHaveLength(1);
       expect(roles.filter((role) => role === 'detail').length).toBeGreaterThanOrEqual(2);
-      expect(record?.capturedAt).toMatch(/^2026-12-20T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+      expect(record?.capturedAt).toMatch(/^2026-12-(20|22)T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
       expect(record?.sourceVersion).toMatch(/^(main|gh-pages)@[a-f0-9]{7,}$/);
     }
     expect(getProjectPreview('attention-atlas')).toBeUndefined();
@@ -56,7 +56,7 @@ describe('REAL PROJECT PREVIEW manifest', () => {
         expect(capture.pageDescription.zh.length).toBeGreaterThan(5);
         expect(capture.alt.en.length).toBeGreaterThan(10);
         expect(capture.alt.zh.length).toBeGreaterThan(5);
-        expect(capture.capturedAt).toMatch(/^2026-12-20T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+        expect(capture.capturedAt).toMatch(/^2026-12-(20|22)T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
         expect(capture.sourceVersion).toMatch(/^(main|gh-pages)@[a-f0-9]{7,}$/);
         if (capture.role === 'cover-mobile') {
           expect(capture.viewport).toMatchObject({ width: 390, height: 844, dpr: 1 });

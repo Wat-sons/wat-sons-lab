@@ -148,12 +148,12 @@ const PROJECTS = {
           if (!body.includes('航线图集') || !body.includes('TYN')) throw new Error('Flightly overview did not render');
         },
         description: text(
-          'Overview — the AERIAL route atlas, five monitored routes and the latest observation summary.',
-          '总览 —— AERIAL 航线图集、五条关注航线与最新观测摘要。',
+          'Overview — the AERIAL JOURNAL hero with AERO by the sunset window, a real boarding pass and the live route atlas below.',
+          '总览 —— AERIAL JOURNAL 首屏：AERO 舷窗日落、真实登机牌与下方实时航线图集。',
         ),
         alt: text(
-          'Screenshot of Flightly overview: route atlas, monitored routes and real recorded fares.',
-          'Flightly 总览真实截图：航线图集、关注航线与真实观测票价。',
+          'Screenshot of FLIGHTLY — AERIAL JOURNAL overview: AERO in the airplane window, a real boarding pass and the route atlas.',
+          'FLIGHTLY — AERIAL JOURNAL 总览真实截图：AERO 舷窗插画、真实登机牌与航线图集。',
         ),
       },
       {
@@ -172,12 +172,12 @@ const PROJECTS = {
           if (!body.includes('航线工作室') || !body.includes('关注的航线')) throw new Error('Flightly route studio did not render');
         },
         description: text(
-          'Route studio — the five route drafts, their target prices and the live monitoring list.',
-          '航线工作室 —— 五条航线草稿、目标价格与监测列表。',
+          'Route studio — the five-route journal with city stamps, AERO searching and the real monitoring list.',
+          '航线工作室 —— 五条航线手账、城市印章、AERO 与真实监测列表。',
         ),
         alt: text(
-          'Screenshot of Flightly route studio showing real monitored routes and their latest records.',
-          'Flightly 航线工作室真实截图：真实监测航线与最近记录。',
+          'Screenshot of the FLIGHTLY — AERIAL JOURNAL route studio with AERO searching, city stamps and real monitored routes.',
+          'FLIGHTLY — AERIAL JOURNAL 航线工作室真实截图：AERO、城市印章与真实监测航线。',
         ),
       },
       {
@@ -198,12 +198,12 @@ const PROJECTS = {
           }
         },
         description: text(
-          'Price analysis — the 30-day recorded fare curve, comparison and observation log (stored observations only).',
-          '价格分析 —— 30 天已存票价曲线、航线对比与观测日志（仅使用已存观测）。',
+          'Price analysis — AERO reading the fare notes beside the real recorded curve, route comparison and observation log.',
+          '价格分析 —— AERO 读价助手、真实已存票价曲线、航线对比与观测日志。',
         ),
         alt: text(
-          'Screenshot of Flightly price analysis with real recorded fare curve and route comparison.',
-          'Flightly 价格分析真实截图：真实已存票价曲线与航线对比。',
+          'Screenshot of FLIGHTLY — AERIAL JOURNAL price analysis with AERO and a real recorded fare curve.',
+          'FLIGHTLY — AERIAL JOURNAL 价格分析真实截图：AERO 与真实已存票价曲线。',
         ),
       },
       {
@@ -224,8 +224,8 @@ const PROJECTS = {
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
           if (overflow > 1) throw new Error(`Flightly mobile has horizontal overflow: ${overflow}px`);
         },
-        description: text('Mobile overview — captured from the real responsive layout at 390×844.', '移动端总览 —— 由 390×844 真实响应式布局截取。'),
-        alt: text('Screenshot of Flightly overview in its mobile responsive layout.', 'Flightly 总览的真实移动端响应式截图。'),
+        description: text('Mobile overview — AERO in the sunset window and the journal hero, captured from the real responsive layout at 390×844.', '移动端总览 —— 390×844 真实响应式布局下的 AERO 舷窗与手札首屏。'),
+        alt: text('Screenshot of FLIGHTLY — AERIAL JOURNAL mobile overview with AERO in the airplane window.', 'FLIGHTLY — AERIAL JOURNAL 移动端总览真实截图：AERO 舷窗与手札首屏。'),
       },
     ],
   },

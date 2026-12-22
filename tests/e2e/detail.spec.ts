@@ -26,10 +26,12 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   const dialog = page.getByRole('dialog', { name: 'Flightly' });
   await expect(dialog).toBeVisible();
   await expect(dialog.locator('#detail-title')).toHaveText('Flightly');
-  await expect(dialog).toContainText('A personal flight-price atlas.');
+  await expect(dialog).toContainText(
+    'Aerial Journal — a personal flight-fare notebook with an original sky navigator.',
+  );
   await expect(dialog.locator('.detail__topline .kind-tag')).toHaveText('Product');
   await expect(dialog.locator('.detail__verified')).toHaveText('Verification · Verified');
-  await expect(dialog.locator('.detail__name-zh')).toHaveText('Flightly 航线图集');
+  await expect(dialog.locator('.detail__name-zh')).toHaveText('Flightly 空中旅行手札');
   await expect(dialog.locator('.detail__status-pill')).toContainText('Live');
   await expect(dialog).toContainText('The brief');
   await expect(dialog.getByRole('heading', { name: 'Background' })).toBeVisible();
@@ -39,18 +41,18 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   await expect(dialog.getByRole('heading', { name: 'How it is verified' })).toBeVisible();
   const meta = dialog.locator('.detail__meta');
   await expect(meta).toContainText('Last activity');
-  await expect(meta).toContainText('2026-12-20 · code 2026-12-18');
+  await expect(meta).toContainText('2026-12-22 · code 2026-12-21');
   await expect(meta).toContainText('Data snapshot');
-    await expect(meta).toContainText('2026-12-20 14:01:00 UTC');
-  await expect(meta).toContainText('Verified · Checked 2026-12-20');
+    await expect(meta).toContainText('2026-12-22 04:01:00 UTC');
+  await expect(meta).toContainText('Verified · Checked 2026-12-22');
   await expect(meta).toContainText('Register verified');
-  await expect(meta).toContainText('20 Dec 2026');
-  await expect(meta).toContainText('WAT—SONS / LAB project register · verified 20 Dec 2026');
+  await expect(meta).toContainText('22 Dec 2026');
+  await expect(meta).toContainText('WAT—SONS / LAB project register · verified 22 Dec 2026');
   const verification = dialog.locator('[data-detail-verification]');
   await expect(verification.locator('.detail__fact-value')).toHaveText([
     '5',
-      '155',
-    '97',
+      '220',
+    '135',
   ]);
   await expect(verification.locator('.detail__fact-label')).toHaveText([
     'Monitored routes',
@@ -58,10 +60,10 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
     'TYN → FOC observations',
   ]);
   await expect(verification.locator('.detail__verification-notes')).toContainText(
-      'Verified: live app, 5 configured routes, 155 route observations at the 20 Dec 22:01 snapshot (97 on TYN → FOC)',
+      'Verified: live app, 5 configured routes, 220 recorded route observations at the 22 Dec 12:01 snapshot (135 on TYN → FOC)',
   );
   await expect(verification.locator('.detail__verification-notes')).toContainText(
-    'Gaps: collection attempts are unreliable (99 successes in the last 200 runs)',
+    'Gaps: collection attempts remain uneven (94 successful runs in the last 200)',
   );
   await expect(dialog.locator('.detail__stack li')).toHaveCount(8);
 
@@ -81,7 +83,7 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   await expect(stage).toHaveAttribute('aria-label', 'Click to enlarge — Overview, CAPTURE 01 / 04');
   const stageImage = stage.locator('img');
   await expect(stageImage).toHaveAttribute('src', '/previews/flighty/desktop.webp');
-  await expect(stageImage).toHaveAttribute('alt', /Screenshot of Flightly overview/);
+  await expect(stageImage).toHaveAttribute('alt', /Screenshot of FLIGHTLY — AERIAL JOURNAL overview/);
   await expectLoadedImage(stageImage);
   await expect(gallery.locator('[data-gallery-thumb]')).toHaveCount(4);
   for (const capture of ['desktop', 'routes', 'analytics', 'mobile']) {
@@ -118,7 +120,7 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   // The data label is now a capture note, not an "interpretive simulation" claim.
   await expect(dialog.locator('.detail__data-label')).toContainText('Capture / data note');
   await expect(dialog.locator('.detail__data-label')).toContainText(
-    'Real captures of the live Flightly app (Overview, Route Studio, Price Analysis), captured 20 Dec 2026.',
+    'Fresh real captures of the live FLIGHTLY — AERIAL JOURNAL (journal hero, Route Studio, Price Analysis), captured 22 Dec 2026.',
   );
   await expect(dialog.locator('.detail__data-label')).toContainText(
     'Screenshots are static; the live app opens externally.',
@@ -212,9 +214,9 @@ test('the real capture gallery opens a full lightbox: thumbnails, arrows, ESC, f
   await expect(lightbox.locator('[data-lightbox-prev]')).toHaveAttribute('aria-label', 'Previous screenshot');
   await expect(lightbox.locator('[data-lightbox-next]')).toHaveAttribute('aria-label', 'Next screenshot');
   await expect(lightbox.locator('.preview-lightbox__caption')).toContainText(
-    'Route studio — the five route drafts, their target prices and the live monitoring list.',
+    'Route studio — the five-route journal with city stamps, AERO searching and the real monitoring list.',
   );
-  await expect(lightbox.locator('.preview-lightbox__caption')).toContainText('20.12.2026 · 1440×1000');
+  await expect(lightbox.locator('.preview-lightbox__caption')).toContainText('22.12.2026 · 1440×1000');
 
   // Keyboard arrows move through the real captures; focus stays inside the viewer.
   await page.keyboard.press('ArrowRight');

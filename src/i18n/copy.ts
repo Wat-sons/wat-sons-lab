@@ -193,11 +193,18 @@ const en = {
       current: 'CURRENT BUILD',
       items: [
         {
+          version: 'V2.7',
+          date: '2026.12.22',
+          title: 'Flightly — Aerial Journal',
+          note: 'Flightly reopens as AERIAL JOURNAL: original navigator AERO, a sunset-window hero with a real boarding pass, a route ledger and AERO reading notes. Fresh real captures of the live app replace the previous set; no simulated anime UI is drawn in the register.',
+          current: true,
+        },
+        {
           version: 'V2.6',
           date: '2026.12.20',
           title: 'Real project captures',
           note: 'Shipped projects now show real screenshots captured from the live Flightly, Study Archive, XCPC-VP-Tracker and Deal Radar pages. Screenshot gallery + keyboard/touch lightbox in each case file; npm run capture:previews for updates. Lab experiments stay interactive.',
-          current: true,
+          current: false,
         },
         {
           version: 'V2.5',
@@ -602,11 +609,18 @@ const zh: typeof en = {
       current: '当前版本',
       items: [
         {
+          version: 'V2.7',
+          date: '2026.12.22',
+          title: 'Flightly — Aerial Journal',
+          note: 'Flightly 以 AERIAL JOURNAL / 空中旅行手札回归：原创领航员 AERO、带真实登机牌的日落舷窗首屏、航线手账与 AERO 读价。主站替换为线上应用的最新真实截图，没有另画一套模拟动漫界面。',
+          current: true,
+        },
+        {
           version: 'V2.6',
           date: '2026.12.20',
           title: '真实项目截图',
           note: '已上线项目改为展示从线上 Flightly、Study Archive、XCPC-VP-Tracker 与 Deal Radar 截取的真实页面。每个案卷加入截图画廊与键盘/触控灯箱；npm run capture:previews 负责更新。实验项目保留交互展板。',
-          current: true,
+          current: false,
         },
         {
           version: 'V2.5',

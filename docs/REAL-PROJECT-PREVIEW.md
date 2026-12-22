@@ -1,8 +1,10 @@
-# WAT—SONS / LAB · REAL PROJECT PREVIEW（V2.6）
+# WAT—SONS / LAB · REAL PROJECT PREVIEW（V2.6 → V2.7）
 
-> 版本：V2.6 / Vol. 02 · 2026-12-20  
+> 版本：V2.7 / Vol. 02 · 2026-12-22  
 > 线上：https://wat-sons.github.io/wat-sons-lab/  
 > 范围：四个已上线项目（Flightly / Study Archive / XCPC-VP-Tracker / Deal Radar）的封面、详情画廊、截图素材与采集自动化；不重新设计主站。
+
+> **V2.7 更新（2026-12-22）**：Flightly 完成 **AERIAL JOURNAL / 空中旅行手札** 改版（原创领航员 AERO、日落舷窗 Hero、真实登机牌、路线手账与 AERO 读价）。本次只用 `npm run capture:previews -- --project=flighty` 重采 Flightly 的 4 张线上真实截图，Study / XCPC / Deal 三组截图保持 V2.6 原样；`preview-manifest.json` 逐 capture 记录新时间与来源版本。主站没有绘制任何动漫版模拟 UI。
 
 ## 1. 结论：两套展示规则
 
@@ -18,19 +20,19 @@
 
 ## 2. 截图清单（全部来自真实线上页面）
 
-采集时间：2026-12-20 22:54 CST（manifest 内为 UTC `capturedAt`；此前调试/首轮运行记录在 `capture-log.json`）。视口：桌面 1440×1000 DPR 1；移动 390×844 DPR 1；系统 Chrome headless；无浏览器地址栏；保留线上项目原始布局/主题（中文界面）；不生成、不重绘、不补画任何 UI。
+采集时间：Flightly 为 **2026-12-22 12:12 CST**（UTC `2026-12-22T04:12:03.916Z`，`main@7dcca4d89d`）；Study / XCPC / Deal 为 2026-12-20 22:54 CST（manifest 内为 UTC `capturedAt`；运行记录在 `capture-log.json`）。视口：桌面 1440×1000 DPR 1；移动 390×844 DPR 1；系统 Chrome headless；无浏览器地址栏；保留线上项目原始布局/主题（中文界面）；不生成、不重绘、不补画任何 UI。
 
 | 项目 | 目录 | 封面 Desktop | 移动封面 | 详情截图 |
 |---|---|---|---|---|
-| **Flightly** | `public/previews/flighty/` | `desktop.webp` — `#/overview` AERIAL 航线图集 | `mobile.webp` — `#/overview` 真实移动布局 | `routes.webp` 航线工作室（5 条真实航线）；`analytics.webp` 价格分析（TYN→FOC 30D 真实已存观测） |
+| **Flightly — AERIAL JOURNAL** | `public/previews/flighty/` | `desktop.webp` — `#/overview` AERO 舷窗日落 Hero + 真实登机牌 + 航线图集 | `mobile.webp` — `#/overview` 390×844 真实移动首屏（AERO + 手札 Hero） | `routes.webp` 航线工作室（AERO searching + 5 条真实航线手账）；`analytics.webp` 价格分析（AERO analyzing + TYN→FOC 真实已存观测） |
 | **Study Archive** | `public/previews/study-archive/` | `desktop.webp` — 真实题库目录（区块链 100 / 习思想 346） | `mobile.webp` — 真实移动布局 | `practice.webp` 区块链第 01 题真实作答后的解析/来源；`exam.webp` 考试模式「提交后统一评分」；`wrongbook.webp` 答错后错题本（1 题） |
 | **XCPC-VP-Tracker** | `public/previews/xcpc-vp-tracker/` | `desktop.webp` — 真实 NEON ARENA 首屏 | `mobile.webp` — 真实移动布局 | `dashboard.webp` 玩家 HUD/成就（160 场 / 40 VP / 1,344 题位 / 585 已过快照）；`archive.webp` 160 条比赛档案；`matrix.webp` 展开 2025 CCPC Fujian Invitational #159（9/9 已过，CF 自动勾选） |
 | **Deal Radar / Food Price Radar** | `public/previews/deal-radar/` | `desktop.webp` — 真实报告首屏（今日白菜价） | `mobile.webp` — 真实移动布局 | `deals.webp` 今日白菜价/最近 24h；`brands.webp` 三品牌专区；`archive.webp` 团购档案；`rules.webp` 价格规则 |
 
 共 **20 张**（4 + 5 + 5 + 6），17 张桌面 1440×1000 + 3 张移动 390×844，全部 WebP，总计约 1.4 MB。
 
-- 每个 capture 的 `sourceUrl` 是实际访问的线上地址（含 Flightly hash route、Deal anchors 等）；`sourceVersion`：Flightly `main@ce16ea834d`、Study Archive `main@c082860987`（父仓库）、XCPC `main@4179e388d7`、Deal Radar `gh-pages@23c19b10d6`。
-- 截图中的数字随线上快照变化，记录于 `capturedAt`；主站 facts 已同步到本次截图对应的最新快照（Flightly 5 航线 / 155 条观测 / TYN→FOC 97，22:01 CST；Deal Radar 24h 提醒 5 / 在库可比较 866 / 品牌 335-275-256，21:16 CST）。
+- 每个 capture 的 `sourceUrl` 是实际访问的线上地址（含 Flightly hash route、Deal anchors 等）；`sourceVersion`：Flightly **`main@7dcca4d89d`**（V2.7 重采；旧 V2.6 为 `main@ce16ea834d`）、Study Archive `main@c082860987`（父仓库）、XCPC `main@4179e388d7`、Deal Radar `gh-pages@23c19b10d6`。
+- 截图中的数字随线上快照变化，记录于 `capturedAt`；主站 facts 已同步到本次截图对应的最新快照（Flightly **5 航线 / 220 条观测 / TYN→FOC 135 条，2026-12-22 12:01 CST**；Deal Radar 24h 提醒 5 / 在库可比较 866 / 品牌 335-275-256，21:16 CST）。
 - Study 截图显示真实题库题目/解析；代码与 docs 不复制题库正文。Deal 截图展示真实 SMZDM 来源价，不构造历史趋势或跨品牌比价。XCPC 截图是 `partial` 快照的真实页面，**不表示其数据已清理完毕**。
 
 ## 3. 资源与清单管理
