@@ -297,7 +297,7 @@ async function expectDetailStillOpenWithFocusOnGallery(page: Page): Promise<void
 test.describe('real capture manifest, assets and helpers', () => {
   test('manifest lists four shipped projects, 20 captures and complete desktop/mobile roles', () => {
     expect(MANIFEST.schemaVersion).toBe(1);
-    expect(isIsoDateOn(MANIFEST.generatedAt, '2026-12-22'), 'generatedAt should be captured on 2026-12-22').toBe(true);
+    expect(isIsoDateOn(MANIFEST.generatedAt, '2026-12-24'), 'generatedAt should be captured on 2026-12-24').toBe(true);
     expect(Object.keys(MANIFEST.projects).sort()).toEqual([...FORMAL_IDS].sort());
 
     const total = FORMAL_IDS.reduce((sum, id) => sum + EXPECTED_CAPTURES[id].length, 0);
@@ -309,7 +309,7 @@ test.describe('real capture manifest, assets and helpers', () => {
       expect(record.projectId).toBe(projectId);
       expect(record.name.trim().length).toBeGreaterThan(2);
       expect(record.directory.trim().length).toBeGreaterThan(2);
-      const capturedDay = projectId === 'flightly' ? '2026-12-22' : '2026-12-20';
+      const capturedDay = projectId === 'flightly' ? '2026-12-24' : '2026-12-20';
       expect(isIsoDateOn(record.capturedAt, capturedDay), `${projectId} capturedAt should be on ${capturedDay}`).toBe(true);
       expect(record.sourceVersion, `${projectId} sourceVersion`).toMatch(/^(main|gh-pages)@[0-9a-f]{10}$/);
       expect(record.sourceVersion?.startsWith(EXPECTED_REFS[projectId])).toBe(true);
@@ -1085,7 +1085,7 @@ test.describe('Chinese localization of real captures', () => {
 
     await expect(preview.locator('.real-preview__tag')).toHaveText('真实截图');
     await expect(preview.locator('.real-preview__desc')).toHaveText(desktop.pageDescription.zh);
-    await expect(preview.locator('.real-preview__meta')).toContainText('截取于 22.12.2026 · 真实截图');
+    await expect(preview.locator('.real-preview__meta')).toContainText('截取于 24.12.2026 · 真实截图');
     await expect(preview.locator('.real-preview__corner')).toContainText('截图 01 / 04');
     await expect(preview.locator('.real-preview__media img')).toHaveAttribute('alt', desktop.alt.zh);
     await expect(preview.locator('[data-capture-switch="desktop"]')).toContainText('总览');

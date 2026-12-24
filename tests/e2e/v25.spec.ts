@@ -79,10 +79,10 @@ const CAPTURE_CASES: CaptureCase[] = [
       'https://wat-sons.github.io/flightly/#/overview',
     ],
     desc: {
-      desktop: /Overview — the AERIAL JOURNAL hero/,
-      routes: /Route studio — the five-route journal/,
-      analytics: /Price analysis — AERO reading the fare notes/,
-      mobile: /Mobile overview — AERO in the airport window/,
+      desktop: /Overview — the AERIAL JOURNAL Vol\. 02\.1 hero with young AERO/,
+      routes: /Route studio — the five-route journal with city stamps, young AERO searching/,
+      analytics: /Price analysis — young AERO reading the fare notes/,
+      mobile: /Mobile overview — young AERO in the airport window/,
     },
     demo: FLIGHTLY_DEMO,
     source: FLIGHTLY_SOURCE,
@@ -614,7 +614,7 @@ test.describe('V2.5 real-capture covers: four shipped files switch between real 
       await expect(preview.locator('.real-preview__id')).toHaveText(`WAT—SONS / PROJECT ${item.number}`);
       await expect(preview.locator('.real-preview__url')).toHaveText(prettyUrl(item.gallerySources[0]));
       await expect(preview.locator('.real-preview__meta')).toHaveText(
-        item.slug === 'flightly' ? 'CAPTURED 22.12.2026 · REAL CAPTURE' : 'CAPTURED 20.12.2026 · REAL CAPTURE',
+      item.slug === 'flightly' ? 'CAPTURED 24.12.2026 · REAL CAPTURE' : 'CAPTURED 20.12.2026 · REAL CAPTURE',
       );
       await expect(preview.locator('.real-preview__desc')).toHaveText(item.desc.desktop);
       await expect(preview.locator('.real-preview__corner')).toHaveText(`CAPTURE 01 / 0${totalCaptures(item)}`);
@@ -1270,7 +1270,7 @@ test.describe('V2.5 screenshot lightbox', () => {
       await expect(stageImg).toHaveAttribute('src', `/previews/flighty/${id}.webp`);
       await expect(source).toHaveAttribute('href', item.gallerySources[index]);
       await expect(caption).toContainText(item.desc[id]);
-      await expect(caption).toContainText(/CAPTURED 22\.12\.2026/);
+      await expect(caption).toContainText(/CAPTURED 24\.12\.2026/);
       await expect(thumbs.nth(index)).toHaveAttribute('aria-pressed', 'true');
       for (let other = 0; other < ids.length; other += 1) {
         if (other !== index) await expect(thumbs.nth(other)).toHaveAttribute('aria-pressed', 'false');
@@ -1561,7 +1561,7 @@ test.describe('V2.5 mobile and coarse-pointer ergonomics', () => {
         await expect(preview.locator('.real-preview__corner')).toHaveText('MOBILE CAPTURE');
         await expect(preview.locator('.real-preview__tag')).toHaveText('REAL CAPTURE');
         await expect(preview.locator('.real-preview__meta')).toHaveText(
-          item.slug === 'flightly' ? 'CAPTURED 22.12.2026 · REAL CAPTURE' : 'CAPTURED 20.12.2026 · REAL CAPTURE',
+          item.slug === 'flightly' ? 'CAPTURED 24.12.2026 · REAL CAPTURE' : 'CAPTURED 20.12.2026 · REAL CAPTURE',
         );
         await expect(preview.locator('.real-preview__desc')).toHaveText(item.desc.mobile);
         await expect(preview.locator('.real-preview__overlay')).toContainText('VIEW PROJECT');

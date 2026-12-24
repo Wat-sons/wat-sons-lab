@@ -194,9 +194,9 @@ const en = {
       items: [
         {
           version: 'V2.7',
-          date: '2026.12.22',
+          date: '2026.12.24',
           title: 'Flightly — Aerial Journal',
-          note: 'Flightly reopens as AERIAL JOURNAL Vol. 02: an adult original navigator AERO at an airport window, a huge FLIGHTLY masthead, a real-data route strip (not a fake search bar), route ledger and AERO reading notes. Fresh real captures of the live app replace the previous set; no simulated anime UI is drawn in the register.',
+          note: 'Flightly reopens as AERIAL JOURNAL Vol. 02.1: a young original navigator AERO (early twenties) at an airport window, a huge FLIGHTLY masthead, a real-data route strip (not a fake search bar), route ledger and AERO reading notes. Vol. 02.1 rebuilds the Boot loading art from the same welcome master as the hero, so all five states share one face, age and style. Fresh real captures of the live app replace the previous set; no simulated anime UI is drawn in the register.',
           current: true,
         },
         {
@@ -610,9 +610,9 @@ const zh: typeof en = {
       items: [
         {
           version: 'V2.7',
-          date: '2026.12.22',
+          date: '2026.12.24',
           title: 'Flightly — Aerial Journal',
-          note: 'Flightly 以 AERIAL JOURNAL / 空中旅行手札 Vol. 02 回归：成年领航员 AERO 的机场舷窗首屏、超大 FLIGHTLY 字标、真实航线信息条（不是假搜索框）、手账与 AERO 读价。主站替换为线上应用的最新真实截图，没有另画一套模拟动漫界面。',
+          note: 'Flightly 以 AERIAL JOURNAL / 空中旅行手札 Vol. 02.1 回归：二十岁出头的年轻领航员 AERO 机场舷窗首屏、超大 FLIGHTLY 字标、真实航线信息条（不是假搜索框）、手账与 AERO 读价。Vol. 02.1 让 Boot 加载角色与主页来自同一张母版，五个状态同脸、同年龄感、同画风。主站替换为线上应用的最新真实截图，没有另画一套模拟动漫界面。',
           current: true,
         },
         {

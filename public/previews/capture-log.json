@@ -1251,7 +1251,73 @@
           ]
         }
       ]
+    },
+    {
+      "runAt": "2026-12-24T11:34:55.145Z",
+      "requested": [
+        "flightly"
+      ],
+      "results": [
+        {
+          "projectId": "flightly",
+          "name": "Flightly",
+          "status": "captured",
+          "capturedAt": "2026-12-24T11:34:55.145Z",
+          "sourceVersion": "main@c003e76541",
+          "durationMs": 33197,
+          "captures": [
+            {
+              "id": "desktop",
+              "role": "cover-desktop",
+              "imagePath": "previews/flighty/desktop.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 99520
+            },
+            {
+              "id": "routes",
+              "role": "detail",
+              "imagePath": "previews/flighty/routes.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/routes",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 81978
+            },
+            {
+              "id": "analytics",
+              "role": "detail",
+              "imagePath": "previews/flighty/analytics.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/analytics",
+              "viewport": {
+                "width": 1440,
+                "height": 1000,
+                "dpr": 1
+              },
+              "bytes": 56274
+            },
+            {
+              "id": "mobile",
+              "role": "cover-mobile",
+              "imagePath": "previews/flighty/mobile.webp",
+              "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
+              "viewport": {
+                "width": 390,
+                "height": 844,
+                "dpr": 1
+              },
+              "bytes": 41164
+            }
+          ]
+        }
+      ]
     }
   ],
-  "lastRunAt": "2026-12-22T05:28:40.940Z"
+  "lastRunAt": "2026-12-24T11:34:55.145Z"
 }

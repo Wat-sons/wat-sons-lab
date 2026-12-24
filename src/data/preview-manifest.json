@@ -124,8 +124,8 @@
       "projectId": "flightly",
       "name": "Flightly",
       "directory": "flighty",
-      "capturedAt": "2026-12-22T05:28:40.940Z",
-      "sourceVersion": "main@a2364766ee",
+      "capturedAt": "2026-12-24T11:34:55.145Z",
+      "sourceVersion": "main@c003e76541",
       "captures": [
         {
           "id": "desktop",
@@ -134,20 +134,20 @@
           "imagePath": "previews/flighty/desktop.webp",
           "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
           "pageDescription": {
-            "en": "Overview — the AERIAL JOURNAL hero with AERO by the airport window, the bold FLIGHTLY wordmark, a real route strip and the live atlas below.",
-            "zh": "总览 —— AERIAL JOURNAL 首屏：AERO 机场舷窗、超大 FLIGHTLY 字标、真实航线信息条与下方实时航线图集。"
+            "en": "Overview — the AERIAL JOURNAL Vol. 02.1 hero with young AERO by the airport window, the bold FLIGHTLY wordmark, a real route strip and the live atlas below.",
+            "zh": "总览 —— AERIAL JOURNAL Vol. 02.1 首屏：年轻 AERO 机场舷窗、超大 FLIGHTLY 字标、真实航线信息条与下方实时航线图集。"
           },
           "alt": {
-            "en": "Screenshot of FLIGHTLY — AERIAL JOURNAL overview: AERO in the airport window with the big FLIGHTLY wordmark, a real route strip and the route atlas.",
-            "zh": "FLIGHTLY — AERIAL JOURNAL 总览真实截图：AERO 机场舷窗主视觉、超大 FLIGHTLY 字标、真实航线信息条与航线图集。"
+            "en": "Screenshot of FLIGHTLY — AERIAL JOURNAL overview: young AERO in the airport window with the big FLIGHTLY wordmark, a real route strip and the route atlas.",
+            "zh": "FLIGHTLY — AERIAL JOURNAL 总览真实截图：年轻 AERO 机场舷窗主视觉、超大 FLIGHTLY 字标、真实航线信息条与航线图集。"
           },
           "viewport": {
             "width": 1440,
             "height": 1000,
             "dpr": 1
           },
-          "capturedAt": "2026-12-22T05:28:40.940Z",
-          "sourceVersion": "main@a2364766ee"
+          "capturedAt": "2026-12-24T11:34:55.145Z",
+          "sourceVersion": "main@c003e76541"
         },
         {
           "id": "routes",
@@ -156,20 +156,20 @@
           "imagePath": "previews/flighty/routes.webp",
           "sourceUrl": "https://wat-sons.github.io/flightly/#/routes",
           "pageDescription": {
-            "en": "Route studio — the five-route journal with city stamps, AERO searching and the real monitoring list.",
-            "zh": "航线工作室 —— 五条航线手账、城市印章、AERO 与真实监测列表。"
+            "en": "Route studio — the five-route journal with city stamps, young AERO searching and the real monitoring list.",
+            "zh": "航线工作室 —— 五条航线手账、城市印章、年轻 AERO 与真实监测列表。"
           },
           "alt": {
-            "en": "Screenshot of the FLIGHTLY — AERIAL JOURNAL route studio with AERO searching, city stamps and real monitored routes.",
-            "zh": "FLIGHTLY — AERIAL JOURNAL 航线工作室真实截图：AERO、城市印章与真实监测航线。"
+            "en": "Screenshot of the FLIGHTLY — AERIAL JOURNAL route studio with young AERO searching, city stamps and real monitored routes.",
+            "zh": "FLIGHTLY — AERIAL JOURNAL 航线工作室真实截图：年轻 AERO、城市印章与真实监测航线。"
           },
           "viewport": {
             "width": 1440,
             "height": 1000,
             "dpr": 1
           },
-          "capturedAt": "2026-12-22T05:28:40.940Z",
-          "sourceVersion": "main@a2364766ee"
+          "capturedAt": "2026-12-24T11:34:55.145Z",
+          "sourceVersion": "main@c003e76541"
         },
         {
           "id": "analytics",
@@ -178,20 +178,20 @@
           "imagePath": "previews/flighty/analytics.webp",
           "sourceUrl": "https://wat-sons.github.io/flightly/#/analytics",
           "pageDescription": {
-            "en": "Price analysis — AERO reading the fare notes beside the real recorded curve, route comparison and observation log.",
-            "zh": "价格分析 —— AERO 读价助手、真实已存票价曲线、航线对比与观测日志。"
+            "en": "Price analysis — young AERO reading the fare notes beside the real recorded curve, route comparison and observation log.",
+            "zh": "价格分析 —— 年轻 AERO 读价助手、真实已存票价曲线、航线对比与观测日志。"
           },
           "alt": {
-            "en": "Screenshot of FLIGHTLY — AERIAL JOURNAL price analysis with AERO and a real recorded fare curve.",
-            "zh": "FLIGHTLY — AERIAL JOURNAL 价格分析真实截图：AERO 与真实已存票价曲线。"
+            "en": "Screenshot of FLIGHTLY — AERIAL JOURNAL price analysis with young AERO and a real recorded fare curve.",
+            "zh": "FLIGHTLY — AERIAL JOURNAL 价格分析真实截图：年轻 AERO 与真实已存票价曲线。"
           },
           "viewport": {
             "width": 1440,
             "height": 1000,
             "dpr": 1
           },
-          "capturedAt": "2026-12-22T05:28:40.940Z",
-          "sourceVersion": "main@a2364766ee"
+          "capturedAt": "2026-12-24T11:34:55.145Z",
+          "sourceVersion": "main@c003e76541"
         },
         {
           "id": "mobile",
@@ -200,20 +200,20 @@
           "imagePath": "previews/flighty/mobile.webp",
           "sourceUrl": "https://wat-sons.github.io/flightly/#/overview",
           "pageDescription": {
-            "en": "Mobile overview — AERO in the airport window and the journal hero, captured from the real responsive layout at 390×844.",
-            "zh": "移动端总览 —— 390×844 真实响应式布局下的 AERO 机场舷窗与手札首屏。"
+            "en": "Mobile overview — young AERO in the airport window and the journal hero, captured from the real responsive layout at 390×844.",
+            "zh": "移动端总览 —— 390×844 真实响应式布局下的年轻 AERO 机场舷窗与手札首屏。"
           },
           "alt": {
-            "en": "Screenshot of FLIGHTLY — AERIAL JOURNAL mobile overview with AERO in the airplane window.",
-            "zh": "FLIGHTLY — AERIAL JOURNAL 移动端总览真实截图：AERO 舷窗与手札首屏。"
+            "en": "Screenshot of FLIGHTLY — AERIAL JOURNAL mobile overview with young AERO in the airplane window.",
+            "zh": "FLIGHTLY — AERIAL JOURNAL 移动端总览真实截图：年轻 AERO 舷窗与手札首屏。"
           },
           "viewport": {
             "width": 390,
             "height": 844,
             "dpr": 1
           },
-          "capturedAt": "2026-12-22T05:28:40.940Z",
-          "sourceVersion": "main@a2364766ee"
+          "capturedAt": "2026-12-24T11:34:55.145Z",
+          "sourceVersion": "main@c003e76541"
         }
       ]
     },
@@ -478,5 +478,5 @@
       ]
     }
   },
-  "generatedAt": "2026-12-22T05:29:20.100Z"
+  "generatedAt": "2026-12-24T11:35:29.977Z"
 }

@@ -148,12 +148,12 @@ const PROJECTS = {
           if (!body.includes('航线图集') || !body.includes('TYN')) throw new Error('Flightly overview did not render');
         },
         description: text(
-          'Overview — the AERIAL JOURNAL hero with AERO by the airport window, the bold FLIGHTLY wordmark, a real route strip and the live atlas below.',
-          '总览 —— AERIAL JOURNAL 首屏：AERO 机场舷窗、超大 FLIGHTLY 字标、真实航线信息条与下方实时航线图集。',
+          'Overview — the AERIAL JOURNAL Vol. 02.1 hero with young AERO by the airport window, the bold FLIGHTLY wordmark, a real route strip and the live atlas below.',
+          '总览 —— AERIAL JOURNAL Vol. 02.1 首屏：年轻 AERO 机场舷窗、超大 FLIGHTLY 字标、真实航线信息条与下方实时航线图集。',
         ),
         alt: text(
-          'Screenshot of FLIGHTLY — AERIAL JOURNAL overview: AERO in the airport window with the big FLIGHTLY wordmark, a real route strip and the route atlas.',
-          'FLIGHTLY — AERIAL JOURNAL 总览真实截图：AERO 机场舷窗主视觉、超大 FLIGHTLY 字标、真实航线信息条与航线图集。',
+          'Screenshot of FLIGHTLY — AERIAL JOURNAL overview: young AERO in the airport window with the big FLIGHTLY wordmark, a real route strip and the route atlas.',
+          'FLIGHTLY — AERIAL JOURNAL 总览真实截图：年轻 AERO 机场舷窗主视觉、超大 FLIGHTLY 字标、真实航线信息条与航线图集。',
         ),
       },
       {
@@ -172,12 +172,12 @@ const PROJECTS = {
           if (!body.includes('航线工作室') || !body.includes('关注的航线')) throw new Error('Flightly route studio did not render');
         },
         description: text(
-          'Route studio — the five-route journal with city stamps, AERO searching and the real monitoring list.',
-          '航线工作室 —— 五条航线手账、城市印章、AERO 与真实监测列表。',
+          'Route studio — the five-route journal with city stamps, young AERO searching and the real monitoring list.',
+          '航线工作室 —— 五条航线手账、城市印章、年轻 AERO 与真实监测列表。',
         ),
         alt: text(
-          'Screenshot of the FLIGHTLY — AERIAL JOURNAL route studio with AERO searching, city stamps and real monitored routes.',
-          'FLIGHTLY — AERIAL JOURNAL 航线工作室真实截图：AERO、城市印章与真实监测航线。',
+          'Screenshot of the FLIGHTLY — AERIAL JOURNAL route studio with young AERO searching, city stamps and real monitored routes.',
+          'FLIGHTLY — AERIAL JOURNAL 航线工作室真实截图：年轻 AERO、城市印章与真实监测航线。',
         ),
       },
       {
@@ -198,12 +198,12 @@ const PROJECTS = {
           }
         },
         description: text(
-          'Price analysis — AERO reading the fare notes beside the real recorded curve, route comparison and observation log.',
-          '价格分析 —— AERO 读价助手、真实已存票价曲线、航线对比与观测日志。',
+          'Price analysis — young AERO reading the fare notes beside the real recorded curve, route comparison and observation log.',
+          '价格分析 —— 年轻 AERO 读价助手、真实已存票价曲线、航线对比与观测日志。',
         ),
         alt: text(
-          'Screenshot of FLIGHTLY — AERIAL JOURNAL price analysis with AERO and a real recorded fare curve.',
-          'FLIGHTLY — AERIAL JOURNAL 价格分析真实截图：AERO 与真实已存票价曲线。',
+          'Screenshot of FLIGHTLY — AERIAL JOURNAL price analysis with young AERO and a real recorded fare curve.',
+          'FLIGHTLY — AERIAL JOURNAL 价格分析真实截图：年轻 AERO 与真实已存票价曲线。',
         ),
       },
       {
@@ -224,8 +224,8 @@ const PROJECTS = {
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
           if (overflow > 1) throw new Error(`Flightly mobile has horizontal overflow: ${overflow}px`);
         },
-        description: text('Mobile overview — AERO in the airport window and the journal hero, captured from the real responsive layout at 390×844.', '移动端总览 —— 390×844 真实响应式布局下的 AERO 机场舷窗与手札首屏。'),
-        alt: text('Screenshot of FLIGHTLY — AERIAL JOURNAL mobile overview with AERO in the airplane window.', 'FLIGHTLY — AERIAL JOURNAL 移动端总览真实截图：AERO 舷窗与手札首屏。'),
+        description: text('Mobile overview — young AERO in the airport window and the journal hero, captured from the real responsive layout at 390×844.', '移动端总览 —— 390×844 真实响应式布局下的年轻 AERO 机场舷窗与手札首屏。'),
+        alt: text('Screenshot of FLIGHTLY — AERIAL JOURNAL mobile overview with young AERO in the airplane window.', 'FLIGHTLY — AERIAL JOURNAL 移动端总览真实截图：年轻 AERO 舷窗与手札首屏。'),
       },
     ],
   },

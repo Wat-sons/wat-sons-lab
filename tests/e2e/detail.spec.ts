@@ -41,18 +41,18 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   await expect(dialog.getByRole('heading', { name: 'How it is verified' })).toBeVisible();
   const meta = dialog.locator('.detail__meta');
   await expect(meta).toContainText('Last activity');
-  await expect(meta).toContainText('2026-12-22');
+  await expect(meta).toContainText('2026-12-24');
   await expect(meta).toContainText('Data snapshot');
-    await expect(meta).toContainText('2026-12-22 05:15:00 UTC');
-  await expect(meta).toContainText('Verified · Checked 2026-12-22');
+    await expect(meta).toContainText('2026-12-24 11:31:00 UTC');
+  await expect(meta).toContainText('Verified · Checked 2026-12-24');
   await expect(meta).toContainText('Register verified');
-  await expect(meta).toContainText('22 Dec 2026');
-  await expect(meta).toContainText('WAT—SONS / LAB project register · verified 22 Dec 2026');
+  await expect(meta).toContainText('24 Dec 2026');
+  await expect(meta).toContainText('WAT—SONS / LAB project register · verified 24 Dec 2026');
   const verification = dialog.locator('[data-detail-verification]');
   await expect(verification.locator('.detail__fact-value')).toHaveText([
     '5',
-      '224',
-    '139',
+      '364',
+    '228',
   ]);
   await expect(verification.locator('.detail__fact-label')).toHaveText([
     'Monitored routes',
@@ -60,10 +60,10 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
     'TYN → FOC observations',
   ]);
   await expect(verification.locator('.detail__verification-notes')).toContainText(
-      'Verified: live app, 5 configured routes, 224 recorded route observations at the 22 Dec 13:15 snapshot (139 on TYN → FOC)',
+      'Verified: live app, 5 configured routes, 364 recorded route observations at the 24 Dec 19:31 snapshot (228 on TYN → FOC)',
   );
   await expect(verification.locator('.detail__verification-notes')).toContainText(
-    'Gaps: collection attempts remain uneven (93 successful runs in the last 200)',
+    'Gaps: collection attempts remain uneven (134 successful runs in the last 200)',
   );
   await expect(dialog.locator('.detail__stack li')).toHaveCount(8);
 
@@ -120,7 +120,7 @@ test('case file shows sourced metadata, cover, background/problem, stack and the
   // The data label is now a capture note, not an "interpretive simulation" claim.
   await expect(dialog.locator('.detail__data-label')).toContainText('Capture / data note');
   await expect(dialog.locator('.detail__data-label')).toContainText(
-    'Fresh real captures of the live FLIGHTLY — AERIAL JOURNAL Vol. 02 (airport-window hero with AERO and a real route strip, Route Studio, Price Analysis), captured 22 Dec 2026.',
+    'Fresh real captures of the live FLIGHTLY — AERIAL JOURNAL Vol. 02.1 (young AERO by the airport window, one master for all five states, a real route strip, Route Studio, Price Analysis), captured 24 Dec 2026.',
   );
   await expect(dialog.locator('.detail__data-label')).toContainText(
     'Screenshots are static; the live app opens externally.',
@@ -214,9 +214,9 @@ test('the real capture gallery opens a full lightbox: thumbnails, arrows, ESC, f
   await expect(lightbox.locator('[data-lightbox-prev]')).toHaveAttribute('aria-label', 'Previous screenshot');
   await expect(lightbox.locator('[data-lightbox-next]')).toHaveAttribute('aria-label', 'Next screenshot');
   await expect(lightbox.locator('.preview-lightbox__caption')).toContainText(
-    'Route studio — the five-route journal with city stamps, AERO searching and the real monitoring list.',
+    'Route studio — the five-route journal with city stamps, young AERO searching and the real monitoring list.',
   );
-  await expect(lightbox.locator('.preview-lightbox__caption')).toContainText('22.12.2026 · 1440×1000');
+  await expect(lightbox.locator('.preview-lightbox__caption')).toContainText('24.12.2026 · 1440×1000');
 
   // Keyboard arrows move through the real captures; focus stays inside the viewer.
   await page.keyboard.press('ArrowRight');
